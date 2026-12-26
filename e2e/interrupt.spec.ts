@@ -5,12 +5,11 @@ import { addFiles, addSubject, file } from './helpers'
 test('closing the app while a file is being read does not break the file', async ({ page }) => {
   await page.goto('./')
   await addSubject(page, 'Biology')
-  // Opening the file is fine the first time, to add it. The second time is the reading, which only stops as the page goes away.
+  // Adding the file works as usual. Reading it, which the app marks in its storage, only stops as the page goes away.
   await page.evaluate(() => {
     const real = Blob.prototype.arrayBuffer
-    let opened = 0
     Blob.prototype.arrayBuffer = function () {
-      if (++opened === 1) return real.call(this)
+      if (!localStorage.getItem('claynotes-reading')) return real.call(this)
       document.documentElement.dataset.reading = ''
       return new Promise((_, no) => addEventListener('pagehide', () => no(new Error('Stopped'))))
     }
