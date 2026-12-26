@@ -9,7 +9,7 @@ export function Thumb({ design, color }: { design: 'otter' | 'simple'; color: st
       <span>{design === 'otter' && <Mascot pose="read" />}</span>
       {[0, 1].map((side) => (
         <span key={side} className="thumb-side">
-          {[0, 1].map((n) => (
+          {[0, 1, 2].map((n) => (
             <span key={n}>
               <b />
               <i />
