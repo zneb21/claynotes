@@ -1,46 +1,63 @@
 import { useMemo, useState } from 'react'
+import { cardFirst } from '../../app/prefs'
 import { toast } from '../../app/toast'
 import type { Card } from '../../data/db'
 import { addCard, deleteItem, editItem } from '../../data/study'
 import { EditDialog } from '../../ui/EditDialog'
 import { matchable, FEWEST } from '../../core/match'
+import { hideTerm, oneLine, sidesOf } from '../../core/sides'
 import { Icon } from '../../ui/Icon'
+import { FirstSide } from './FirstSide'
 import { PictureCards } from './PictureCards'
 
 export async function removeCard(card: Card) {
   toast('Deleted card', await deleteItem('cards', card.id))
 }
 
-export const CardDialog = ({ card, close }: { card: Card; close: () => void }) => (
-  <EditDialog
-    title="Edit card"
-    close={close}
-    fields={[
-      { name: 'front', label: 'Front', value: card.front },
-      { name: 'back', label: 'Back', value: card.back, rows: 4 },
-    ]}
-    save={(v) => editItem('cards', card.id, v)}
-    remove={{ label: 'Delete card', run: () => removeCard(card) }}
-  />
-)
+export function CardDialog({ card, close }: { card: Card; close: () => void }) {
+  // A card with a hint keeps its full wording, or the hint would be lost.
+  const { front, hint } = sidesOf(card)
+  const shown = hint ? card.front : front
+  return (
+    <EditDialog
+      title="Edit card"
+      close={close}
+      fields={[
+        { name: 'front', label: 'Term', value: shown },
+        { name: 'back', label: 'Definition', value: card.back, rows: 4 },
+      ]}
+      save={(v) => editItem('cards', card.id, { ...v, front: v.front === shown ? card.front : v.front! })}
+      remove={{ label: 'Delete card', run: () => removeCard(card) }}
+    />
+  )
+}
 
 function MiniCard({ card, edit }: { card: Card; edit: () => void }) {
   const [open, setOpen] = useState(false)
+  const sides = sidesOf(card)
+  const swapped = cardFirst.use() === 'definition' && sides.term
+  const name = oneLine(sides)
+  const term = (
+    <span className="mini-term">
+      <b>{sides.front}</b>
+      {sides.hint && <small>{sides.hint}</small>}
+    </span>
+  )
   return (
     <li>
       <button className="flip mini" data-open={open || undefined} aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="mini-front" aria-hidden={open}>
-          <b>{card.front}</b>
+          {swapped ? hideTerm(sides.back, sides.front) : term}
         </span>
         <span className="mini-back" aria-hidden={!open}>
-          {card.back}
+          {swapped ? term : sides.back}
         </span>
       </button>
       <span className="mini-tools">
-        <button className="round" aria-label={`Edit card: ${card.front}`} onClick={edit}>
+        <button className="round" aria-label={`Edit card: ${name}`} onClick={edit}>
           <Icon name="edit" />
         </button>
-        <button className="round" aria-label={`Delete card: ${card.front}`} onClick={() => void removeCard(card)}>
+        <button className="round" aria-label={`Delete card: ${name}`} onClick={() => void removeCard(card)}>
           <Icon name="trash" />
         </button>
       </span>
@@ -76,8 +93,13 @@ export function CardList({ cards, documentId = '', categoryId, study }: Props) {
         <button className="txt" onClick={() => setCovering(true)}>
           Picture cards
         </button>
-        {!!cards?.length && <span className="hint">Tap a card to turn it.</span>}
       </div>
+      {!!cards?.length && (
+        <div className="card-tools">
+          <FirstSide />
+          <span className="hint">Tap a card to turn it.</span>
+        </div>
+      )}
       {cards?.length === 0 && <p className="lead">No flashcards yet.</p>}
       <ul className="cards">
         {cards?.slice(0, shown).map((c) => (
@@ -97,8 +119,8 @@ export function CardList({ cards, documentId = '', categoryId, study }: Props) {
           saveLabel="Add card"
           close={() => setAdding(false)}
           fields={[
-            { name: 'front', label: 'Front', value: '' },
-            { name: 'back', label: 'Back', value: '', rows: 4 },
+            { name: 'front', label: 'Term', value: '' },
+            { name: 'back', label: 'Definition', value: '', rows: 4 },
           ]}
           save={(v) => addCard({ front: v.front!, back: v.back!, documentId, categoryId, topic: '' })}
         />

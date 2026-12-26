@@ -80,7 +80,7 @@ export const steps: Step[] = [
   { title: 'Go to Today', text: 'Start here every day. It shows what to study next.', pose: 'wave', on: /^#\/results/, path: () => location.hash.slice(2), at: '.app nav a[href="#/today"]', until: at(/^#\/today/) },
   { title: 'Review your cards', text: 'Flashcards were made from your files too. Tap the button to see them.', pose: 'read', on: /^#\/today/, path: today, at: '.hero a.go[href="#/cards"]', until: at(/^#\/cards$/) },
   { title: 'Pick a subject', text: 'Tap one subject, or Everything to mix them.', pose: 'peek', on: /^#\/cards$/, path: () => 'cards', at: '.scopes', until: at(/^#\/cards\/./) },
-  { title: 'Tap the card', text: 'Say the answer in your head, then turn it over.', pose: 'float', on: /^#\/cards\/./, path: (p) => `cards/subject:${p.subject}`, at: '.deck', until: () => has('.review .rates') },
+  { title: 'Tap the card', text: 'Say what the term means in your head, then turn it over.', pose: 'float', on: /^#\/cards\/./, path: (p) => `cards/subject:${p.subject}`, at: '.deck', until: () => has('.review .rates') },
   { title: 'Did you know it?', text: 'Cards you knew wait longer. The others come back soon.', pose: 'peek', on: /^#\/cards\/./, path: (p) => `cards/subject:${p.subject}`, at: '.deck,.review .rates', until: () => !has('.review .rates') },
   { title: 'Stop any time', text: 'Every card you did is already saved. Tap Stop.', pose: 'float', on: /^#\/cards\/./, path: (p) => `cards/subject:${p.subject}`, at: '.quiz-top .back', until: () => !/^#\/cards\/./.test(location.hash) },
   { title: 'See how you are doing', text: 'Tap Progress.', pose: 'wave', on: /^#\/(cards$|library)/, path: () => 'cards', at: '.app nav a[href="#/progress"]', until: at(/^#\/progress/) },

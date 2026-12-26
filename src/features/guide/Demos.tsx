@@ -128,7 +128,7 @@ export function QuizDemo() {
   )
 }
 
-const card = { id: 'guide', front: 'How do sea otters keep from drifting apart while they sleep?', back: 'They wrap themselves in kelp, and some hold paws.' } as Card
+const card = { id: 'guide', front: 'Raft', back: 'A group of sea otters resting together on the water, often wrapped in kelp.' } as Card
 const waits: [string, string][] = [['Still learning', 'Comes back in this session'], ['I knew it', 'Comes back in a few days, then waits longer each time']]
 
 export function CardDemo() {

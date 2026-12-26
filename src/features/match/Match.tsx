@@ -122,8 +122,8 @@ export function Match({ id }: { id: string }) {
         </span>
       </div>
       <div className="match-board">
-        <Tiles side="left" label="Fronts" {...shared} tiles={game.left} />
-        <Tiles side="right" label="Backs" {...shared} tiles={game.right} />
+        <Tiles side="left" label="Terms" {...shared} tiles={game.left} />
+        <Tiles side="right" label="Definitions" {...shared} tiles={game.right} />
       </div>
     </section>
   )

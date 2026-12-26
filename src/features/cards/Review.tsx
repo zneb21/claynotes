@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import type { Card } from '../../data/db'
 import { listCards, listDue, reviewCard } from '../../data/study'
 import { cardCheer } from '../../core/cheer/cheer'
+import { cardFirst } from '../../app/prefs'
+import { hideTerm, oneLine, sidesOf } from '../../core/sides'
 import { canSpeak, hush, speak } from '../../app/voice'
 import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
@@ -9,6 +11,7 @@ import { Confetti, Mascot } from '../../ui/Mascot'
 import { Scratch } from '../../ui/Scratch'
 import { plural } from '../library/labels'
 import { CardDialog } from './CardList'
+import { FirstSide } from './FirstSide'
 import { FlipCard } from './FlipCard'
 import { homeOf, scopeOf } from './scope'
 
@@ -29,6 +32,7 @@ export function Review({ id }: { id: string }) {
   const [editing, setEditing] = useState(false)
   const card = queue?.[0]
   const back = homeOf(id)
+  const first = cardFirst.use()
 
   useEffect(() => {
     void load(id).then(setQueue)
@@ -87,6 +91,9 @@ export function Review({ id }: { id: string }) {
       </>
     )
   const total = done + queue.length
+  const sides = sidesOf(card)
+  const swapped = first === 'definition' && sides.term
+  const spoken = swapped === open ? oneLine(sides) : open ? sides.back : hideTerm(sides.back, sides.front).replaceAll('_____', '…')
   return (
     <section className="quiz review">
       <div className="quiz-top">
@@ -103,7 +110,7 @@ export function Review({ id }: { id: string }) {
         <span className="quiz-tools">
           <Scratch />
           {canSpeak && (
-            <button className="round" aria-label={open ? 'Read the answer aloud' : 'Read the question aloud'} onClick={() => speak(`${card.id}${open}`, [open ? card.back : card.front])}>
+            <button className="round" aria-label={open ? 'Read the answer aloud' : 'Read the question aloud'} onClick={() => speak(`${card.id}${open}${first}`, [spoken])}>
               <Icon name="sound" />
             </button>
           )}
@@ -139,6 +146,15 @@ export function Review({ id }: { id: string }) {
           </button>
         )}
       </div>
+      {sides.term && (
+        <FirstSide
+          changed={() => {
+            if (canSpeak) hush()
+            setOpen(false)
+            setSeen(false)
+          }}
+        />
+      )}
       {editing && (
         <CardDialog
           card={card}

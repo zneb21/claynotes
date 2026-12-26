@@ -266,3 +266,7 @@
 .app .notes .note-head h1{font-size:clamp(26px,2.7vw,34px);line-height:1.1}
 .app .overview:has(.points){margin-top:20px}
 .app .file-top .back{min-width:0}.app .file-top .back svg{flex:none}.app .file-top .back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.app .file-top>:not(.back){flex:none}
+/* a term on one side, its meaning on the other */
+.app .side-hint,.app .mini small{font-size:16px;font-weight:700;color:var(--ink)}.app .side-hint{margin-top:8px}.app .mini small{display:block;margin-top:4px;font-size:14.5px}
+.app .deck .flip[data-term] .ask{text-align:center;align-items:center}.app .deck h1.longest{font-size:clamp(19px,2vw,24px);line-height:1.35}
+.app .first-side{width:fit-content}.app .review .first-side{margin:14px auto 0}
