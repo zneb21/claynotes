@@ -51,6 +51,20 @@ export function pdf(pages: { title: string; text: string }[]) {
     add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + i * 2} 0 R >>`)
     add(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`)
   })
+  return assemble(objects)
+}
+
+/** A PDF whose only page is a picture, like a scanner makes. */
+export const scannedPdf = (jpeg: Buffer, width: number, height: number) =>
+  assemble([
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Count 1 /Kids [3 0 R] >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 612] /Resources << /XObject << /I 5 0 R >> >> /Contents 4 0 R >>',
+    '<< /Length 26 >>\nstream\n612 0 0 612 0 0 cm /I Do  \nendstream',
+    `<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n${jpeg.toString('latin1')}\nendstream`,
+  ])
+
+function assemble(objects: string[]) {
   let out = '%PDF-1.4\n'
   const offsets = objects.map((body, i) => {
     const at = out.length
