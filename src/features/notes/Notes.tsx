@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Fragment, useState } from 'react'
 import { quizScope } from '../../app/quizStart'
 import { go } from '../../app/route'
+import { canSpeak, speak, speaking } from '../../app/voice'
 import type { Doc, Note } from '../../data/db'
 import { listCards, listNotes } from '../../data/study'
 import { Marked } from '../../ui/Marked'
@@ -51,6 +52,7 @@ export function Notes({ file, show }: { file: Doc; show: (n: number) => void }) 
   const [editing, setEditing] = useState<Note>()
   const [improving, setImproving] = useState(false)
   const shown = notes?.filter((n) => n.level <= length) ?? []
+  const talking = speaking.use()
   const allOpen = shown.length > 0 && shown.every((n) => open.includes(n.id))
   const topics = [...new Set(shown.map((n) => n.topic))]
 
@@ -99,6 +101,11 @@ export function Notes({ file, show }: { file: Doc; show: (n: number) => void }) 
                 </button>
               ))}
             </div>
+            {canSpeak && (
+              <button className="txt" onClick={() => speak(file.id, shown.flatMap((n) => [n.question, n.answer]))}>
+                {talking === file.id ? 'Stop reading' : 'Read aloud'}
+              </button>
+            )}
             <button className="txt" onClick={() => setOpen(allOpen ? [] : shown.map((n) => n.id))}>
               {allOpen ? 'Cover all answers' : 'Show all answers'}
             </button>

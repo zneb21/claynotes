@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { Card } from '../../data/db'
 import { listCards, listDue, reviewCard } from '../../data/study'
 import { previewReview, ratings, wait, type RatingValue } from '../../core/schedule/schedule'
+import { canSpeak, hush, speak } from '../../app/voice'
 import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
 import { plural } from '../library/labels'
@@ -41,6 +42,7 @@ export function Review({ id }: { id: string }) {
     async (rating: RatingValue) => {
       if (!card) return
       setOpen(false)
+      if (canSpeak) hush()
       setNext(undefined)
       const updated = await reviewCard(card, rating)
       // A forgotten card comes round again before the session ends.
@@ -79,6 +81,11 @@ export function Review({ id }: { id: string }) {
           Stop
         </a>
         <span role="status">{plural(queue.length, 'card')} left</span>
+        {canSpeak && (
+          <button className="round" aria-label={open ? 'Read the answer aloud' : 'Read the question aloud'} onClick={() => speak(`${card.id}${open}`, [open ? card.back : card.front])}>
+            <Icon name="sound" />
+          </button>
+        )}
         <button className="round" aria-label="Edit this card" onClick={() => setEditing(true)}>
           <Icon name="edit" />
         </button>
