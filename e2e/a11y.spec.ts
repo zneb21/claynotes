@@ -27,7 +27,7 @@ for (const [theme, mode] of [['otter', 'light'], ['otter', 'dark'], ['handmade',
     await page.getByRole('link', { name: /How memory works/ }).click()
     await page.locator('.q').first().click()
     await check('notes')
-    for (const [path, ready] of [['today', 'to go'], ['library', 'Sample: How learning works'], ['cards', 'What do you want to review?'], ['cards/due', 'Show answer'], ['quiz', 'Start quiz'], ['search', 'Finds words'], ['settings', 'Device test'], ['progress', 'Progress'], ...Array.from({ length: 8 }, (_, i) => [`guide/${i + 1}`, `step ${i + 1} of 8`] as const)] as const) {
+    for (const [path, ready] of [['today', 'to go'], ['library', 'Sample: How learning works'], ['cards', 'What do you want to review?'], ['cards/due', 'Show answer'], ['quiz', 'Start quiz'], ['search', 'Finds words'], ['settings', 'Device test'], ['progress', 'Progress'], ...Array.from({ length: 9 }, (_, i) => [`guide/${i + 1}`, `step ${i + 1} of 9`] as const)] as const) {
       await page.goto(`./#/${path}`)
       await expect(page.getByText(ready).last()).toBeVisible()
       await check(path)
