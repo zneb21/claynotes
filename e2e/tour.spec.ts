@@ -35,7 +35,7 @@ for (const [theme, width, height] of [['otter', 1180, 820], ['otter', 820, 1180]
     await shot('notes')
     // The file text beside the notes keeps its heading above the paragraph.
     if (width > 1000) {
-      const [heading, text] = await Promise.all([page.locator('.source .paper h2').boundingBox(), page.locator('.source .paper p').first().boundingBox()])
+      const [heading, text] = await Promise.all([page.locator('.source .paper h2').boundingBox(), page.locator('.source .paper li').first().boundingBox()])
       expect(heading!.y + heading!.height).toBeLessThanOrEqual(text!.y)
     }
     expect((await new AxeBuilder({ page }).include('.tour-card').analyze()).violations).toEqual([])

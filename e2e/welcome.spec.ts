@@ -61,6 +61,8 @@ for (const [theme, width, height] of [
 ] as const)
   test(`someone new is offered the tour once, and can skip it, in ${theme} at ${width}`, async ({ page, context }) => {
     await page.setViewportSize({ width, height })
+    // Colours are measured once the card has settled, not while it fades in.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.addInitScript((t) => localStorage.setItem('claynotes-theme', t), theme)
     await page.goto('./')
     await page.getByRole('button', { name: 'Welcome, come in' }).click()
