@@ -116,6 +116,22 @@ test('several subjects, their own headings, and choices that are remembered', as
   await expect(page.getByLabel('Paper')).toHaveValue('long')
 })
 
+test('changing your mind quickly still prints what you chose last', async ({ page }) => {
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Try a sample' }).click()
+  await page.getByRole('link', { name: /How memory works/ }).click()
+  await page.getByRole('link', { name: 'Print a reviewer' }).click()
+  for (const name of ['Large', 'Small', 'Detailed', 'Short', 'Large']) {
+    await page.getByRole('button', { name, exact: true }).click()
+    // Long enough for some to start and be stopped half way.
+    await page.waitForTimeout(400)
+  }
+  await page.getByLabel('Paper').selectOption('Long (8.5 x 13)')
+  const { size, all } = await save(page)
+  expect(size).toEqual([612, 936])
+  expect(all).toMatch(/encoding/i)
+})
+
 test('it works without internet, from the first time', async ({ page, context }) => {
   await page.goto('./')
   await expect(page.getByText('Ready offline')).toBeVisible({ timeout: 60_000 })
