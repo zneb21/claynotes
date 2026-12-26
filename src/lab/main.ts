@@ -225,7 +225,14 @@ $('clear').addEventListener('click', () => {
 addEventListener('online', showNetwork)
 addEventListener('offline', showNetwork)
 
+function showOfflineCopy(text: string) {
+  $('offline-copy').textContent = text
+}
+
 const updateApp = registerSW({
+  onRegisterError() {
+    showOfflineCopy('Could not save for offline. Reload to try again')
+  },
   onNeedRefresh() {
     $('update').hidden = false
   },
@@ -233,6 +240,8 @@ const updateApp = registerSW({
 $('update').addEventListener('click', () => void updateApp(true))
 
 $('install').hidden = !isIpad || installed
+
+void navigator.serviceWorker?.ready.then(() => showOfflineCopy('Page saved for offline'))
 
 let facts: Record<string, string> = {}
 showNetwork()
