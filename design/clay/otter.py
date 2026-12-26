@@ -5,13 +5,15 @@ blender -b --factory-startup -P design/clay/otter.py -- <out dir> <shot,shot|all
 import os
 import sys
 
+import numpy as np
+
 args = sys.argv[sys.argv.index('--') + 1:]
 wanted = args[1]
 args[1] = sys.argv[sys.argv.index('--') + 2] = 'none'  # clay.py only lends its tools here
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clay.py'), encoding='utf8').read(), 'clay.py', 'exec'))
 SHOTS.clear()
 
-FUR, PAW, BELLY, NOSE = 'A98266', '76533F', 'F4E4CD', '35282B'
+FUR, PAW, BELLY, NOSE = 'A2836D', '71564C', 'F8ECDD', '3A2B2B'
 SAND, WATER, KELP, KELP2 = 'DDBD90', '8CC8D6', '7FA66A', '5F8A58'
 STONES = ('B9BDBD', '9FA6A8', 'D2CDC2', '8E979B', 'C9B8A6')
 
@@ -23,44 +25,115 @@ def place(at, turn=0, lean=0, s=1):
     return r
 
 
-def head(mood='calm', look=(0, 0)):
-    clay([ball((0, 0, 0), (.8, .68, .62)), ball((0, .06, .2), (.64, .56, .5))], mat(FUR), .032, .04, 9)
-    clay([ball((0, -.2, -.25), (.63, .5, .35)), ball((-.19, -.6, -.16), (.26, .19, .19)), ball((.19, -.6, -.16), (.26, .19, .19)), ball((0, -.56, -.32), (.24, .16, .13))], mat(BELLY), .022, .025, 5)
-    clay(ball((0, -.79, -.02), (.165, .1, .11)), mat(NOSE, .3, .3), .014, .008, 3)
-    clay(tube([(0, -.8, -.1), (0, -.8, -.2)], .017), mat(NOSE), .009, 0, 1)
-    dip = .1 if mood == 'happy' else .05
-    clay(tube([(-.24, -.735, -.2), (-.12, -.79, -.2 - dip), (0, -.8, -.2), (.12, -.79, -.2 - dip), (.24, -.735, -.2)], .019), mat(NOSE), .009, 0, 1)
+def painted():
+    """Fur whose colour comes from the mesh, so cream melts into brown the way it does on a real otter."""
+    m = mat(FUR, .66, .55).copy()
+    t = m.node_tree
+    c = t.nodes.new('ShaderNodeVertexColor')
+    c.layer_name = 'paint'
+    t.links.new(c.outputs[0], next(n for n in t.nodes if n.type == 'HUE_SAT').inputs['Color'])
+    return m
+
+
+def paint(o, zones):
+    """zones: (colour, softness, [(matrix, centre, size)]). A point takes the colour inside any of the ovals."""
+    n = len(o.data.vertices)
+    v = np.empty(n * 3, 'f')
+    o.data.vertices.foreach_get('co', v)
+    v = v.reshape(n, 3)
+    col = np.tile(np.array(lin(FUR), 'f'), (n, 1))
+    for h, soft, ovals in zones:
+        d = np.full(n, 9.)
+        for m, c, s in ovals:
+            i = np.array(m.inverted())
+            q = (v @ i[:3, :3].T + i[:3, 3] - np.array(c)) / np.array(s)
+            d = np.minimum(d, np.linalg.norm(q, axis=1))
+        k = np.clip((1 + soft - d) / (2 * soft), 0, 1)
+        k = (k * k * (3 - 2 * k))[:, None]
+        col = col * (1 - k) + np.array(lin(h), 'f') * k
+    o.data.color_attributes.new('paint', 'FLOAT_COLOR', 'POINT').data.foreach_set('color', col.astype('f').ravel())
+
+
+def paw(end, d, side, r=.15):
+    """A round hand with three short fingers."""
+    return [ball(end + d * .04, r)] + [ball(end + d * r * 1.02 + side * (k - 1) * r * .62, r * .42) for k in range(3)]
+
+
+def otter(mood='calm', arms=(), turn=0, tilt=0, nod=0, tail=None, feet='stand', look=(0, 0), bust=False):
+    """One smooth body from nose to tail. It faces -y, stands about 2.7 tall, and its head turns on its own."""
+    I = Matrix()
+    H = Matrix.Translation((0, 0, 1.62)) @ Matrix.Rotation(turn, 4, 'Z') @ Matrix.Rotation(tilt, 4, 'Y') @ Matrix.Rotation(nod, 4, 'X') @ Matrix.Translation((0, -.05, .44))
+    q = H.to_euler()
+    at = lambda p, s: ball(H @ Vector(p), s, q)
+    skin = [at((0, .02, .06), (.76, .68, .58)), at((0, .04, -.2), (.74, .64, .46)), at((0, -.34, -.2), (.5, .34, .3)),
+            at((-.17, -.6, -.15), (.21, .17, .17)), at((.17, -.6, -.15), (.21, .17, .17)), at((0, -.5, -.27), (.3, .2, .17)),
+            ball((0, .02, 1.5), (.7, .6, .5))]
+    if not bust:
+        skin += [ball((0, .03 + .02 * k, 1.36 - .12 * k), (.71 + .024 * k, .61 + .021 * k, .56)) for k in range(7)]
+    if tail:
+        skin.append(tube([(0, .2, .5)] + list(tail), .36, .13))
     for s in (-1, 1):
-        clay(ball((s * .73, .06, .33), (.19, .11, .19)), mat(FUR), .018, .02, 4)
-        clay(ball((s * .735, -.025, .33), (.11, .06, .11)), mat(PAW), .014, .01, 3)
-        clay(ball((s * .56, -.49, -.07), (.12, .06, .075), (0, 0, s * .75)), mat('EFA9A0'), .012, .006, 3)
+        skin.append(at((s * .66, .1, .34), (.17, .1, .17)))
+    o = clay(skin, painted(), .026, .035, 9)
+    face = [(H, (s * .3, -.52, -.17), (.4, .44, .245)) for s in (-1, 1)] + [(H, (0, -.42, -.42), (.56, .56, .27))]
+    front = [(I, (0, -.6, 1.42), (.44, .52, .5)), (I, (0, -.66, .9), (.58, .6, .74))]
+    paint(o, [(BELLY, .09, face + front), (PAW, .12, [(H, (s * .68, -.02, .34), (.12, .1, .12)) for s in (-1, 1)])])
+    bpy.context.view_layer.update()
+
+    def on(x, z, out=0.):
+        """The point on the face straight in front of (x, z)."""
+        hit, p, _, _ = o.ray_cast(H @ Vector((x, -3, z)), H.to_3x3() @ Vector((0, 1, 0)))
+        return (H.inverted() @ p if hit else Vector((x, -.5, z))) + Vector((0, -out, 0))
+
+    def line(pts, r, m, out=.0):
+        clay(tube([H @ on(x, z, out) for x, z in pts], r, r * .8), m, .008, 0, 1)
+
+    dark = mat(NOSE, .3, .2)
+    n = on(0, -.035)
+    clay([ball(H @ (n + Vector((0, 0, .03))), (.155, .1, .075), q), ball(H @ (n + Vector((0, .0, -.035))), (.09, .09, .075), q)], dark, .012, .004, 4)
+    clay(ball(H @ (n + Vector((-.05, -.095, .06))), (.04, .012, .018), q), mat('FFFFFF', .2, 0), .006, 0, 1)
+    dip = {'happy': .1, 'puzzled': .0}.get(mood, .065)
+    if mood == 'puzzled':
+        line([(-.1, -.27), (-.03, -.245), (.05, -.265), (.12, -.24)], .017, dark)
+    else:
+        line([(0, -.1), (0, -.2)], .014, dark)
+        line([(-.25, -.19), (-.16, -.21 - dip * .7), (-.07, -.215 - dip * .6), (0, -.2), (.07, -.215 - dip * .6), (.16, -.21 - dip * .7), (.25, -.19)], .017, dark)
+    if mood == 'happy':
+        p = on(0, -.29)
+        clay(ball(H @ p, (.085, .03, .055), q), mat('C9736F', .5), .009, 0, 2)
+    for s in (-1, 1):
         for k in range(3):
-            clay(tube([(s * .36, -.72, -.13 - k * .05), (s * .66, -.74, -.1 - k * .09), (s * .96, -.66, -.09 - k * .13)], .013, .008), mat('FFF8EA', .5, 0), .007, 0, 1)
-        if mood == 'asleep':
-            clay(tube([(s * .37 - .14, -.61, .15), (s * .37 - .06, -.645, .08), (s * .37 + .06, -.645, .08), (s * .37 + .14, -.61, .15)], .032), mat(NOSE), .012, 0, 1)
-        elif mood == 'happy':
-            clay(tube([(s * .37 - .14, -.61, .11), (s * .37 - .06, -.645, .2), (s * .37 + .06, -.645, .2), (s * .37 + .14, -.61, .11)], .032), mat(NOSE), .012, 0, 1)
+            a = on(s * .3, -.12 - k * .05)
+            clay(tube([H @ a, H @ (a + Vector((s * .26, .02, .03 - k * .05))), H @ (a + Vector((s * .5, .14, .02 - k * .09)))], .0105, .006), mat('FFF6E6', .5, 0), .0055, 0, 1)
+            clay(ball(H @ on(s * (.13 + k * .055), -.15 - (k % 2) * .05), .012), mat('8A6A56'), .005, 0, 1)
+        x, z = s * .345, .085
+        if mood in ('happy', 'asleep'):
+            k = 1 if mood == 'happy' else -1
+            line([(x - .115, z - .035 * k), (x - .055, z + .035 * k), (x + .055, z + .035 * k), (x + .115, z - .035 * k)], .027, dark, .005)
         else:
-            clay(ball((s * .36, -.565, .13), (.135, .085, .165)), mat(NOSE, .16, 0), .012, 0, 3)
-            for dx, dz, r in ((-.045, .06, .042), (.04, -.055, .022)):
-                clay(ball((s * .36 + dx + look[0] * .03, -.652, .13 + dz + look[1] * .03), (r, .02, r)), mat('FFFFFF', .2, 0), .007, 0, 1)
-        lift = .06 if mood == 'puzzled' and s > 0 else 0
-        clay(ball((s * .37, -.52, .37 + lift), (.09, .045, .03), (0, s * (.25 if mood != 'puzzled' else .5), 0)), mat(PAW), .012, 0, 2)
-
-
-def body(arms, tail, feet=True):
-    clay([ball((0, .02, 1.0), (.6, .52, .85)), ball((0, .02, .62), (.72, .6, .6))], mat(FUR), .035, .05, 10)
-    clay(ball((0, -.2, .92), (.5, .46, .76)), mat(BELLY), .028, .035, 7)
-    if feet:
+            e = on(x, z)
+            clay(ball(H @ (e + Vector((0, .035, 0))), (.118, .085, .135), q), mat('4A2C22', .12, 0), .011, 0, 3)
+            clay(ball(H @ (e + Vector((look[0] * .02, .012, look[1] * .02))), (.085, .072, .1), q), mat('1E1416', .1, 0), .009, 0, 2)
+            for dx, dz, r in ((-.035, .05, .034), (.035, -.045, .017)):
+                clay(ball(H @ (e + Vector((dx + look[0] * .02, -.055, dz + look[1] * .02))), (r, .014, r), q), mat('FFFFFF', .2, 0), .006, 0, 1)
+        if mood == 'puzzled':
+            up = .06 if s > 0 else 0
+            line([(x - .09, z + .23 + (up if s < 0 else .02)), (x, z + .25 + up), (x + .09, z + .23 + (0 if s < 0 else up))], .02, mat(PAW), .0)
+    if feet == 'stand':
         for s in (-1, 1):
-            clay([ball((s * .36, -.42, .12), (.24, .33, .13))] + [ball((s * .36 + (k - 1) * .13, -.72, .12), (.075, .09, .08)) for k in range(3)], mat(PAW), .02, .02, 3)
-    clay(tube(tail, .24, .1), mat(FUR), .028, .035, 6)
+            clay([ball((s * .37, -.3, .13), (.25, .36, .14))] + [ball((s * .37 + (k - 1) * .135, -.62, .115), (.08, .1, .085)) for k in range(3)], mat(PAW, .66, .55), .02, .02, 4)
+    elif feet == 'up':  # lying back, soles showing
+        for s in (-1, 1):
+            clay(tube([(s * .42, -.35, .5), (s * .5, -.75, .42)], .23, .19), mat(FUR, .66, .55), .024, .02, 5)
+            clay([ball((s * .52, -.95, .52), (.19, .14, .27))] + [ball((s * .52 + (k - 1) * .115, -.98, .78), (.068, .075, .085)) for k in range(3)], mat(PAW, .66, .55), .018, .015, 4)
     for a in arms:
-        clay(tube(a, .19, .145), mat(FUR), .025, .03, 5)
-        end = Vector(a[-1])
-        d = (end - Vector(a[-2])).normalized()
-        side = d.cross(Vector((0, 1, 0))).normalized()
-        clay([ball(end + d * .06, .16)] + [ball(end + d * .19 + side * (k - 1) * .085, .06) for k in range(3)], mat(PAW), .016, .012, 3)
+        end, before = Vector(a[-1]), Vector(a[-2])
+        d = (end - before).normalized()
+        side = d.cross(Vector((0, 1, 0)))
+        side = side.normalized() if side.length > .15 else Vector((1, 0, 0))
+        arm = clay([tube(a, .205, .145)] + paw(end, d, side), painted(), .02, .02, 5)
+        paint(arm, [(PAW, .22, [(I, tuple(end + d * .06), (.3, .3, .3))])])
+    return o
 
 
 def rocks(ring, n, z=0, skip=()):
@@ -119,24 +192,26 @@ def rings(at, *sizes):
         clay(tube([(at[0] + r * math.cos(i * math.tau / 28), at[1] + r * .72 * math.sin(i * math.tau / 28), .085) for i in range(29)], .022), mat('C9E8EE', .25, .2), .014, 0, 2)
 
 
+FLOAT = [[(-.55, -.05, 1.42), (-.82, -.5, 1.22), (-.26, -.86, 1.17)], [(.55, -.05, 1.42), (.82, -.5, 1.16), (.24, -.88, 1.1)]]
+
+
+def floating(mood='calm', hold=True, tail=((0, .1, .0), (-.1, .0, -.55), (-.62, -.1, -.85), (-1.2, -.15, -.55)), turn=.35, tilt=-.58, nod=.06):
+    otter(mood, FLOAT, turn, tilt, nod, tail, 'up')
+    if hold:
+        clay([ball((0, -1.0, 1.16), (.2, .17, .19)), ball((.05, -1.0, 1.24), (.15, .14, .13))], mat('9DBBD3', .45, .5), .018, .02, 4)
+
+
 @shot
 def otter_hero():
     pond()
     rocks(2.36, 34, skip=((4.35, 5.3),))
-    rings((-.1, -.35), 1.62, 1.95)
-    at, lean, turn = Vector((-.62, .05, -.1)), .86, -.72
-    R = Matrix.Rotation(lean, 3, 'Y') @ Matrix.Rotation(turn, 3, 'Z')
-    place(at, turn, lean)
-    body([[(-.52, -.05, 1.45), (-.7, -.5, 1.12), (-.46, -.86, .98)], [(.52, -.05, 1.45), (.7, -.5, 1.12), (.46, -.86, .98)]],
-         [(0, .2, .35), (0, .15, .2), (0, .1, .1)])
-    top = at + R @ Vector((0, -.05, 2.08))
-    place(top + Vector((0, -.05, .1)), -.42, .2, 1.06)
-    head('calm', (-.6, -.6))
-    b = place(at)
-    b.matrix_world = Matrix.Translation(at + R @ Vector((0, -1.04, .98))) @ R.to_4x4() @ Matrix.Rotation(-.5, 4, 'X') @ Matrix.Scale(.78, 4)
-    book()
+    rings((-.05, -.25), 1.55, 1.9)
+    place((-.72, .1, -.62), -.62, .84, 1.22)
+    otter('calm', FLOAT, .5, -.5, .06, None, 'up')
+    clay([ball((0, -1.0, 1.16), (.2, .17, .19)), ball((.05, -1.0, 1.24), (.15, .14, .13))], mat('9DBBD3', .45, .5), .018, .02, 4)
     place((0, 0, 0))
-    clay(tube([(-1.05, .1, -.1), (-1.5, .0, .12), (-1.8, -.1, .5), (-1.72, -.15, .92)], .2, .09), mat(FUR), .028, .035, 6)
+    clay(tube([(-1.1, -.1, -.15), (-1.55, -.2, .1), (-1.8, -.25, .5), (-1.72, -.3, .95)], .24, .12), mat(FUR, .66, .55), .028, .03, 6)
+    place((0, 0, 0))
     blade(-1.55, 1.35, 2.5, .22, .2)
     blade(-1.05, 1.62, 3.1, -.2, .22, shade='8DB374')
     blade(-1.98, .92, 1.6, -.18, .16, shade='8DB374')
@@ -151,44 +226,33 @@ def otter_hero():
     shoot('otter-hero', 1200, 1000, (0, -16, 6.2), (0, 0, .98), 94, alpha=True)
 
 
-def pair():
-    place((-.86, 0, 0), .16)
-    body([[(-.5, -.05, 1.5), (-.86, -.2, 1.62), (-1.04, -.3, 2.05)], [(.5, -.05, 1.45), (.78, -.22, 1.12), (.86, -.3, .92)]], [(0, .3, .35), (-.55, .55, .16), (-1.1, .35, .2), (-1.35, .05, .5)])
-    place((-.86, -.06, 2.06), .16, .07)
-    head('happy')
-    place((.9, 0, 0), -.16, 0, .93)
-    body([[(.5, -.05, 1.45), (.72, -.42, 1.24), (.42, -.72, 1.16)], [(-.5, -.05, 1.45), (-.8, -.22, 1.14), (-.93, -.24, .98)]], [(0, .3, .35), (.55, .55, .16), (1.1, .35, .2), (1.35, .05, .5)])
-    place((.9, -.06, 1.92), -.2, -.07, .95)
-    head('calm')
-    place((1.22, -.98, 1.02), -.1, 0, .9)
-    star((0, 0, 0), .01)
+@shot
+def otter_desk():
+    """For Paper and clay: hugging a pencil beside its papers."""
+    place((1.75, .5, 0), -.3, 0, .82)
+    pile()
+    place((0, 0, 0))
+    pencil((-1.02, -.5, 0), 3.5, .25)
+    place((0, 0, 0), .1)
+    otter('calm', [[(-.55, -.05, 1.42), (-.95, -.3, 1.62), (-1.02, -.82, 1.78)], [(.55, -.05, 1.4), (.45, -.72, 1.12), (-.6, -.9, 1.06)]], -.16, -.08, .06, ((.3, .55, .2), (.95, .3, .16), (1.35, -.35, .16)))
+    lights()
+    shoot('otter-desk', 1100, 1100, (.45, -16, 3.6), (.45, 0, 1.62), ortho=5.1, alpha=True)
 
 
 @shot
 def otter_pair():
-    clay(cyl((0, .1, -.16), 2.15, .3, 96, .1), mat(SAND), .035, .04, 4)
-    pair()
-    place((1.25, -.78, 1.16), 0, 0, 1)
-    clay(ball((0, 0, 0), (.25, .2, .2)), mat('8FB9D2', .4), .016, .02, 3)
-    place((0, 0, 0))
-    for x, y, s, k in ((-1.75, -.5, .2, 0), (-1.5, -.85, .14, 2), (1.78, -.55, .19, 1), (1.6, -.86, .13, 4)):
-        clay(ball((x, y, .06), (s, s * .85, s * .65)), mat(STONES[k]), .018, .02, 3)
-    star((.05, -1.45, .06), .15)
+    """For Handmade: two friends hand in hand, with their books and a plant."""
+    place((-.98, 0, 0), .2)
+    otter('happy', [[(-.55, -.05, 1.42), (-.92, -.2, 1.7), (-1.08, -.32, 2.2)], [(.55, -.05, 1.4), (.86, -.2, 1.12), (.96, -.24, .9)]], .1, .06, 0, ((-.35, .5, .2), (-1.0, .4, .16), (-1.4, .1, .42)))
+    place((1.0, -.05, 0), -.2, 0, .9)
+    otter('calm', [[(-.55, -.05, 1.42), (-.88, -.2, 1.2), (-1.08, -.2, 1.02)], [(.55, -.05, 1.4), (.85, -.35, 1.12), (.6, -.78, .98)]], -.14, -.07, 0, ((.35, .5, .2), (1.0, .4, .16), (1.4, .05, .4)))
+    place((2.35, .5, 0), -.15, 0, .8)
+    for i, h in enumerate((ROSE, WHITE, 'F0C868', SKY)):
+        clay(box((random.uniform(-.06, .06), 0, .2 + i * .38), (1.9 - i * .08, 1.35, .35), .11, (0, 0, (-.05, .07, -.08, .05)[i])), mat(h), .03, .05, 5)
+    place((2.35, .5, 1.24), 0, 0, .5)
+    plant()
     lights()
-    shoot('otter-pair', 1100, 1000, (0, -16, 3.6), (0, 0, 1.32), 118, alpha=True)
-
-
-@shot
-def otter_faces():
-    for name, h, mood in (('otter-yes', 'BBD9C4', 'happy'), ('otter-no', 'F0D3A9', 'puzzled')):
-        fresh()
-        stage(h)
-        place((0, .1, 0), .12)
-        body([], [(0, .4, .4), (.2, .6, .2), (.4, .6, .2)], False)
-        place((0, 0, 2.02), .12, .0 if mood == 'happy' else .16)
-        head(mood)
-        lights()
-        shoot(name, 360, 360, (0, -12, 2.6), (0, 0, 1.92), 178)
+    shoot('otter-pair', 1250, 1000, (.4, -16, 4.2), (.4, 0, 1.45), ortho=6.1, alpha=True)
 
 
 @shot
