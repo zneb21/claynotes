@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { adding } from '../../app/adding'
 import { backupLater, lastBackup } from '../../app/prefs'
 import { useOffline, type Offline } from '../../app/offline'
+import { trySample } from '../../app/sample'
 import { useRun } from '../../app/quizStart'
 import { listCategories } from '../../data/categories'
 import { listDocuments } from '../../data/documents'
@@ -81,9 +82,14 @@ export function Today() {
               <p className="kick">Welcome to Claynotes</p>
               <h1>Start with a file</h1>
               <p>Add a lecture, slides or notes. It never leaves this device.</p>
-              <button className="go" onClick={() => adding.set({ to: '' })}>
-                Add files
-              </button>
+              <div className="pair">
+                <button className="go" onClick={() => adding.set({ to: '' })}>
+                  Add files
+                </button>
+                <button className="txt" onClick={() => void trySample()}>
+                  Try a sample
+                </button>
+              </div>
             </>
           )}
         </div>
