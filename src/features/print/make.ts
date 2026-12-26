@@ -2,10 +2,12 @@ import { fileTitle, fromCards, fromFile, isOutline, type Length } from '../../co
 import { pageColors } from '../../core/print/colors'
 import type { Look, Subject } from '../../core/print/layout'
 import type { FontName } from '../../core/print/pdf'
+import type { PrintJob, Reply, Told, Wish } from '../../core/print/pdf.worker'
 import type { Card, Category, Doc, Part } from '../../data/db'
 import { getOriginal, listParts } from '../../data/documents'
 import { listCards, listNotes } from '../../data/study'
 import { toHex } from '../../ui/palette'
+import { artist } from './draw'
 
 /** What goes in: some files, and the cards of a subject that belong to no file. */
 export type Choice = { subject: Category | null; files: Doc[]; cards: boolean }
@@ -50,8 +52,32 @@ async function textOf(file: Doc) {
 
 const byAge = <T extends { createdAt: number }>(list: T[]) => [...list].sort((a, b) => a.createdAt - b.createdAt)
 
+/** Sets the pages in the background, so the screen never freezes. The worker asks for the fonts and pictures it needs. */
+function build(job: PrintJob, looks: Pick<Category, 'picture' | 'photo'>[], signal: AbortSignal) {
+  const worker = new Worker(new URL('../../core/print/pdf.worker.ts', import.meta.url), { type: 'module' })
+  const pictures = artist(looks)
+  const give = (wish: Wish) => ('font' in wish ? loadFont(wish.font) : 'clay' in wish ? pictures.clay(...wish.clay) : pictures.art(...wish.art))
+  return new Promise<{ bytes: Uint8Array<ArrayBuffer>; pages: number }>((resolve, reject) => {
+    // Choices that changed again make this one useless, so it stops at once.
+    signal.addEventListener('abort', () => reject(new Error('Not needed any more')))
+    worker.onerror = (e) => reject(new Error(e.message || 'The printer stopped'))
+    worker.onmessage = async ({ data }: MessageEvent<Told>) => {
+      if ('done' in data) return resolve(data.done)
+      if ('error' in data) return reject(new Error(data.error))
+      let reply: Reply
+      try {
+        reply = { answer: data.ask, data: await give(data.wish) }
+      } catch (e) {
+        reply = { answer: data.ask, error: e instanceof Error ? e.message : String(e) }
+      }
+      worker.postMessage(reply)
+    }
+    worker.postMessage(job)
+  }).finally(() => worker.terminate())
+}
+
 /** Builds the PDF on this device. Null when what was chosen has nothing to print. */
-export async function makeReviewer(choices: Choice[], length: Length, look: Look) {
+export async function makeReviewer(choices: Choice[], length: Length, look: Look, signal: AbortSignal) {
   const subjects: (Subject & { look: Pick<Category, 'picture' | 'photo'> })[] = []
   for (const { subject, files, cards: withCards } of choices) {
     const cards: Card[] = await listCards({ categoryId: subject?.id ?? '' })
@@ -61,8 +87,8 @@ export async function makeReviewer(choices: Choice[], length: Length, look: Look
     if (blocks.length) subjects.push({ name: subject?.name ?? (files.length === 1 ? fileTitle(files[0]!.name) : 'My notes'), colors: pageColors(toHex(subject?.color ?? 'sand')), blocks, look: subject ?? { picture: 'papers' } })
   }
   if (!subjects.length) return null
-  const [{ makePdf }, { artist }] = await Promise.all([import('../../core/print/pdf'), import('./draw')])
-  const { bytes, pages } = await makePdf(subjects, look, loadFont, look.design === 'otter' ? artist(subjects.map((s) => s.look)) : undefined)
+  signal.throwIfAborted()
+  const { bytes, pages } = await build({ subjects: subjects.map(({ name, colors, blocks }) => ({ name, colors, blocks })), look, art: look.design === 'otter' }, subjects.map((s) => s.look), signal)
   const name = subjects.length > 1 ? 'My reviewer' : `${subjects[0]!.name.replace(/[\\/:*?"<>|\s]+/g, ' ').trim()} reviewer`
-  return { blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }), pages, name: `${name}.pdf` }
+  return { blob: new Blob([bytes], { type: 'application/pdf' }), pages, name: `${name}.pdf` }
 }

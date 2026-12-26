@@ -27,7 +27,7 @@ export const headingLike = (text: string) => {
 /** "MARIE CURIE (1898) – found radium" and "Osmosis: water moving..." say a term and then something about it. */
 const dashed = /^([\p{Lu}\p{N}][^.!?:]{1,70}?)(?:\s+[–—-]+\s+|:\s+)(\S.{3,})$/u
 const shouted = /^((?:(?:\p{Lu}[\p{Lu}\p{N}'’.-]*|&|\([^)]{1,20}\)),?\s+)+)(\p{Ll}.{8,})$/u
-function split(line: string): [string, string] | null {
+export function split(line: string): [string, string] | null {
   const loud = line.match(shouted)
   if (loud && inCapitals(loud[1]!) && words(loud[1]!).length <= 8) return [loud[1]!.trim(), upper(loud[2]!)]
   const said = line.match(dashed)

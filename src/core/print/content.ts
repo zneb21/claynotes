@@ -2,7 +2,7 @@ import type { Card, Note, Part } from '../../data/db'
 import { inCapitals } from '../ingest/pdfText'
 import { sidesOf } from '../sides'
 import { sentences, words } from '../text'
-import { shape } from './shape'
+import { shape, split } from './shape'
 
 /** One piece of a printed reviewer, from the biggest heading down to a single point. */
 export type Block =
@@ -30,7 +30,6 @@ export function isOutline(parts: Text[]): boolean {
 
 /** "THE LAYERS OF EARTH Earth’s inside is..." is a heading that ran into its first line. */
 const joined = /^((?:\p{Lu}[\p{Lu}'’-]*[,:&]? )+\p{Lu}[\p{Lu}'’-]+) (?=\p{Lu}[\p{Ll}’'])/u
-const named = /^([\p{L}\p{N}][^:.!?]{1,44}?)(?::| [–—-]) (\S.{3,})$/u
 const cleanTitle = (t: string) => t.replace(/\s*\((?:cont(?:inued|\.|'d)?|\d+(?:\s*(?:of|\/)\s*\d+)?)\)\s*$/i, '').trim()
 
 /** Follows the file's own headings, terms and points. */
@@ -75,11 +74,28 @@ export function fromOutline(parts: Text[]): Block[] {
       else if (bullet.test(line)) point(line.replace(bullet, ''), '-')
       else if (inCapitals(line) && line.length < 90) blocks.push({ kind: 'bar', text: line })
       else if (heads && (lists ? marked(next) : /:$/.test(line))) blocks.push({ kind: 'term', text: line })
-      else if (lists || named.test(line) || line.length > 160 || sentences(line).length > 1) blocks.push({ kind: 'text', text: line })
+      else if (lists || split(line) || line.length > 160 || sentences(line).length > 1) blocks.push({ kind: 'text', text: line })
       else point(line, '-')
     })
   }
-  return blocks
+  return lists ? blocks : apart(blocks)
+}
+
+/** Without bullets, nothing says that a line belongs to the term above it. Such lines go before the terms of their section. */
+function apart(blocks: Block[]): Block[] {
+  const out: Block[] = []
+  /** Where the first "Term – meaning" of this section went, while only such lines and loose points follow. */
+  let from = -1
+  for (const b of blocks) {
+    if (b.kind === 'item' && from >= 0) {
+      out.splice(from++, 0, b)
+      continue
+    }
+    if (b.kind !== 'text' || !split(b.text)) from = -1
+    else if (from < 0) from = out.length
+    out.push(b)
+  }
+  return out
 }
 
 /** "Why is it that leaves are green?" and "Because..." say one thing together. */
@@ -89,6 +105,12 @@ function plainly(question: string, answer: string): string | null {
   if (why) return /^Because /.test(answer) ? `${upper(why)} because ${answer.slice(8)}` : `${answer.replace(/[.]$/, '')}, which is why ${why}.`
   const when = question.match(/^What happens ((?:when|if) .+)\?$/)?.[1]
   return when && !/^(?:When|If) /.test(answer) ? `${upper(when)}, ${/^\p{Lu}\p{Ll}/u.test(answer) ? answer[0]!.toLowerCase() + answer.slice(1) : answer}` : null
+}
+
+/** "Restless Earth" and "The Restless Earth" name one thing. */
+const same = (a: string, b: string) => {
+  const [x, y] = [a, b].map((s) => s.toLowerCase().replace(/^(?:the|an?) /, ''))
+  return x === y
 }
 
 /** Turns notes written as questions back into terms and what to know about them. */
@@ -101,14 +123,16 @@ export function fromNotes(notes: Note[], length: Length): Block[] {
     const topic = topics.get(note.topic) ?? new Map<string, string[]>([['', []]])
     topics.set(note.topic, topic)
     const fact = plainly(front, back)
-    const term = fact || front.toLowerCase() === note.topic.toLowerCase() ? '' : front
+    const term = fact || same(front, note.topic) ? '' : front
     const known = [...topic.keys()].find((k) => k.toLowerCase() === term.toLowerCase()) ?? term
     const said = topic.get(known) ?? []
     for (const text of sentences(fact ?? back)) if (!said.includes(text)) said.push(text)
     topic.set(known, said)
   }
-  return [...topics].flatMap(([topic, terms]) => [
-    { kind: 'bar' as const, text: topic },
+  // The first heading of a Word file is kept with the title above it, as in "The Restless Earth: Volcanoes".
+  const [title, first] = [...topics.keys()].filter((t) => t.includes(': ')).length === 1 ? ([...topics.keys()][0]!.match(/^(.{3,60}?): (.{2,60})$/)?.slice(1) ?? []) : []
+  return [...topics].flatMap(([topic, terms], i) => [
+    ...(i === 0 && title && first ? [{ kind: 'title' as const, text: title }, { kind: 'bar' as const, text: first }] : [{ kind: 'bar' as const, text: topic }]),
     ...[...terms].flatMap(([term, said]) => [...(term ? [{ kind: 'term' as const, text: term }] : []), ...said.map((text) => ({ kind: 'item' as const, mark: '-', text }))]),
   ])
 }
@@ -126,7 +150,10 @@ export function fromCards(cards: Card[]): Block[] {
   ]
 }
 
-export const fileTitle = (name: string) => name.replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[_]+/g, ' ').trim()
+export function fileTitle(name: string) {
+  const title = name.replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[_]+/g, ' ').trim()
+  return title.charAt(0).toUpperCase() + title.slice(1)
+}
 
 /** Everything one file adds to a reviewer. */
 export function fromFile(file: { name: string; parts: Text[]; notes: Note[]; cards: Card[] }, length: Length): Block[] {

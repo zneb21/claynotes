@@ -85,16 +85,16 @@ function Maker({ subjects, files, cards, from }: { subjects: Category[]; files: 
 
   useEffect(() => {
     if (!latest.current.length) return
-    let live = true
+    const control = new AbortController()
     // Waits for typing and quick taps to settle.
     const timer = setTimeout(() => {
-      makeReviewer(latest.current, length, { design, paper, text, name: name.trim(), course: course.trim() }).then(
-        (file) => live && setMade(file ? { key, state: 'ready', file } : { key, state: 'empty' }),
-        () => live && setMade({ key, state: 'failed' }),
+      makeReviewer(latest.current, length, { design, paper, text, name: name.trim(), course: course.trim() }, control.signal).then(
+        (file) => !control.signal.aborted && setMade(file ? { key, state: 'ready', file } : { key, state: 'empty' }),
+        () => !control.signal.aborted && setMade({ key, state: 'failed' }),
       )
     }, 350)
     return () => {
-      live = false
+      control.abort()
       clearTimeout(timer)
     }
   }, [key, length, design, paper, text, name, course])

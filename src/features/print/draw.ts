@@ -1,5 +1,6 @@
 import type { Category } from '../../data/db'
-import { SHADOW, type Artist } from '../../core/print/pdf'
+import { SHADOW } from '../../core/print/layout'
+import type { Artist } from '../../core/print/pdf'
 import { artUrl } from '../../ui/Art'
 import { poseUrl } from '../../ui/Mascot'
 

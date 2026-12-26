@@ -1,6 +1,6 @@
 import fontkit from '@pdf-lib/fontkit'
 import { PDFDocument, rgb, type PDFFont, type PDFImage } from 'pdf-lib'
-import { layOut, papers, type Face, type Look, type Mark, type Measure, type Subject } from './layout'
+import { layOut, papers, SHADOW, type Face, type Look, type Mark, type Measure, type Subject } from './layout'
 
 export type FontName = 'nunito-600' | 'nunito-800' | 'nunito-more' | 'grandstander-700' | 'barlow-400' | 'barlow-700' | 'lobster-400' | 'sans'
 /** Pictures as PNG. Without them, clay becomes plain boxes and the otter is left out. */
@@ -72,9 +72,11 @@ export async function makePdf(subjects: Subject[], look: Look, loadFont: (name: 
       for (const m of marks) {
         if (m.kind === 'text') {
           let x = m.x
-          for (const run of split(m.text, m.face)) {
+          const runs = split(m.text, m.face)
+          for (const [i, run] of runs.entries()) {
             page.drawText(run.text, { x, y: height - m.y, size: m.size, font: run.font, color: paint(m.color) })
-            x += run.font.widthOfTextAtSize(run.text, m.size)
+            // Shaping text is the slow part of a page, so the last run is not measured for nothing.
+            if (i < runs.length - 1) x += run.font.widthOfTextAtSize(run.text, m.size)
           }
         } else if (m.kind === 'line') page.drawRectangle({ x: m.x, y: height - m.y - m.h, width: m.w, height: m.h, color: paint(m.color) })
         else if (m.kind === 'box') box(m)
@@ -95,6 +97,3 @@ export async function makePdf(subjects: Subject[], look: Look, loadFont: (name: 
   }
   return { bytes: await pdf.save(), pages: count }
 }
-
-/** Room around moulded clay for its shadow, in points. */
-export const SHADOW = 5

@@ -65,7 +65,7 @@ test('justified text is not a table, and a hyphen Word saved with gaps closes up
 
 test('files read before this still split a heading from its first line', () => {
   const parts = [{ title: '', text: 'THE LAYERS OF EARTH Earth’s inside has three layers:\n- One\n- Two\n1. First\n2. Second' }]
-  expect(fromFile({ name: 'x', parts, notes: [], cards: [] }, 1).map((b) => ('text' in b ? b.text : ''))).toEqual(['x', 'THE LAYERS OF EARTH', 'Earth’s inside has three layers:', 'One', 'Two', 'First', 'Second'])
+  expect(fromFile({ name: 'x', parts, notes: [], cards: [] }, 1).map((b) => ('text' in b ? b.text : ''))).toEqual(['X', 'THE LAYERS OF EARTH', 'Earth’s inside has three layers:', 'One', 'Two', 'First', 'Second'])
 })
 
 test('slides become sections, and tables stay tables', () => {
@@ -160,6 +160,30 @@ test('typed notes keep their headings, terms and lists apart', () => {
     'item: Open by day',
     'item: Close at night',
   ])
+})
+
+test('a loose line never sits under a term it does not belong to', () => {
+  const parts = [{ title: 'Kinds of rock', text: 'Igneous – cooled magma\nLayered – pressed mud\nGranite\nMarble\nMARY STONE mapped the ocean floor' }]
+  const said = fromFile({ name: 'lesson.pptx', parts, notes: [], cards: [] }, 3).map((b) => ('text' in b ? `${b.kind}: ${b.text}` : ''))
+  expect(said).toEqual(['title: Lesson', 'bar: Kinds of rock', 'item: Granite', 'item: Marble', 'term: Igneous', 'item: Cooled magma', 'term: Layered', 'item: Pressed mud', 'term: Mary Stone', 'item: Mapped the ocean floor'])
+})
+
+test('the title of a Word file is not repeated as a term', () => {
+  const note = (topic: string, question: string, answer: string) => ({ topic, question, answer, terms: [], level: 1 }) as unknown as Note
+  const blocks = fromFile({ name: 'x.docx', parts: [{ title: '', text: 'One long sentence that says something. Another one follows it.' }], notes: [note('The Restless Earth: Volcanoes', 'What is the restless Earth: Volcanoes?', 'Hills can erupt.'), note('Rivers', 'What is a delta?', 'Land at a river mouth.')], cards: [] }, 2)
+  expect(blocks.map((b) => ('text' in b ? `${b.kind}: ${b.text}` : ''))).toEqual(['title: The Restless Earth', 'bar: Volcanoes', 'item: Hills can erupt.', 'bar: Rivers', 'term: Delta', 'item: Land at a river mouth.'])
+})
+
+test('one leftover point does not get a page of its own', () => {
+  const measure = (text: string, _: string, size: number) => text.length * size * 0.5
+  const look = { design: 'simple', paper: 'a4', text: 'medium', name: '', course: '' } as const
+  const colors = pageColors('#9ed3dc')
+  const made = (n: number) => layOut([{ name: 'A', colors, blocks: Array.from({ length: n }, (_, i) => ({ kind: 'item' as const, mark: '-', text: `Point ${i}` })) }], look, measure).length
+  let fits = 1
+  while (made(fits + 1) === 1) fits++
+  // At full size two pages would start sooner, with one line on the second.
+  const line = 10.5 * 1.35
+  expect(fits * line).toBeGreaterThan((842 - 40 - 53) * 2 * 1.02)
 })
 
 test('a paragraph in larger letters than the rest of its page is not a title', () => {
