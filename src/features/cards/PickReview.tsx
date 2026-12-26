@@ -39,7 +39,16 @@ export function PickReview() {
         <Icon name="back" />
         Today
       </a>
-      <Stage pose="read" tone="sage" title="What do you want to review?" text={due ? `${plural(due, 'card')} ready now. Mixing subjects helps you tell them apart.` : 'Nothing is due, but you can always go over a subject again.'} />
+      <Stage
+        pose="read"
+        tone="sage"
+        title="What do you want to review?"
+        text={due ? `${plural(due, 'card')} ready now. Mixing subjects helps you tell them apart.` : 'Nothing is due, but you can always go over a subject again.'}
+      >
+        <a className="txt" href="#/print">
+          Print a reviewer
+        </a>
+      </Stage>
       <div className="panel">
         <ScopePicker {...data} count={count} unit="card" open={(scope) => `cards/${scope || (due ? 'due' : 'all')}`} />
       </div>

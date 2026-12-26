@@ -112,7 +112,14 @@ export function Results({ id }: { id: string }) {
       </ul>
       <div className="panel first">
         <Head icon="target" title="Areas to improve" />
-        {weak.length ? <TopicList topics={weak} /> : <p className="lead">{fresh.length && !good.length ? 'Not enough answers yet. A topic needs 3 before it is judged.' : 'Nothing under 75% right now.'}</p>}
+        {weak.length ? (
+          <>
+            <TopicList topics={weak} />
+            <a className="txt" href={`#/print/file:${[...new Set(weak.map((t) => t.documentId))].join(',')}`}>
+              Print a reviewer
+            </a>
+          </>
+        ) : <p className="lead">{fresh.length && !good.length ? 'Not enough answers yet. A topic needs 3 before it is judged.' : 'Nothing under 75% right now.'}</p>}
         {good.length > 0 && (
           <>
             <h2 className="sub">Going well</h2>

@@ -61,6 +61,11 @@ export function SubjectPage({ id }: { id: string }) {
                 Review cards
               </a>
             )}
+            {(!!files?.length || !!cards?.length) && (
+              <a className="txt" href={`#/print/subject:${id}`}>
+                Print a reviewer
+              </a>
+            )}
             {!!files?.length && (
               <a className="txt" href={`#/map/${id}`}>
                 Topic map

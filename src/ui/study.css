@@ -28,7 +28,7 @@
 .app .overview{font-size:19px;line-height:1.5;max-width:33em;margin-top:12px;text-wrap:pretty}
 .app .note-tools .seg{margin-right:auto}
 .app .note-tools{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:6px;border-bottom:1.5px solid var(--line)}
-.app .main-tools{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.app .main-seg button{font-size:19px}
+.app .main-tools .row{margin:0;gap:12px}.app .main-tools{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.app .main-seg button{font-size:19px}
 .app .seg{display:flex;gap:20px}
 .app .seg button{min-height:48px;min-width:46px;text-align:left;font-weight:600;color:var(--soft);position:relative}
 .app .seg [aria-pressed=true]{color:var(--ink);font-weight:700}

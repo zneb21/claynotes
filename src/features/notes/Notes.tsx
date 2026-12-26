@@ -102,9 +102,16 @@ export function Notes({ file, show }: { file: Doc; show: (n: number) => void }) 
             Flashcards{cards?.length ? ` (${cards.length})` : ''}
           </button>
         </div>
-        <button className="txt" onClick={() => setImproving(true)}>
-          Improve
-        </button>
+        <span className="row">
+          {!!(notes?.length || cards?.length) && (
+            <a className="txt" href={`#/print/file:${file.id}`}>
+              Print a reviewer
+            </a>
+          )}
+          <button className="txt" onClick={() => setImproving(true)}>
+            Improve
+          </button>
+        </span>
       </div>
       {tab === 'cards' ? (
         <CardList cards={cards} documentId={file.id} categoryId={file.categoryId} study={`cards/file:${file.id}`} />

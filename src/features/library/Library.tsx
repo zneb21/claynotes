@@ -42,6 +42,11 @@ export function Library() {
         <button className="go" onClick={() => adding.set({ to: '' })}>
           Add files
         </button>
+        {!!files?.length && (
+          <a className="txt" href="#/print">
+            Print a reviewer
+          </a>
+        )}
         <a className="txt" href="#/search">
           <Icon name="search" />
           Search

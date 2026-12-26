@@ -213,7 +213,14 @@ export function Today() {
         </div>
         {!!subjects?.length && (
           <div className="subs">
-            <h2>Subjects</h2>
+            <div className="subs-top">
+              <h2>Subjects</h2>
+              {files.length > 0 && (
+                <a className="txt" href="#/print">
+                  Print a reviewer
+                </a>
+              )}
+            </div>
             <SubjectGrid subjects={subjects} files={files} {...(data && { due: data.due })} />
           </div>
         )}
