@@ -5,8 +5,11 @@ const site = process.env.SITE_URL
 
 export default defineConfig({
   testDir: 'e2e',
+  fullyParallel: true,
+  workers: process.env.CI ? 2 : 4,
   use: {
     baseURL: site ?? 'http://localhost:4174/claynotes/',
+    actionTimeout: 10_000,
     channel: process.env.CHANNEL,
     viewport: { width: 820, height: 1180 },
   },

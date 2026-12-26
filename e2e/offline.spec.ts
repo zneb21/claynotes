@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { biology, pdf, pptx } from '../tests/fixtures'
+import { addFiles, addSubject, file } from './helpers'
 
 test('opens and keeps working with no network after the first visit', async ({ page, context }) => {
   const outside: string[] = []
@@ -7,12 +9,12 @@ test('opens and keeps working with no network after the first visit', async ({ p
   await expect(page.getByText('Ready offline')).toBeVisible({ timeout: 45_000 })
   await context.setOffline(true)
   await page.reload()
-  await page.getByRole('button', { name: 'New subject' }).click()
-  await page.getByLabel('Name').fill('Biology')
-  await page.getByRole('button', { name: 'Add subject' }).click()
-  await expect(page.getByRole('heading', { name: 'Biology' })).toBeVisible()
+  await addSubject(page, 'Biology')
+  await addFiles(page, [file('Leaves.pdf', pdf([{ title: 'Photosynthesis', text: biology }])), file('Slides.pptx', await pptx([{ title: 'Leaf', lines: ['Green'] }]))], 'Biology')
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Biology' })).toBeVisible()
+  await page.getByRole('link', { name: 'Slides' }).waitFor()
+  await page.getByRole('link', { name: 'Leaves' }).click()
+  await expect(page.getByText('Page 1 of 1')).toBeVisible()
   expect(outside).toEqual([])
 })
 

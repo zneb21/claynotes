@@ -1,11 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
-
-async function add(page: Page, name: string) {
-  await page.getByRole('button', { name: 'Add', exact: true }).click()
-  await page.getByLabel('Name').fill(name)
-  await page.getByRole('button', { name: 'Add subject' }).click()
-  await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
-}
+import { expect, test } from '@playwright/test'
+import { addSubject as add } from './helpers'
 
 test('add, edit, delete and undo a subject', async ({ page }) => {
   await page.goto('./')
@@ -28,6 +22,7 @@ test('refuses a repeated name and says why', async ({ page }) => {
   await page.goto('./')
   await add(page, 'Biology')
   await page.getByRole('button', { name: 'Add', exact: true }).click()
+  await page.getByRole('button', { name: 'New subject' }).last().click()
   await page.getByLabel('Name').fill('biology')
   await page.getByRole('button', { name: 'Add subject' }).click()
   await expect(page.getByRole('alert')).toHaveText('You already have a subject called biology.')
