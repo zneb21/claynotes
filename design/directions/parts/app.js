@@ -2,7 +2,16 @@
 const $$=(s,r=document)=>[...r.querySelectorAll(s)]
 const Q=[
 {q:'Where do the light-dependent reactions happen?',a:['In the stroma','In the thylakoid membranes','In the cell wall','In the stomata'],c:1,s:'Slide 6',e:'Chlorophyll sits in the thylakoid membranes, so that is where light is caught, water is split and oxygen is released.',w:{0:'The stroma is where the Calvin cycle runs.',2:'The cell wall is outside the chloroplast and only supports the cell.',3:'Stomata are pores that let gases in and out of the leaf.'}},
-{q:'What does a plant save when its stomata close?',a:['Light','Sugar','Water','Oxygen'],c:2,s:'Slide 11',e:'Water vapour escapes through open stomata. Closing them keeps it in, but also lets in less carbon dioxide.',w:{0:'Stomata do not control how much light reaches the leaf.',1:'Sugar is moved through the veins, not the stomata.',3:'Oxygen is a waste gas here, so the plant does not need to keep it.'}}]
+{q:'Why does closing the stomata slow photosynthesis?',a:['Less light can reach the chlorophyll inside the leaf','Sugar can no longer leave the leaf through its veins','Less carbon dioxide can enter for the Calvin cycle','Oxygen builds up and breaks the thylakoid membranes'],c:2,s:'Slide 11',e:'Carbon dioxide enters through open stomata, and the Calvin cycle needs it to build sugar.',w:{0:'Stomata do not control how much light reaches the leaf.',1:'Sugar moves through the veins, not the stomata.',3:'Extra oxygen does not break the membranes.'}}]
+// Answers sit 2 by 2 when every one is short enough to read at a glance there, or else in one column
+const fit=(box)=>{
+ box.classList.remove('two')
+ if(!box.offsetWidth||box.offsetWidth<560)return
+ box.classList.add('two')
+ const lines=(e)=>Math.round(e.offsetHeight/parseFloat(getComputedStyle(e).lineHeight))
+ if([...box.querySelectorAll('.choice>span')].some(e=>e.textContent.length>36||lines(e)>2))box.classList.remove('two')
+}
+const seen=new WeakMap(),watch=new ResizeObserver(es=>es.forEach(({target:t,contentRect:r})=>{if(seen.get(t)!==r.width){seen.set(t,r.width);fit(t)}}))
 let dir='d',screen='today',timer
 const look=document.querySelector('.look')
 try{dir=localStorage.getItem('claynotes-theme')||dir}catch{/* storage can be blocked */}
@@ -43,6 +52,7 @@ function quiz(root,n){
    fb.scrollIntoView({block:'nearest'});fb.children[1].onclick=()=>check(true);fb.children[2].onclick=()=>check(false)
   }
   return b}))
+ fit(box);watch.observe(box)
 }
 const cover=(q,open)=>{q.setAttribute('aria-expanded',open);q.nextElementSibling.hidden=!open}
 document.addEventListener('click',e=>{

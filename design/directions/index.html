@@ -30,52 +30,66 @@ svg{display:block;max-width:100%}
 .look [aria-pressed=true]{font-weight:800}.look [aria-pressed=true] img{outline:4px solid #9c3d5c;outline-offset:3px}
 .look .done{display:block;margin:18px 0 0 auto;min-height:48px;padding:0 26px;border-radius:16px;background:#9c3d5c;color:#fff;font-weight:700}
 
-.T{--ink:#2e2a3b;--soft:#5b5766;--rose:#9c3d5c;--line:#d9dcc6;--rail:96px;color:var(--ink);padding-left:var(--rail);font:var(--body)}
+.T{overflow-x:hidden;--ink:#2e2a3b;--soft:#5b5766;--rose:#9c3d5c;--gap:18px;--rail:122px;color:var(--ink);padding:16px 18px 18px var(--rail);font:var(--body)}
 .T h1,.T h2{font:var(--head);line-height:1.05;letter-spacing:var(--track);text-wrap:balance}
-.T h2{font-size:27px}
+.T h2{font-size:25px}
 .T img{display:block;max-width:none}
 .T b{font-weight:700;color:var(--ink)}
-.T .kick{font-weight:700;font-size:18px}
-.T .go{height:64px;padding:0 34px;color:#fff;font:var(--btn);display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap}
+.T .kick{font-weight:700;font-size:17px}
+.T .hint{color:var(--soft);font-size:15.5px;margin:5px 0 6px}
+.T .go{height:62px;padding:0 32px;color:#fff;font:var(--btn);display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap}
 .T .txt{font-weight:700;color:var(--rose);min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap}
-.T nav{position:fixed;left:0;top:56px;bottom:0;width:var(--rail);z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--page);border-right:1.5px solid var(--line)}
-.T nav button{width:92px;height:88px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:14px;font-weight:600}
-.T nav i{width:54px;height:50px;display:grid;place-content:center;position:relative;isolation:isolate}
+.T .panel{background:var(--card);border:1.5px solid var(--line);border-radius:var(--round);padding:22px 24px}
+/* sidebar */
+.T nav{position:fixed;left:14px;top:72px;bottom:18px;width:92px;z-index:9;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;isolation:isolate}
+.T nav button{width:84px;height:82px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:14px;font-weight:600}
+.T nav i{width:52px;height:48px;display:grid;place-content:center;position:relative;isolation:isolate}
 .T nav i::before{content:none;position:absolute;inset:-2px 0;z-index:-1}
 .T nav [aria-current] i::before,.T nav .plus i::before{content:''}
-.T nav svg{width:27px;height:27px}
+.T nav svg{width:26px;height:26px}
 .T nav [aria-current]{font-weight:800}
-.T nav .plus{margin-top:auto;margin-bottom:14px}.T nav [data-go=today]{margin-top:auto}
-.T .hero{position:relative;aspect-ratio:2360/990;overflow:hidden}
-.T .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.T .results .hero{aspect-ratio:2200/780}
-.T .say{position:absolute;left:40px;top:0;bottom:0;width:45%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.T .say h1{font-size:var(--big);line-height:.95;margin:8px 0 12px}
-.T .say p:not(.kick){font-size:19px;max-width:22em;margin-bottom:26px;font-weight:600;text-wrap:pretty}
-.T .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:24px 48px;padding:26px 38px 30px 40px}
-.T .hint{color:var(--soft);font-size:16px;margin:4px 0 10px}
+.T nav .plus{margin-top:auto}
+/* Today and Results: what to do now, then what is weak, then everything else */
+.T .board{min-height:100%;padding-top:26px;display:grid;gap:var(--gap);grid-template:"hero exam" auto "hero first" auto "subs first" 1fr/minmax(0,1.62fr) minmax(0,1fr)}
+.T .results{grid-template:"hero first" auto "subs first" 1fr/minmax(0,1.62fr) minmax(0,1fr)}
+.T .hero{grid-area:hero;position:relative;display:flex;align-items:center;min-height:400px;padding:30px 34px}
+.T .results .hero{min-height:360px}
+.T .say{position:relative;z-index:1;width:50%}
+.T .say h1{font-size:var(--big);line-height:.95;margin:10px 0 14px}
+.T .say p:not(.kick){font-size:18px;max-width:19em;margin-bottom:24px;text-wrap:pretty}
+.T .art{position:absolute;right:20px;bottom:16px;width:48%;height:auto;overflow:visible}
+.T .exam{grid-area:exam;background:#34313f;color:#fff;border-radius:var(--round);padding:20px 24px}
+.T .exam .kick{color:#f3d58c}
+.T .exam .big{font:var(--head);font-size:34px;letter-spacing:var(--track);margin:4px 0 14px}
+.T .meter{height:14px;border-radius:7px;background:#5a5668;margin-bottom:9px;overflow:hidden}
+.T .meter i{display:block;height:100%;border-radius:7px;background:#f3d58c}
+.T .first{grid-area:first;align-self:start}
+.T .subs{grid-area:subs}.T .results .subs{align-self:start}.T .results .art{width:42%}
 .T .topics li+li{border-top:1.5px solid var(--line)}
-.T .topics button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:66px;font-size:16px;color:var(--soft)}
-.T .topics b,.T .subjects b{display:block;font-size:19px;line-height:1.25}
-.T .days{display:flex;gap:7px;flex:none}
-.T .days i{width:26px;height:26px;border-radius:50%;border:2.5px dashed #a9ad93}
-.T .sub{margin-top:22px}
-.T .subjects{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
-.T .subjects button{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--soft);line-height:1.3}
-.T .pic{flex:none;width:104px;height:88px;border-radius:20px;overflow:hidden}
-.T .pic img{width:100%;height:100%;object-fit:cover}
-.T .subjects b{font-size:18px;line-height:1.15;margin-bottom:2px}
-.T .doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:100%}
-.T .src{display:flex;flex-direction:column;background:var(--sky)}
+.T .topics button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:82px;font-size:15.5px;color:var(--soft)}
+.T .topics b{display:block;font-size:18px;line-height:1.3}
+.T .days{display:flex;gap:6px;flex:none}
+.T .days i{width:25px;height:25px;border-radius:50%;border:2.5px dashed #a9a793}
+.T .sub{margin-top:20px}
+.T .subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;margin-top:34px}
+.T .subjects button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:186px;padding:0 14px 16px;font-size:14.5px;line-height:1.3}
+.T .subjects button:first-child{height:204px}
+.T .subjects b{font-size:17px;line-height:1.15;margin-bottom:3px}
+.T .pic{position:absolute;left:8px;right:8px;top:-28px;height:132px;display:grid;place-items:center}
+.T .pic>*{width:100%;height:100%;object-fit:contain}
+/* document: the slide beside its notes */
+.T .doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:var(--gap);min-height:100%}
+.T .src{display:flex;flex-direction:column;padding:20px 8px}
 .T .cell{container-type:inline-size;position:relative;aspect-ratio:4/3;margin-top:auto}
 .T .pos{position:relative;height:100%}
+.T .cell img{width:100%;height:100%}
 .T .tag{position:absolute;font-weight:700;font-size:16px;line-height:1;white-space:nowrap;translate:-50% 0}
 .T .tag::after{content:'';position:absolute;left:50%;top:calc(100% + 5px);width:2px;height:var(--h);background:var(--ink)}
 .T .tag.up::after{top:auto;bottom:calc(100% + 5px)}
-.T .cap{padding:0 34px;margin-top:14px}.T .cap p{font-size:16px;margin-top:6px}
-.T .thumbs{display:flex;gap:4px;padding:16px 26px 26px;margin-bottom:auto}
-.T .thumbs button{width:52px;height:52px;font-weight:700;font-size:18px;text-align:center;position:relative;border-radius:50%;isolation:isolate}
-.T .notes{padding:22px 40px 30px;max-width:720px}
+.T .cap{padding:0 22px;margin-top:18px}.T .cap p{font-size:16px;margin-top:6px}
+.T .thumbs{display:flex;gap:4px;padding:14px 14px 0;margin-bottom:auto}
+.T .thumbs button{width:50px;height:50px;font-weight:700;font-size:18px;text-align:center;position:relative;isolation:isolate}
+.T .notes{padding:20px 32px 22px 42px}
 .T .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px -6px}
 .T .back{min-height:48px;display:flex;align-items:center;gap:4px;font-weight:700;color:var(--rose);font-size:18px}
 .T .notes h1{font-size:46px;margin-bottom:10px}
@@ -92,91 +106,106 @@ svg{display:block;max-width:100%}
 .T .ans{font-size:18.5px;line-height:1.5;padding:2px 0 6px;max-width:34em}
 .T mark{background:linear-gradient(#0000 58%,var(--mark) 58% 92%,#0000 92%);color:inherit;font-weight:700}
 .T .more{display:none}.T[data-len=long] .more{display:block}.T[data-len=short] .std{display:none}
-.T .quiz{display:flex;flex-direction:column;min-height:100%}
-.T .in{width:min(780px,100% - 72px);margin-inline:auto}
-.T .top{background:var(--pinkband);padding:26px 0 30px}
-.T .beads{display:flex;gap:6px;margin:0 0 18px -5px}
-.T .beads i{width:30px;height:30px;position:relative}
-.T .beads i::before{content:'';position:absolute;inset:8px;border-radius:50%;background:#9c3d5c4d}
-.T .quiz h1{font-size:clamp(34px,3.7vw,46px);margin-top:4px;line-height:1.1}
-.T .choices{display:grid;gap:14px;margin-top:26px}
-.T .choice{min-height:74px;padding:8px 26px;font-size:20px;font-weight:700;display:flex;align-items:center;gap:18px;line-height:1.25;position:relative}
+/* quiz: one question, nothing else. Short answers sit 2 by 2, long ones in a single column */
+.T .quiz{display:flex;flex-direction:column;justify-content:center;min-height:100%;width:min(900px,100%);margin-inline:auto}
+.T .ask{padding:26px 34px 32px}
+.T .beads{display:flex;gap:5px;margin:0 0 18px -6px}
+.T .beads i{width:28px;height:28px;position:relative}
+.T .beads i::before{content:'';position:absolute;inset:8px;border-radius:50%;background:#9c3d5c47}
+.T .quiz h1{font-size:clamp(32px,3.5vw,42px);margin-top:4px;line-height:1.12}
+.T .choices{display:grid;gap:14px;margin-top:20px}
+.T .choices.two{grid-template-columns:1fr 1fr;gap:18px}
+.T .choice{min-height:72px;padding:10px 26px;font-size:19.5px;font-weight:700;display:flex;align-items:center;gap:16px;line-height:1.3;position:relative}
+.T .two .choice{min-height:116px}
 .T .choice i{font:var(--btn);font-size:23px;width:28px;flex:none;color:var(--rose);display:grid;place-content:center}
 .T .choice.yes i,.T .choice.no i{color:var(--ink)}
 .T .choice:disabled{cursor:default}
 .T .quiz:is([data-state=right],[data-state=wrong]) .choice:not(.yes,.no){opacity:.6}
-.T [data-feedback]{min-height:150px;padding:20px 0 24px;display:flex;align-items:center;gap:22px}
+.T [data-feedback]{min-height:150px;padding:22px 4px 0;display:flex;align-items:center;gap:22px}
 .T [data-feedback]>div{flex:1}
 .T [data-feedback] strong{display:block;font:var(--head);font-size:24px;line-height:1.15;letter-spacing:var(--track);margin-bottom:4px}
 .T [data-feedback] p{font-size:17px;line-height:1.45;text-wrap:pretty}
-.T .sure{gap:14px;justify-content:flex-start}.T .sure p{font-weight:700;margin-right:6px}
+.T .sure{gap:14px}.T .sure p{font-weight:700;margin-right:6px}
 .T .wait{color:var(--soft)}
-.T .face{width:92px;height:92px;flex:none;border-radius:50%;overflow:hidden;align-self:flex-start;margin-top:4px}
+.T .face{width:88px;height:88px;flex:none;border-radius:var(--round);overflow:hidden;align-self:flex-start;margin-top:4px}
 .T .face img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;scale:1.25;translate:0 6%}
 .T .missed li{padding:12px 0;border-bottom:1.5px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;font-size:18px;line-height:1.35}
 .T .missed li:last-child{border:0}.T .missed b{grid-column:1/-1}.T .missed s{color:var(--rose);margin-right:10px}
 @media(max-width:900px){
-.T .hero{aspect-ratio:1500/1540}.T .hero img{object-position:50% 100%}.T .results .hero{aspect-ratio:1500/760}
-.T .today .say{width:auto;right:36px;left:36px;justify-content:flex-start;padding-top:26px}.T .today .say p:not(.kick){margin-bottom:8px;max-width:none}.T .today .say .go{align-self:flex-end}.T .today .say h1{font-size:68px}
-.T .results .say{left:32px;width:56%}.T .results .say h1{font-size:62px}
-.T .cols{grid-template-columns:1fr;padding:22px 32px 26px}.T .pic{width:92px;height:76px}
-.T .doc{grid-template-columns:1fr;grid-template-rows:auto 1fr}.T .src{display:block}.T .cell{aspect-ratio:4/2.35;overflow:hidden}.T .cell .pos{position:absolute;inset:auto 0;top:50%;translate:0 -52%;aspect-ratio:4/3;width:100%}.T .thumbs{padding:10px 28px 16px}.T .cap{margin-top:4px}
-.T .choice{min-height:84px}}
-@media(max-width:600px){.T{scroll-padding-bottom:96px;padding:0 0 84px}.T nav{inset:auto 0 0;width:auto;height:84px;flex-direction:row;gap:0;border:0;border-top:1.5px solid var(--line)}.T nav button{flex:1;width:auto;font-size:12.5px}.T nav .plus,.T nav [data-go=today]{margin:0}
-.T .hero,.T .results .hero{aspect-ratio:auto;display:flex;flex-direction:column}.T .hero img{position:static;height:auto;aspect-ratio:1/.78;object-position:50% 100%}.T .results .hero img{aspect-ratio:1/.52}
-.T .hero .say,.T .today .say{position:relative;left:0;right:0;width:auto!important;padding:18px 20px 26px;background:var(--page)}.T .say h1,.T .today .say h1{font-size:50px}.T .say .go,.T .today .say .go{align-self:flex-start;margin-top:10px}
-.T .cols{padding:20px;gap:30px}.T .subjects{grid-template-columns:1fr}.T .tag{font-size:13px}.T .cap,.T .notes{padding-inline:20px}.T .thumbs{padding-inline:12px}.T .notes h1{font-size:38px}
-.T .q{flex-direction:column;align-items:flex-start;gap:8px}.T .in{width:calc(100% - 40px)}.T .quiz h1{font-size:30px}.T .beads{gap:0;justify-content:space-between}.T .beads i{width:26px;height:26px}
+.T .today .say p:not(.kick){max-width:15em}.T .today .art{right:12px}
+.T .board{grid-template:"hero hero" auto "exam first" auto "subs subs" 1fr/minmax(0,1fr) minmax(0,1.35fr);align-content:start}
+.T .results{grid-template:"hero hero" auto "first subs" 1fr/minmax(0,1fr) minmax(0,1.2fr)}
+.T .today .hero{min-height:440px}.T .art{width:auto;height:calc(100% + 6px)}.T .results .art{width:auto}
+.T .exam{display:flex;flex-direction:column}.T .exam .meter{margin-top:auto}
+.T .doc{grid-template:auto 1fr/1fr}.T .cell{aspect-ratio:4/2.2;overflow:hidden;margin:0}.T .cell .pos{position:absolute;inset:auto 0;top:50%;translate:0 -52%;aspect-ratio:4/3;width:84%;margin:auto}.T .thumbs{margin:0}.T .cap{margin-top:6px}
+.T .quiz{justify-content:flex-start}}
+@media(max-width:600px){.T{padding:14px 14px 104px;scroll-padding-bottom:104px;--gap:16px}
+.T nav{inset:auto 0 0;width:auto;height:86px;flex-direction:row;gap:0;padding:0;border-radius:0}.T nav button{flex:1;width:auto;font-size:12.5px}.T nav .plus{margin:0}
+.T .board,.T .results{display:flex;flex-direction:column;padding-top:20px}
+.T .hero{min-height:0!important;flex-direction:column-reverse;align-items:flex-start;padding:18px 22px 24px}.T .art,.T .results .art{position:static;width:auto;height:220px;margin:-30px auto 8px}
+.T .say{width:auto}.T .say h1{font-size:46px}
+.T .exam .meter{margin-top:0}
+.T .subjects{grid-template-columns:1fr 1fr;row-gap:44px}.T .subjects button,.T .subjects button:first-child{height:150px}
+.T .tag{font-size:13px}.T .cap{padding-inline:12px}.T .thumbs{padding-inline:4px;gap:0;justify-content:space-between}.T .notes{padding:16px 18px 18px}.T .notes h1{font-size:36px}
+.T .q{flex-direction:column;align-items:flex-start;gap:8px}
+.T .ask{padding:20px 20px 24px}.T .quiz h1{font-size:28px}.T .beads{gap:0;justify-content:space-between;margin-right:-6px}.T .beads i{width:24px;height:24px}.T .beads i::before{inset:7px}
 .T [data-feedback]{flex-wrap:wrap}.T [data-feedback]>div{flex:1 1 200px}.T .sure p{flex:1 1 100%}.T .face{width:64px;height:64px}}
 .T p .txt{min-height:0;height:44px;margin:-14px 0 -14px 2px;vertical-align:middle}
 .T .seg button{min-width:46px;text-align:left}.T .q[aria-expanded=true]{min-height:46px}
 
-.A{--page:#f7ffe0;--sky:#9ed3dc;--pinkband:#fcb7c7;--cover:#9ed3dc8c;--mark:#fcb7c7;--body:700 17px/1.45 Nunito,system-ui,sans-serif;--head:400 27px/1.05 'Bagel Fat One',Nunito,sans-serif;--track:0;--btn:400 21px/1 'Bagel Fat One',Nunito,sans-serif;--big:clamp(50px,5.4vw,84px);background:var(--page)}
-.A b,.A .q,.A .choice{font-weight:800}
+.A{--page:#f7ffe0;--card:#fdfeee;--line:#dde3c4;--round:30px 34px 28px 36px;--cover:#9ed3dc8c;--mark:#fcb7c7;--body:700 17px/1.45 Nunito,system-ui,sans-serif;--head:400 27px/1.05 'Bagel Fat One',Nunito,sans-serif;--track:0;--btn:400 20px/1 'Bagel Fat One',Nunito,sans-serif;--big:clamp(48px,4.9vw,64px);background:var(--page)}
+.A b,.A .q,.A .choice{font-weight:800}.A h2{font-size:23px}
 .A .go,.A .alt,.A .choice{position:relative;isolation:isolate;transition:scale .16s cubic-bezier(.2,.9,.3,1)}
 .A .go::before,.A .alt::before,.A .choice::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--c,var(--rose));border-radius:30px 36px 28px 38px;filter:url(#clay)}
-.A .alt{--c:#fffef2;color:var(--ink)}
+.A .alt{--c:#f3ecd2;color:var(--ink)}
 .A .go:active,.A .choice:active:enabled{scale:.97 .92}
-.A nav i::before{background:var(--sky);border-radius:50% 46% 52% 48%;filter:url(#clay)}
+.A nav{background:var(--card);border:1.5px solid var(--line);border-radius:34px 30px 36px 28px}
+.A nav i::before{background:#9ed3dc;border-radius:50% 46% 52% 48%;filter:url(#clay)}
 .A nav .plus i{color:#fff}.A nav .plus i::before{background:var(--rose)}
-.A .hero{background:var(--sky)}.A .results .hero{background:#fcb7c7}
-.A .hill{position:absolute;inset:66% -6% -30%;background:var(--page);border-radius:50% 50% 0 0/38% 46% 0 0}
-.A .hero>svg{position:absolute;right:1%;bottom:2%;height:92%;width:auto;max-width:none;overflow:visible}
-.A .hero>.cheer{right:9%;height:80%;bottom:5%}
-.A .pic{background:var(--c,#fcb7c7);display:grid;place-content:center;overflow:visible;border-radius:26px 30px 24px 32px}
-.A .pic svg{width:92px;overflow:visible}
-.A .subjects button:nth-child(1){--c:#cfe8c6}.A .subjects button:nth-child(3){--c:#9ed3dc}.A .subjects button:nth-child(4){--c:#f2d98c}
+.A .hero,.A .src,.A .ask{border-radius:44px 38px 48px 36px}
+.A .hero{background:radial-gradient(62% 46% at 62% 104%,#f7ffe0 99%,#0000) #9ed3dc}.A .results .hero{background:radial-gradient(62% 46% at 62% 104%,#f7ffe0 99%,#0000) #fcb7c7}
+.A .hero>.art{right:14px;height:auto;width:57%;bottom:14px}.A .hero>.cheer{width:40%;right:28px;bottom:22px}
+.A .src{background:#9ed3dc}.A .ask{background:#fcb7c7}
+.A .subjects button{background:var(--c,#cfe8c6);border-radius:28px 32px 26px 34px}.A .pic svg{overflow:visible}
+.A .economics{--c:#fcb7c7}.A .computing{--c:#9ed3dc}.A .unsorted{--c:#f2d98c}
 .A .days i.on{border:0;background:#f08fa8;box-shadow:inset -3px -4px 5px #9c3d5c73,inset 3px 3px 4px #fff9,0 2px 4px #9c3d5c59}
-.A .chloro{position:absolute;inset:0;width:92%;height:100%;margin:auto;overflow:visible}
-.A .stack{left:45.5%;top:5%;--h:16cqw}.A .stroma{left:64%;top:91%;--h:13cqw}
-.A .thumbs [aria-current]::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:46% 52% 48% 50%;background:#fffef2;filter:url(#clay)}
+.A .chloro{position:absolute;inset:0;width:88%;height:100%;margin:auto;overflow:visible}
+.A .stack{left:45.5%;top:7%;--h:15cqw}.A .stroma{left:64%;top:89%;--h:12cqw}
+.A .thumbs [aria-current]::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:46% 52% 48% 50%;background:#f6f0da;filter:url(#clay)}
 .A .beads i.on::before{inset:3px;background:#fffef2;box-shadow:inset -2px -4px 5px #9c3d5c59,inset 2px 2px 3px #fff,0 2px 4px #9c3d5c59}
-.A .choice{--c:#fffef2}.A .choice::before{border-radius:34px 40px 32px 42px}
-.A .choice.yes{--c:#a9dcae}.A .choice.no{--c:#ee9db0}.A .choice[aria-pressed=true]{--c:#cfe9ed}
-.A .choice[aria-pressed=true]:not(.yes,.no){outline:4px solid var(--rose);outline-offset:3px;border-radius:38px}
-@media(max-width:900px){.A .hero>.cheer{height:62%;right:3%}.A .today .hill{top:62%}.A .today .hero>svg{height:auto;width:96%;right:2%;bottom:3%}}
-@media(max-width:600px){.A .hero>svg,.A .today .hero>svg,.A .hero>.cheer{position:relative;inset:auto;width:92%;height:auto;margin:16px auto 10px;order:-1}.A .hero>.cheer{width:52%}.A .hill{display:none}}
+.A .choice{--c:#f3ecd2}.A .choice::before{border-radius:34px 40px 32px 42px}
+.A .choice.yes{--c:#a9dcae}.A .choice.no{--c:#ee9db0}.A .choice[aria-pressed=true]{--c:#c4e2e7}
+.A .choice[aria-pressed=true]:not(.yes,.no){outline:3.5px solid var(--rose);outline-offset:3px;border-radius:38px}
+@media(max-width:600px){.A nav{border-width:1.5px 0 0;border-radius:0}.A .hero,.A .results .hero{background-image:none}.A .hero>.art{width:100%;margin:-24px auto 10px}.A .hero>.cheer{width:58%}}
 
-.D{--page:#fafbf2;--sky:#8ecbd4;--pinkband:#f3a9b8;--cover:#d6ecee;--mark:#fcb7c7;--body:500 17px/1.45 'DM Sans',system-ui,sans-serif;--head:800 27px/1.05 Gabarito,'DM Sans',sans-serif;--track:-.018em;--btn:700 21px/1 Gabarito,'DM Sans',sans-serif;--big:clamp(56px,6.2vw,96px);background:var(--page) radial-gradient(#e2e5d6 1.1px,#0000 1.5px) 0 0/25px 25px}
-.D .go,.D .alt{border:0 solid;border-image:url(img/btn.webp) 116 fill/35.7px/4.9px;border-radius:32px;box-shadow:0 5px 7px -1px #3a14234d,0 15px 22px -8px #3a142366;transition:translate .14s,scale .14s,box-shadow .14s}
+.D{--page:#f5f3eb;--card:#fcfaf4;--line:#dfdccf;--round:26px 26px 26px 12px;--cover:#d9e8e8;--mark:#f0c5cc;--body:500 17px/1.45 'DM Sans',system-ui,sans-serif;--head:800 27px/1.05 Gabarito,'DM Sans',sans-serif;--track:-.018em;--btn:700 20px/1 Gabarito,'DM Sans',sans-serif;--big:clamp(52px,5.4vw,70px);background:var(--page) radial-gradient(#d9d5c6 1.1px,#0000 1.5px) 0 0/25px 25px}
+/* rendered clay, stretched like a nine-patch */
+:where(.D) :is(.go,.alt,.choice,.hero,.ask,.src,.subjects button,.exam,nav){border:0 solid;border-image:url(img/slab.webp) 112 fill/46px/6.6px;border-radius:26px 26px 26px 12px;box-shadow:0 3px 5px -1px #4b43312b,0 12px 18px -9px #4b433145}
+.D .hero,.D .src,.D .biology{border-image-source:url(img/slab-sky.webp)}
+.D .results .hero,.D .ask,.D .economics{border-image-source:url(img/slab-pink.webp)}
+.D .computing{border-image-source:url(img/slab-sage.webp)}.D .unsorted{border-image-source:url(img/slab-sand.webp)}
+.D .exam{background:none;border-image-source:url(img/slab-ink.webp)}
+.D .go{border-image:url(img/btn.webp) 112 fill/34px/4.9px;border-radius:20px 20px 20px 9px}
 .D .alt{border-image-source:url(img/slab.webp);color:var(--ink)}
-.D .go:active,.D .choice:active:enabled{translate:0 3px;scale:.985 .96;box-shadow:0 2px 3px #3a142359}
-.D nav i::before{background:url(img/knob.webp) center/100% 100%;filter:drop-shadow(0 4px 4px #2e2a3b40)}
-.D .days i.on{border:0;background:url(img/bead.webp) center/110%;filter:drop-shadow(0 2px 2px #2e2a3b40)}
-.D .cell img{width:100%;height:100%;-webkit-mask:linear-gradient(#0000,#000 22%,#000 80%,#0000);mask:linear-gradient(#0000,#000 22%,#000 80%,#0000)}
+.D :is(.go,.choice,.subjects button){transition:translate .14s,scale .14s,box-shadow .14s}
+.D :is(.go,.choice:enabled,.subjects button):active{translate:0 3px;scale:.985 .97;box-shadow:0 1px 2px #4b433159}
+.D .art{filter:drop-shadow(0 10px 8px #33313f33)}.D .unsorted .pic img{scale:1.08}.D .pic img{scale:1.45;filter:drop-shadow(0 5px 4px #33313f38)}
+.D nav i::before{background:url(img/knob.webp) center/100% 100%;filter:drop-shadow(0 3px 3px #4b43313d)}
+.D .days i.on{border:0;background:url(img/bead.webp) center/110%;filter:drop-shadow(0 2px 2px #4b43313d)}
+.D .cell img{filter:drop-shadow(0 14px 12px #1f474f4d)}
 .D .stack{left:58%;top:7%;--h:16.5cqw}.D .stroma{left:36.5%;top:92%;--h:24cqw}
-.D .thumbs [aria-current]{background:url(img/knob-w.webp) center/60px}
-.D .top{background:radial-gradient(120% 160% at 78% 0,#f9bcc8,#f0a0b0 70%)}
-.D .beads i.on::before{inset:2px;border-radius:0;background:url(img/knob-w.webp) center/100% 100%;filter:drop-shadow(0 2px 2px #7a2c4559)}
-.D .choice{border:0 solid;border-image:url(img/slab.webp) 112 fill/41px/5.8px;border-radius:28px;box-shadow:0 4px 6px -1px #2e2a3b2e,0 14px 20px -9px #2e2a3b4d;transition:translate .14s,scale .14s,box-shadow .14s}
+.D .thumbs [aria-current]{background:url(img/knob-w.webp) center/58px}
+.D .notes{background:linear-gradient(90deg,#0000 21px,#e6c3c8 21px 22.5px,#0000 22.5px) var(--card)}
+.D .beads i.on::before{inset:2px;border-radius:0;background:url(img/knob-w.webp) center/100% 100%;filter:drop-shadow(0 2px 2px #7a2c4540)}
 .D .choice.yes{border-image-source:url(img/slab-yes.webp)}.D .choice.no{border-image-source:url(img/slab-no.webp)}
-.D .choice[aria-pressed=true]{outline:4px solid var(--rose);outline-offset:3px}
+.D .choice[aria-pressed=true]{outline:3.5px solid var(--rose);outline-offset:3px}
+@media(max-width:600px){.D nav{border-image:none;background:var(--card);border-top:1.5px solid var(--line);box-shadow:none}.D .notes{background:var(--card)}}
 </style></head><body>
 <header class="picker"><div role="group" aria-label="Theme"><button data-dir-to="a">Handmade</button><button data-dir-to="d">Paper and clay</button></div>
 <div role="group" aria-label="Screen"><button data-go="today">Today</button><button data-go="document">Document</button><button data-go="quiz">Quiz</button><button data-go="results">Results</button></div></header>
 <main style="min-height:0"><div class="dir T A" data-dir="a" data-len="std" hidden>
 <nav aria-label="Main"><button data-go="today"><i><svg aria-hidden="true"><use href="#d-home"/></svg></i>Today</button><button data-go="document"><i><svg aria-hidden="true"><use href="#d-book"/></svg></i>Library</button><button data-go="quiz"><i><svg aria-hidden="true"><use href="#i-quiz"/></svg></i>Quiz</button><button data-go="results"><i><svg aria-hidden="true"><use href="#i-prog"/></svg></i>Progress</button><button data-look><i><svg aria-hidden="true"><use href="#i-look"/></svg></i>Theme</button><button class="plus" data-soon><i><svg aria-hidden="true"><use href="#i-add"/></svg></i>Add</button></nav>
-<section class="today" data-screen="today"><div class="hero"><div class="hill"></div><svg viewBox="0 0 760 500" role="img" aria-label="Dab the clay mascot leaning on a tall stack of 24 flashcards, beside a clay plant and a calendar block">
+<section class="today board" data-screen="today"><div class="hero"><div class="say"><p class="kick">Ready to review</p><h1>24 cards to go</h1><p>About 8 minutes, starting with the ones you are closest to forgetting.</p><button class="go" data-go="quiz">Start reviewing</button></div><svg class="art" viewBox="0 0 760 500" role="img" aria-label="Dab the clay mascot leaning on a tall stack of 24 flashcards, beside a clay plant and a calendar block">
 <ellipse cx="360" cy="466" rx="330" ry="24" fill="#2e2a3b" opacity=".1"/>
 <g filter="url(#clay)"><path d="M596 356c-8-60-60-70-84-120 60 6 90 44 92 96 4-70 34-116 96-136-4 66-44 104-88 128z" fill="#6fae83"/></g>
 <g filter="url(#clay)"><path d="M604 330c-30-70-20-130 14-176 32 52 34 116-2 176z" fill="#8cc79a"/></g>
@@ -189,30 +218,32 @@ svg{display:block;max-width:100%}
 <g transform="rotate(-7 290 130)"><rect filter="url(#clay)" x="196" y="52" width="196" height="176" rx="34" fill="#f2d98c"/><text x="294" y="172" text-anchor="middle" font-family="Bagel Fat One" font-size="104" fill="#2e2a3b">24</text></g>
 <g><path filter="url(#clay)" d="M24 470c-14-60-10-150 52-168 66-18 108 40 106 98-1 34-6 54-12 70q-3 8-14 8H38q-11 0-14-8z" fill="#f59fb4"/><path filter="url(#clay)" d="M146 372c22-10 40-24 52-44 8-12 28-4 24 12-8 32-32 56-62 66z" fill="#f59fb4"/>
 <ellipse cx="80" cy="378" rx="7" ry="10" fill="#2e2a3b"/><ellipse cx="128" cy="376" rx="7" ry="10" fill="#2e2a3b"/><circle cx="83" cy="374" r="2.500" fill="#fff"/><circle cx="131" cy="372" r="2.500" fill="#fff"/><path d="M92 396q13 13 26 0" fill="none" stroke="#2e2a3b" stroke-width="5" stroke-linecap="round"/><ellipse cx="62" cy="398" rx="11" ry="7" fill="#ca6180" opacity=".5"/><ellipse cx="148" cy="396" rx="11" ry="7" fill="#ca6180" opacity=".5"/></g>
-<g transform="rotate(5 510 420)"><rect filter="url(#clay)" x="446" y="376" width="104" height="98" rx="22" fill="#fffef2"/><rect x="456" y="386" width="84" height="22" rx="10" fill="#ca6180"/><text x="498" y="444" text-anchor="middle" font-family="Bagel Fat One" font-size="38" fill="#2e2a3b">9</text><text x="498" y="463" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#2e2a3b">days</text></g></svg><div class="say"><p class="kick">Biology midterm in 9 days</p><h1>24 cards to go</h1><p>About 8 minutes, starting with the ones you are closest to forgetting.</p><button class="go" data-go="quiz">Start reviewing</button></div></div>
-<div class="cols"><div><h2>Work on these first</h2><p class="hint">Recall a topic on 3 different days to finish it.</p><ul class="topics"><li><button data-go="document"><span><b>Calvin cycle</b>2 of your last 4 answers right</span><span class="days" role="img" aria-label="Recalled on 1 of 3 days"><i class="on"></i><i></i><i></i></span></button></li><li><button data-go="document"><span><b>Supply and demand</b>Due again today</span><span class="days" role="img" aria-label="Recalled on 2 of 3 days"><i class="on"></i><i class="on"></i><i></i></span></button></li><li><button data-go="document"><span><b>Process scheduling</b>New, not tested yet</span><span class="days" role="img" aria-label="Recalled on 0 of 3 days"><i></i><i></i><i></i></span></button></li></ul></div>
-<div><h2>Subjects</h2><p class="hint">Open one to see its files, or add files to it.</p><div class="subjects"><button data-go="document"><span class="pic"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#clay)"><path d="M58 60C28 56 20 34 24 12c26 4 40 22 38 48z" fill="#6fae83"/><path d="M62 58c0-22 14-36 38-36-2 24-16 38-38 36z" fill="#8cc79a"/><path d="M36 58h48l-6 30q-1 6-7 6H49q-6 0-7-6z" fill="#ca6180"/></g></svg></span><span><b>Biology</b>18 due, 9 files</span></button><button data-go="document"><span class="pic"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#clay)"><rect x="14" y="66" width="56" height="20" rx="10" fill="#e3b04b"/><rect x="18" y="46" width="56" height="20" rx="10" fill="#f2cf75"/><rect x="13" y="26" width="56" height="20" rx="10" fill="#e3b04b"/><circle cx="84" cy="64" r="24" fill="#f2cf75"/></g></svg></span><span><b>Economics</b>4 due, 6 files</span></button><button data-go="document"><span class="pic"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#clay)"><rect x="22" y="10" width="76" height="58" rx="13" fill="#fffef2"/><rect x="14" y="74" width="92" height="17" rx="8" fill="#ca6180"/></g><rect x="33" y="21" width="54" height="36" rx="6" fill="#2e2a3b"/><path d="M42 33h18M42 45h30" stroke="#fcb7c7" stroke-width="5" stroke-linecap="round"/></svg></span><span><b>Computer Science</b>2 due, 6 files</span></button><button data-go="document"><span class="pic"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#clay)"><rect x="16" y="20" width="46" height="60" rx="9" fill="#9ed3dc" transform="rotate(-12 39 50)"/><rect x="58" y="20" width="46" height="60" rx="9" fill="#fffef2" transform="rotate(12 81 50)"/><rect x="36" y="18" width="48" height="66" rx="9" fill="#fcb7c7"/></g><path d="M46 38h28M46 51h20" stroke="#9c3d5c" stroke-width="5" stroke-linecap="round"/></svg></span><span><b>Unsorted</b>2 files to sort</span></button></div></div></div></section>
+<g transform="rotate(5 510 420)"><rect filter="url(#clay)" x="446" y="376" width="104" height="98" rx="22" fill="#fffef2"/><rect x="456" y="386" width="84" height="22" rx="10" fill="#ca6180"/><text x="498" y="444" text-anchor="middle" font-family="Bagel Fat One" font-size="38" fill="#2e2a3b">9</text><text x="498" y="463" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#2e2a3b">days</text></g></svg></div>
+<div class="exam"><p class="kick">Biology midterm</p><p class="big">9 days left</p><div class="meter" role="img" aria-label="5 of 12 topics finished"><i style="width:41.6%"></i></div><p>5 of 12 topics finished</p></div>
+<div class="panel first"><h2>Work on these first</h2><p class="hint">Recall a topic on 3 different days to finish it.</p><ul class="topics"><li><button data-go="document"><span><b>Calvin cycle</b>2 of your last 4 right</span><span class="days" role="img" aria-label="Recalled on 1 of 3 days"><i class="on"></i><i></i><i></i></span></button></li><li><button data-go="document"><span><b>Supply and demand</b>Due again today</span><span class="days" role="img" aria-label="Recalled on 2 of 3 days"><i class="on"></i><i class="on"></i><i></i></span></button></li><li><button data-go="document"><span><b>Process scheduling</b>New, not tested yet</span><span class="days" role="img" aria-label="Recalled on 0 of 3 days"><i></i><i></i><i></i></span></button></li></ul></div>
+<div class="subs"><h2>Subjects</h2><div class="subjects"><button class="biology" data-go="document"><span class="pic"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#clay)"><path d="M58 60C28 56 20 34 24 12c26 4 40 22 38 48z" fill="#6fae83"/><path d="M62 58c0-22 14-36 38-36-2 24-16 38-38 36z" fill="#8cc79a"/><path d="M36 58h48l-6 30q-1 6-7 6H49q-6 0-7-6z" fill="#ca6180"/></g></svg></span><b>Biology</b><span>18 due, 9 files</span></button><button class="economics" data-go="document"><span class="pic"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#clay)"><rect x="14" y="66" width="56" height="20" rx="10" fill="#e3b04b"/><rect x="18" y="46" width="56" height="20" rx="10" fill="#f2cf75"/><rect x="13" y="26" width="56" height="20" rx="10" fill="#e3b04b"/><circle cx="84" cy="64" r="24" fill="#f2cf75"/></g></svg></span><b>Economics</b><span>4 due, 6 files</span></button><button class="computing" data-go="document"><span class="pic"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#clay)"><rect x="22" y="10" width="76" height="58" rx="13" fill="#fffef2"/><rect x="14" y="74" width="92" height="17" rx="8" fill="#ca6180"/></g><rect x="33" y="21" width="54" height="36" rx="6" fill="#2e2a3b"/><path d="M42 33h18M42 45h30" stroke="#fcb7c7" stroke-width="5" stroke-linecap="round"/></svg></span><b>Computer Science</b><span>2 due, 6 files</span></button><button class="unsorted" data-go="document"><span class="pic"><svg viewBox="0 0 120 100" aria-hidden="true"><g filter="url(#clay)"><rect x="16" y="20" width="46" height="60" rx="9" fill="#9ed3dc" transform="rotate(-12 39 50)"/><rect x="58" y="20" width="46" height="60" rx="9" fill="#fffef2" transform="rotate(12 81 50)"/><rect x="36" y="18" width="48" height="66" rx="9" fill="#fcb7c7"/></g><path d="M46 38h28M46 51h20" stroke="#9c3d5c" stroke-width="5" stroke-linecap="round"/></svg></span><b>Unsorted</b><span>2 files to sort</span></button></div></div></section>
 <section class="doc" data-screen="document" hidden><div class="src"><div class="cell"><div class="pos"><svg class="chloro" viewBox="0 0 400 230" role="img" aria-label="Diagram of a chloroplast with stacks of discs inside"><use href="#chloro" filter="url(#clays)"/></svg><span class="tag stack">Thylakoid stack</span><span class="tag up stroma">Stroma</span></div></div><div class="cap"><h2>Inside a chloroplast</h2><p>Slide 6 of 14, from Photosynthesis lecture.pptx</p></div><div class="thumbs"><button data-soon aria-label="Slide 4">4</button><button data-soon aria-label="Slide 5">5</button><button data-soon aria-label="Slide 6" aria-current="true">6</button><button data-soon aria-label="Slide 7">7</button><button data-soon aria-label="Slide 8">8</button><button data-soon aria-label="Slide 9">9</button></div></div>
-<article class="notes"><div class="bar"><button class="back" data-go="today"><svg width="24" height="24" aria-hidden="true"><use href="#i-back"/></svg>Biology</button><button class="go" data-go="quiz">Quiz me</button></div><h1>Photosynthesis</h1><p class="lead">Plants turn light into stored chemical energy in two stages: one catches the light, the other builds sugar.</p>
+<article class="notes panel"><div class="bar"><button class="back" data-go="today"><svg width="24" height="24" aria-hidden="true"><use href="#i-back"/></svg>Biology</button><button class="go" data-go="quiz">Quiz me</button></div><h1>Photosynthesis</h1><p class="lead">Plants turn light into stored chemical energy in two stages: one catches the light, the other builds sugar.</p>
 <div class="tools"><div class="seg" role="group" aria-label="Notes length"><button data-len="short">Short</button><button data-len="std" aria-pressed="true">Standard</button><button data-len="long">Detailed</button></div><button class="txt" data-all>Show all answers</button></div>
 <ol class="qa"><li class=""><button class="q" aria-expanded="false"><span>Where do the light reactions happen, and what do they make?</span><em>Show answer</em></button><p class="ans" hidden>In the <mark>thylakoid membranes</mark>. They split water, release <mark>oxygen</mark>, and make ATP and NADPH. <button class="txt" data-soon>Slide 6</button></p></li><li class=""><button class="q" aria-expanded="false"><span>What does the Calvin cycle build, and where?</span><em>Show answer</em></button><p class="ans" hidden>It builds <mark>sugar</mark> from carbon dioxide, in the <mark>stroma</mark>. <button class="txt" data-soon>Slide 9</button></p></li><li class=""><button class="q" aria-expanded="false"><span>Why do closed stomata slow photosynthesis?</span><em>Show answer</em></button><p class="ans" hidden>They save water, but less <mark>carbon dioxide</mark> can get in. <button class="txt" data-soon>Slide 11</button></p></li><li class="std"><button class="q" aria-expanded="false"><span>What do ATP and NADPH do?</span><em>Show answer</em></button><p class="ans" hidden>They carry <mark>energy</mark> from the light reactions to the Calvin cycle. <button class="txt" data-soon>Slide 8</button></p></li><li class="more"><button class="q" aria-expanded="false"><span>Why do leaves look green?</span><em>Show answer</em></button><p class="ans" hidden>Chlorophyll <mark>reflects green</mark> light and absorbs mostly red and blue. <button class="txt" data-soon>Slide 5</button></p></li></ol></article></section>
-<section class="quiz" data-screen="quiz" hidden><div class="top"><div class="in"><div class="beads" role="img" aria-label="Quiz progress, 12 questions"><i data-piece="0"></i><i data-piece="1"></i><i data-piece="2"></i><i data-piece="3"></i><i data-piece="4"></i><i data-piece="5"></i><i data-piece="6"></i><i data-piece="7"></i><i data-piece="8"></i><i data-piece="9"></i><i data-piece="10"></i><i data-piece="11"></i></div><p class="kick">Question <span data-n>7</span> of 12</p><h1 data-q></h1></div></div><div class="in"><div class="choices" data-choices></div><div data-feedback aria-live="polite"></div></div></section>
-<section class="results" data-screen="results" hidden><div class="hero"><div class="hill"></div><svg class="cheer" viewBox="0 0 260 230" aria-hidden="true"><g filter="url(#clay)"><path d="M44 214C18 130 36 44 118 40c84-4 108 74 92 174z" fill="#9ed3dc"/><path d="M200 130c22-12 32-30 34-52 2-14 24-14 25 2 2 36-18 66-48 80z" fill="#9ed3dc"/><path d="M50 138C28 126 18 108 16 86 14 72-8 72-9 88c-2 36 18 66 48 80z" fill="#9ed3dc"/></g><path d="M82 112q12-17 24 0M138 112q12-17 24 0" fill="none" stroke="#2e2a3b" stroke-width="7" stroke-linecap="round"/><path d="M102 134q20 30 40 0z" fill="#9c3d5c"/><ellipse cx="72" cy="136" rx="13" ry="8" fill="#ca6180" opacity=".45"/><ellipse cx="172" cy="136" rx="13" ry="8" fill="#ca6180" opacity=".45"/></svg><div class="say"><p class="kick">Photosynthesis quiz</p><h1>10 of 12</h1><p>83% right, up from 67% last time.</p><button class="go" data-go="quiz">Practise the 2 you missed</button></div></div>
-<div class="cols"><div><h2>Areas to improve</h2><p class="hint">Topics under 75%, with at least 3 answers.</p><ul class="topics"><li><button data-go="document"><span><b>Calvin cycle</b>2 of 4 right</span><span class="days" role="img" aria-label="Recalled on 1 of 3 days"><i class="on"></i><i></i><i></i></span></button></li></ul><h2 class="sub">Going well</h2><ul class="topics"><li><button data-go="document"><span><b>Light reactions</b>5 of 5 right</span><span class="days" role="img" aria-label="Recalled on 3 of 3 days"><i class="on"></i><i class="on"></i><i class="on"></i></span></button></li><li><button data-go="document"><span><b>Stomata</b>3 of 3 right</span><span class="days" role="img" aria-label="Recalled on 2 of 3 days"><i class="on"></i><i class="on"></i><i></i></span></button></li></ul></div>
-<div><h2>What you missed</h2><p class="hint">Both come back tomorrow.</p><ul class="missed"><li><b>What does the Calvin cycle need from the light reactions?</b><span><s>Oxygen</s> ATP and NADPH</span><button class="txt" data-soon>Slide 8</button></li><li><b>Where does the Calvin cycle run?</b><span><s>Thylakoid membranes</s> Stroma</span><button class="txt" data-soon>Slide 9</button></li></ul></div></div></section></div>
+<section class="quiz" data-screen="quiz" hidden><div class="ask"><div class="beads" role="img" aria-label="Quiz progress, 12 questions"><i data-piece="0"></i><i data-piece="1"></i><i data-piece="2"></i><i data-piece="3"></i><i data-piece="4"></i><i data-piece="5"></i><i data-piece="6"></i><i data-piece="7"></i><i data-piece="8"></i><i data-piece="9"></i><i data-piece="10"></i><i data-piece="11"></i></div><p class="kick">Question <span data-n>7</span> of 12</p><h1 data-q></h1></div><div class="choices" data-choices></div><div data-feedback aria-live="polite"></div></section>
+<section class="results board" data-screen="results" hidden><div class="hero"><div class="say"><p class="kick">Photosynthesis quiz</p><h1>10 of 12</h1><p>83% right, up from 67% last time.</p><button class="go" data-go="quiz">Practise the 2 you missed</button></div><svg class="art cheer" viewBox="0 0 260 230" aria-hidden="true"><g filter="url(#clay)"><path d="M44 214C18 130 36 44 118 40c84-4 108 74 92 174z" fill="#9ed3dc"/><path d="M200 130c22-12 32-30 34-52 2-14 24-14 25 2 2 36-18 66-48 80z" fill="#9ed3dc"/><path d="M50 138C28 126 18 108 16 86 14 72-8 72-9 88c-2 36 18 66 48 80z" fill="#9ed3dc"/></g><path d="M82 112q12-17 24 0M138 112q12-17 24 0" fill="none" stroke="#2e2a3b" stroke-width="7" stroke-linecap="round"/><path d="M102 134q20 30 40 0z" fill="#9c3d5c"/><ellipse cx="72" cy="136" rx="13" ry="8" fill="#ca6180" opacity=".45"/><ellipse cx="172" cy="136" rx="13" ry="8" fill="#ca6180" opacity=".45"/></svg></div>
+<div class="panel first"><h2>Areas to improve</h2><p class="hint">Topics under 75%, with at least 3 answers.</p><ul class="topics"><li><button data-go="document"><span><b>Calvin cycle</b>2 of 4 right</span><span class="days" role="img" aria-label="Recalled on 1 of 3 days"><i class="on"></i><i></i><i></i></span></button></li></ul><h2 class="sub">Going well</h2><ul class="topics"><li><button data-go="document"><span><b>Light reactions</b>5 of 5 right</span><span class="days" role="img" aria-label="Recalled on 3 of 3 days"><i class="on"></i><i class="on"></i><i class="on"></i></span></button></li><li><button data-go="document"><span><b>Stomata</b>3 of 3 right</span><span class="days" role="img" aria-label="Recalled on 2 of 3 days"><i class="on"></i><i class="on"></i><i></i></span></button></li></ul></div>
+<div class="panel subs"><h2>What you missed</h2><p class="hint">Both come back tomorrow.</p><ul class="missed"><li><b>What does the Calvin cycle need from the light reactions?</b><span><s>Oxygen</s> ATP and NADPH</span><button class="txt" data-soon>Slide 8</button></li><li><b>Where does the Calvin cycle run?</b><span><s>Thylakoid membranes</s> Stroma</span><button class="txt" data-soon>Slide 9</button></li></ul></div></section></div>
 <div class="dir T D" data-dir="d" data-len="std" hidden>
 <nav aria-label="Main"><button data-go="today"><i><svg aria-hidden="true"><use href="#d-home"/></svg></i>Today</button><button data-go="document"><i><svg aria-hidden="true"><use href="#d-book"/></svg></i>Library</button><button data-go="quiz"><i><svg aria-hidden="true"><use href="#i-quiz"/></svg></i>Quiz</button><button data-go="results"><i><svg aria-hidden="true"><use href="#i-prog"/></svg></i>Progress</button><button data-look><i><svg aria-hidden="true"><use href="#i-look"/></svg></i>Theme</button><button class="plus" data-soon><i><svg aria-hidden="true"><use href="#i-add"/></svg></i>Add</button></nav>
-<section class="today" data-screen="today"><div class="hero"><picture><source media="(max-width:900px)" srcset="img/hero-tall.webp"><img src="img/hero-wide.webp" alt="A clay tarsier hugging a giant pencil beside a tall stack of flashcards"></picture><div class="say"><p class="kick">Biology midterm in 9 days</p><h1>24 cards to go</h1><p>About 8 minutes, starting with the ones you are closest to forgetting.</p><button class="go" data-go="quiz">Start reviewing</button></div></div>
-<div class="cols"><div><h2>Work on these first</h2><p class="hint">Recall a topic on 3 different days to finish it.</p><ul class="topics"><li><button data-go="document"><span><b>Calvin cycle</b>2 of your last 4 answers right</span><span class="days" role="img" aria-label="Recalled on 1 of 3 days"><i class="on"></i><i></i><i></i></span></button></li><li><button data-go="document"><span><b>Supply and demand</b>Due again today</span><span class="days" role="img" aria-label="Recalled on 2 of 3 days"><i class="on"></i><i class="on"></i><i></i></span></button></li><li><button data-go="document"><span><b>Process scheduling</b>New, not tested yet</span><span class="days" role="img" aria-label="Recalled on 0 of 3 days"><i></i><i></i><i></i></span></button></li></ul></div>
-<div><h2>Subjects</h2><p class="hint">Open one to see its files, or add files to it.</p><div class="subjects"><button data-go="document"><span class="pic"><img src="img/biology.webp" alt="" width="720" height="460"></span><span><b>Biology</b>18 due, 9 files</span></button><button data-go="document"><span class="pic"><img src="img/economics.webp" alt="" width="720" height="460"></span><span><b>Economics</b>4 due, 6 files</span></button><button data-go="document"><span class="pic"><img src="img/computing.webp" alt="" width="720" height="460"></span><span><b>Computer Science</b>2 due, 6 files</span></button><button data-go="document"><span class="pic"><img src="img/unsorted.webp" alt="" width="720" height="460"></span><span><b>Unsorted</b>2 files to sort</span></button></div></div></div></section>
+<section class="today board" data-screen="today"><div class="hero"><div class="say"><p class="kick">Ready to review</p><h1>24 cards to go</h1><p>About 8 minutes, starting with the ones you are closest to forgetting.</p><button class="go" data-go="quiz">Start reviewing</button></div><img class="art" src="img/hero.webp" width="820" height="980" alt="A clay tarsier hugging a giant pencil beside a tall stack of flashcards"></div>
+<div class="exam"><p class="kick">Biology midterm</p><p class="big">9 days left</p><div class="meter" role="img" aria-label="5 of 12 topics finished"><i style="width:41.6%"></i></div><p>5 of 12 topics finished</p></div>
+<div class="panel first"><h2>Work on these first</h2><p class="hint">Recall a topic on 3 different days to finish it.</p><ul class="topics"><li><button data-go="document"><span><b>Calvin cycle</b>2 of your last 4 right</span><span class="days" role="img" aria-label="Recalled on 1 of 3 days"><i class="on"></i><i></i><i></i></span></button></li><li><button data-go="document"><span><b>Supply and demand</b>Due again today</span><span class="days" role="img" aria-label="Recalled on 2 of 3 days"><i class="on"></i><i class="on"></i><i></i></span></button></li><li><button data-go="document"><span><b>Process scheduling</b>New, not tested yet</span><span class="days" role="img" aria-label="Recalled on 0 of 3 days"><i></i><i></i><i></i></span></button></li></ul></div>
+<div class="subs"><h2>Subjects</h2><div class="subjects"><button class="biology" data-go="document"><span class="pic"><img src="img/biology.webp" alt="" width="720" height="460"></span><b>Biology</b><span>18 due, 9 files</span></button><button class="economics" data-go="document"><span class="pic"><img src="img/economics.webp" alt="" width="720" height="460"></span><b>Economics</b><span>4 due, 6 files</span></button><button class="computing" data-go="document"><span class="pic"><img src="img/computing.webp" alt="" width="720" height="460"></span><b>Computer Science</b><span>2 due, 6 files</span></button><button class="unsorted" data-go="document"><span class="pic"><img src="img/unsorted.webp" alt="" width="720" height="460"></span><b>Unsorted</b><span>2 files to sort</span></button></div></div></section>
 <section class="doc" data-screen="document" hidden><div class="src"><div class="cell"><div class="pos"><img src="img/chloroplast.webp" alt="Clay model of a chloroplast, a green dish holding stacks of round discs"><span class="tag stack">Thylakoid stack</span><span class="tag up stroma">Stroma</span></div></div><div class="cap"><h2>Inside a chloroplast</h2><p>Slide 6 of 14, from Photosynthesis lecture.pptx</p></div><div class="thumbs"><button data-soon aria-label="Slide 4">4</button><button data-soon aria-label="Slide 5">5</button><button data-soon aria-label="Slide 6" aria-current="true">6</button><button data-soon aria-label="Slide 7">7</button><button data-soon aria-label="Slide 8">8</button><button data-soon aria-label="Slide 9">9</button></div></div>
-<article class="notes"><div class="bar"><button class="back" data-go="today"><svg width="24" height="24" aria-hidden="true"><use href="#i-back"/></svg>Biology</button><button class="go" data-go="quiz">Quiz me</button></div><h1>Photosynthesis</h1><p class="lead">Plants turn light into stored chemical energy in two stages: one catches the light, the other builds sugar.</p>
+<article class="notes panel"><div class="bar"><button class="back" data-go="today"><svg width="24" height="24" aria-hidden="true"><use href="#i-back"/></svg>Biology</button><button class="go" data-go="quiz">Quiz me</button></div><h1>Photosynthesis</h1><p class="lead">Plants turn light into stored chemical energy in two stages: one catches the light, the other builds sugar.</p>
 <div class="tools"><div class="seg" role="group" aria-label="Notes length"><button data-len="short">Short</button><button data-len="std" aria-pressed="true">Standard</button><button data-len="long">Detailed</button></div><button class="txt" data-all>Show all answers</button></div>
 <ol class="qa"><li class=""><button class="q" aria-expanded="false"><span>Where do the light reactions happen, and what do they make?</span><em>Show answer</em></button><p class="ans" hidden>In the <mark>thylakoid membranes</mark>. They split water, release <mark>oxygen</mark>, and make ATP and NADPH. <button class="txt" data-soon>Slide 6</button></p></li><li class=""><button class="q" aria-expanded="false"><span>What does the Calvin cycle build, and where?</span><em>Show answer</em></button><p class="ans" hidden>It builds <mark>sugar</mark> from carbon dioxide, in the <mark>stroma</mark>. <button class="txt" data-soon>Slide 9</button></p></li><li class=""><button class="q" aria-expanded="false"><span>Why do closed stomata slow photosynthesis?</span><em>Show answer</em></button><p class="ans" hidden>They save water, but less <mark>carbon dioxide</mark> can get in. <button class="txt" data-soon>Slide 11</button></p></li><li class="std"><button class="q" aria-expanded="false"><span>What do ATP and NADPH do?</span><em>Show answer</em></button><p class="ans" hidden>They carry <mark>energy</mark> from the light reactions to the Calvin cycle. <button class="txt" data-soon>Slide 8</button></p></li><li class="more"><button class="q" aria-expanded="false"><span>Why do leaves look green?</span><em>Show answer</em></button><p class="ans" hidden>Chlorophyll <mark>reflects green</mark> light and absorbs mostly red and blue. <button class="txt" data-soon>Slide 5</button></p></li></ol></article></section>
-<section class="quiz" data-screen="quiz" hidden><div class="top"><div class="in"><div class="beads" role="img" aria-label="Quiz progress, 12 questions"><i data-piece="0"></i><i data-piece="1"></i><i data-piece="2"></i><i data-piece="3"></i><i data-piece="4"></i><i data-piece="5"></i><i data-piece="6"></i><i data-piece="7"></i><i data-piece="8"></i><i data-piece="9"></i><i data-piece="10"></i><i data-piece="11"></i></div><p class="kick">Question <span data-n>7</span> of 12</p><h1 data-q></h1></div></div><div class="in"><div class="choices" data-choices></div><div data-feedback aria-live="polite"></div></div></section>
-<section class="results" data-screen="results" hidden><div class="hero"><picture><source media="(max-width:900px)" srcset="img/results-tall.webp"><img src="img/results.webp" alt="The clay tarsier smiling with its eyes closed"></picture><div class="say"><p class="kick">Photosynthesis quiz</p><h1>10 of 12</h1><p>83% right, up from 67% last time.</p><button class="go" data-go="quiz">Practise the 2 you missed</button></div></div>
-<div class="cols"><div><h2>Areas to improve</h2><p class="hint">Topics under 75%, with at least 3 answers.</p><ul class="topics"><li><button data-go="document"><span><b>Calvin cycle</b>2 of 4 right</span><span class="days" role="img" aria-label="Recalled on 1 of 3 days"><i class="on"></i><i></i><i></i></span></button></li></ul><h2 class="sub">Going well</h2><ul class="topics"><li><button data-go="document"><span><b>Light reactions</b>5 of 5 right</span><span class="days" role="img" aria-label="Recalled on 3 of 3 days"><i class="on"></i><i class="on"></i><i class="on"></i></span></button></li><li><button data-go="document"><span><b>Stomata</b>3 of 3 right</span><span class="days" role="img" aria-label="Recalled on 2 of 3 days"><i class="on"></i><i class="on"></i><i></i></span></button></li></ul></div>
-<div><h2>What you missed</h2><p class="hint">Both come back tomorrow.</p><ul class="missed"><li><b>What does the Calvin cycle need from the light reactions?</b><span><s>Oxygen</s> ATP and NADPH</span><button class="txt" data-soon>Slide 8</button></li><li><b>Where does the Calvin cycle run?</b><span><s>Thylakoid membranes</s> Stroma</span><button class="txt" data-soon>Slide 9</button></li></ul></div></div></section></div></main>
+<section class="quiz" data-screen="quiz" hidden><div class="ask"><div class="beads" role="img" aria-label="Quiz progress, 12 questions"><i data-piece="0"></i><i data-piece="1"></i><i data-piece="2"></i><i data-piece="3"></i><i data-piece="4"></i><i data-piece="5"></i><i data-piece="6"></i><i data-piece="7"></i><i data-piece="8"></i><i data-piece="9"></i><i data-piece="10"></i><i data-piece="11"></i></div><p class="kick">Question <span data-n>7</span> of 12</p><h1 data-q></h1></div><div class="choices" data-choices></div><div data-feedback aria-live="polite"></div></section>
+<section class="results board" data-screen="results" hidden><div class="hero"><div class="say"><p class="kick">Photosynthesis quiz</p><h1>10 of 12</h1><p>83% right, up from 67% last time.</p><button class="go" data-go="quiz">Practise the 2 you missed</button></div><img class="art" src="img/results.webp" width="680" height="900" alt="The clay tarsier smiling with its eyes closed"></div>
+<div class="panel first"><h2>Areas to improve</h2><p class="hint">Topics under 75%, with at least 3 answers.</p><ul class="topics"><li><button data-go="document"><span><b>Calvin cycle</b>2 of 4 right</span><span class="days" role="img" aria-label="Recalled on 1 of 3 days"><i class="on"></i><i></i><i></i></span></button></li></ul><h2 class="sub">Going well</h2><ul class="topics"><li><button data-go="document"><span><b>Light reactions</b>5 of 5 right</span><span class="days" role="img" aria-label="Recalled on 3 of 3 days"><i class="on"></i><i class="on"></i><i class="on"></i></span></button></li><li><button data-go="document"><span><b>Stomata</b>3 of 3 right</span><span class="days" role="img" aria-label="Recalled on 2 of 3 days"><i class="on"></i><i class="on"></i><i></i></span></button></li></ul></div>
+<div class="panel subs"><h2>What you missed</h2><p class="hint">Both come back tomorrow.</p><ul class="missed"><li><b>What does the Calvin cycle need from the light reactions?</b><span><s>Oxygen</s> ATP and NADPH</span><button class="txt" data-soon>Slide 8</button></li><li><b>Where does the Calvin cycle run?</b><span><s>Thylakoid membranes</s> Stroma</span><button class="txt" data-soon>Slide 9</button></li></ul></div></section></div></main>
 <p class="toast" role="status" hidden>Not part of this preview</p>
 <dialog class="look" aria-labelledby="lk"><h2 id="lk">Theme</h2><div><button data-dir-to="a"><img src="img/theme-a.webp" alt="" width="590" height="410">Handmade</button><button data-dir-to="d"><img src="img/theme-d.webp" alt="" width="590" height="410">Paper and clay</button></div><button class="done">Done</button></dialog>
 <svg class="defs" aria-hidden="true"><defs>
@@ -267,7 +298,16 @@ svg{display:block;max-width:100%}
 const $$=(s,r=document)=>[...r.querySelectorAll(s)]
 const Q=[
 {q:'Where do the light-dependent reactions happen?',a:['In the stroma','In the thylakoid membranes','In the cell wall','In the stomata'],c:1,s:'Slide 6',e:'Chlorophyll sits in the thylakoid membranes, so that is where light is caught, water is split and oxygen is released.',w:{0:'The stroma is where the Calvin cycle runs.',2:'The cell wall is outside the chloroplast and only supports the cell.',3:'Stomata are pores that let gases in and out of the leaf.'}},
-{q:'What does a plant save when its stomata close?',a:['Light','Sugar','Water','Oxygen'],c:2,s:'Slide 11',e:'Water vapour escapes through open stomata. Closing them keeps it in, but also lets in less carbon dioxide.',w:{0:'Stomata do not control how much light reaches the leaf.',1:'Sugar is moved through the veins, not the stomata.',3:'Oxygen is a waste gas here, so the plant does not need to keep it.'}}]
+{q:'Why does closing the stomata slow photosynthesis?',a:['Less light can reach the chlorophyll inside the leaf','Sugar can no longer leave the leaf through its veins','Less carbon dioxide can enter for the Calvin cycle','Oxygen builds up and breaks the thylakoid membranes'],c:2,s:'Slide 11',e:'Carbon dioxide enters through open stomata, and the Calvin cycle needs it to build sugar.',w:{0:'Stomata do not control how much light reaches the leaf.',1:'Sugar moves through the veins, not the stomata.',3:'Extra oxygen does not break the membranes.'}}]
+// Answers sit 2 by 2 when every one is short enough to read at a glance there, or else in one column
+const fit=(box)=>{
+ box.classList.remove('two')
+ if(!box.offsetWidth||box.offsetWidth<560)return
+ box.classList.add('two')
+ const lines=(e)=>Math.round(e.offsetHeight/parseFloat(getComputedStyle(e).lineHeight))
+ if([...box.querySelectorAll('.choice>span')].some(e=>e.textContent.length>36||lines(e)>2))box.classList.remove('two')
+}
+const seen=new WeakMap(),watch=new ResizeObserver(es=>es.forEach(({target:t,contentRect:r})=>{if(seen.get(t)!==r.width){seen.set(t,r.width);fit(t)}}))
 let dir='d',screen='today',timer
 const look=document.querySelector('.look')
 try{dir=localStorage.getItem('claynotes-theme')||dir}catch{/* storage can be blocked */}
@@ -308,6 +348,7 @@ function quiz(root,n){
    fb.scrollIntoView({block:'nearest'});fb.children[1].onclick=()=>check(true);fb.children[2].onclick=()=>check(false)
   }
   return b}))
+ fit(box);watch.observe(box)
 }
 const cover=(q,open)=>{q.setAttribute('aria-expanded',open);q.nextElementSibling.hidden=!open}
 document.addEventListener('click',e=>{

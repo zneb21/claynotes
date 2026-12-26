@@ -1,14 +1,22 @@
-.D{--page:#fafbf2;--sky:#8ecbd4;--pinkband:#f3a9b8;--cover:#d6ecee;--mark:#fcb7c7;--body:500 17px/1.45 'DM Sans',system-ui,sans-serif;--head:800 27px/1.05 Gabarito,'DM Sans',sans-serif;--track:-.018em;--btn:700 21px/1 Gabarito,'DM Sans',sans-serif;--big:clamp(56px,6.2vw,96px);background:var(--page) radial-gradient(#e2e5d6 1.1px,#0000 1.5px) 0 0/25px 25px}
-.D .go,.D .alt{border:0 solid;border-image:url(img/btn.webp) 116 fill/35.7px/4.9px;border-radius:32px;box-shadow:0 5px 7px -1px #3a14234d,0 15px 22px -8px #3a142366;transition:translate .14s,scale .14s,box-shadow .14s}
+.D{--page:#f5f3eb;--card:#fcfaf4;--line:#dfdccf;--round:26px 26px 26px 12px;--cover:#d9e8e8;--mark:#f0c5cc;--body:500 17px/1.45 'DM Sans',system-ui,sans-serif;--head:800 27px/1.05 Gabarito,'DM Sans',sans-serif;--track:-.018em;--btn:700 20px/1 Gabarito,'DM Sans',sans-serif;--big:clamp(52px,5.4vw,70px);background:var(--page) radial-gradient(#d9d5c6 1.1px,#0000 1.5px) 0 0/25px 25px}
+/* rendered clay, stretched like a nine-patch */
+:where(.D) :is(.go,.alt,.choice,.hero,.ask,.src,.subjects button,.exam,nav){border:0 solid;border-image:url(img/slab.webp) 112 fill/46px/6.6px;border-radius:26px 26px 26px 12px;box-shadow:0 3px 5px -1px #4b43312b,0 12px 18px -9px #4b433145}
+.D .hero,.D .src,.D .biology{border-image-source:url(img/slab-sky.webp)}
+.D .results .hero,.D .ask,.D .economics{border-image-source:url(img/slab-pink.webp)}
+.D .computing{border-image-source:url(img/slab-sage.webp)}.D .unsorted{border-image-source:url(img/slab-sand.webp)}
+.D .exam{background:none;border-image-source:url(img/slab-ink.webp)}
+.D .go{border-image:url(img/btn.webp) 112 fill/34px/4.9px;border-radius:20px 20px 20px 9px}
 .D .alt{border-image-source:url(img/slab.webp);color:var(--ink)}
-.D .go:active,.D .choice:active:enabled{translate:0 3px;scale:.985 .96;box-shadow:0 2px 3px #3a142359}
-.D nav i::before{background:url(img/knob.webp) center/100% 100%;filter:drop-shadow(0 4px 4px #2e2a3b40)}
-.D .days i.on{border:0;background:url(img/bead.webp) center/110%;filter:drop-shadow(0 2px 2px #2e2a3b40)}
-.D .cell img{width:100%;height:100%;-webkit-mask:linear-gradient(#0000,#000 22%,#000 80%,#0000);mask:linear-gradient(#0000,#000 22%,#000 80%,#0000)}
+.D :is(.go,.choice,.subjects button){transition:translate .14s,scale .14s,box-shadow .14s}
+.D :is(.go,.choice:enabled,.subjects button):active{translate:0 3px;scale:.985 .97;box-shadow:0 1px 2px #4b433159}
+.D .art{filter:drop-shadow(0 10px 8px #33313f33)}.D .unsorted .pic img{scale:1.08}.D .pic img{scale:1.45;filter:drop-shadow(0 5px 4px #33313f38)}
+.D nav i::before{background:url(img/knob.webp) center/100% 100%;filter:drop-shadow(0 3px 3px #4b43313d)}
+.D .days i.on{border:0;background:url(img/bead.webp) center/110%;filter:drop-shadow(0 2px 2px #4b43313d)}
+.D .cell img{filter:drop-shadow(0 14px 12px #1f474f4d)}
 .D .stack{left:58%;top:7%;--h:16.5cqw}.D .stroma{left:36.5%;top:92%;--h:24cqw}
-.D .thumbs [aria-current]{background:url(img/knob-w.webp) center/60px}
-.D .top{background:radial-gradient(120% 160% at 78% 0,#f9bcc8,#f0a0b0 70%)}
-.D .beads i.on::before{inset:2px;border-radius:0;background:url(img/knob-w.webp) center/100% 100%;filter:drop-shadow(0 2px 2px #7a2c4559)}
-.D .choice{border:0 solid;border-image:url(img/slab.webp) 112 fill/41px/5.8px;border-radius:28px;box-shadow:0 4px 6px -1px #2e2a3b2e,0 14px 20px -9px #2e2a3b4d;transition:translate .14s,scale .14s,box-shadow .14s}
+.D .thumbs [aria-current]{background:url(img/knob-w.webp) center/58px}
+.D .notes{background:linear-gradient(90deg,#0000 21px,#e6c3c8 21px 22.5px,#0000 22.5px) var(--card)}
+.D .beads i.on::before{inset:2px;border-radius:0;background:url(img/knob-w.webp) center/100% 100%;filter:drop-shadow(0 2px 2px #7a2c4540)}
 .D .choice.yes{border-image-source:url(img/slab-yes.webp)}.D .choice.no{border-image-source:url(img/slab-no.webp)}
-.D .choice[aria-pressed=true]{outline:4px solid var(--rose);outline-offset:3px}
+.D .choice[aria-pressed=true]{outline:3.5px solid var(--rose);outline-offset:3px}
+@media(max-width:600px){.D nav{border-image:none;background:var(--card);border-top:1.5px solid var(--line);box-shadow:none}.D .notes{background:var(--card)}}
