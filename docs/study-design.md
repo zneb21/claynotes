@@ -34,7 +34,7 @@ Subjects, search, backups, themes and file reading are there for convenience. No
 - **Quiz:** one question at a time and nothing else.
 - **Results:** score, what to improve, what to do next.
 
-Both themes share this layout. Only colour, type, shapes and artwork change.
+All themes share this layout. Only colour, type, shapes and artwork change.
 
 ## Limits
 

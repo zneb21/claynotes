@@ -4,6 +4,8 @@ A study app that turns your files into notes, quizzes and flashcards. Everything
 
 **[Open the app](https://zneb21.github.io/claynotes/)** and press **Try a sample**.
 
+![Today screen in the Otter pond theme](docs/images/otter-today.webp)
+
 ## What it does
 
 - **Reads your files:** PDF, Word, PowerPoint, text, photos, scanned pages, audio and video.
@@ -13,9 +15,21 @@ A study app that turns your files into notes, quizzes and flashcards. Everything
 - **Sorts by subject:** make subjects yourself, upload straight into one, or let the app choose.
 - **Plans for exams:** topics are spread over the days before the date, and you can add the plan to your calendar.
 - **Keeps your mistakes** until you get them right on three different days.
-- **Also:** search, read aloud, a focus timer, backups and switchable themes.
+- **Also:** search, read aloud, a focus timer and backups.
 
 How each study feature relates to research, including where the evidence is weak, is in [docs/study-design.md](docs/study-design.md).
+
+## Three themes
+
+| Paper and clay | Handmade | Otter pond |
+|---|---|---|
+| ![Paper and clay](docs/images/clay-today.webp) | ![Handmade](docs/images/handmade-today.webp) | ![A quiz answer in Otter pond](docs/images/otter-quiz.webp) |
+
+They share one layout, so switching changes the look and nothing else.
+
+Notes sit beside the original page:
+
+![Notes beside the original page](docs/images/clay-notes.webp)
 
 ## Install on an iPad
 
