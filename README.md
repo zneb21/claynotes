@@ -11,10 +11,11 @@ A study app that turns your files into notes, quizzes and flashcards. Everything
 - **Reads your files:** PDF, Word, PowerPoint, text, photos, scanned pages, audio and video.
 - **Writes notes as questions**, so you recall the answer before you see it. Every note links to its page or moment in the recording.
 - **Makes quizzes** with a percentage, topics to improve, and an explanation for every answer.
-- **Schedules flashcards** with FSRS. Add, edit or delete your own.
+- **Schedules flashcards** with FSRS. Pick a subject, tap a card to flip it, and add, edit or delete your own.
 - **Sorts by subject:** make subjects yourself, upload straight into one, or let the app choose. It makes a new subject when none fits, and any file can be moved later.
 - **Subjects that look like yours:** any colour, 117 clay icons, or your own picture.
 - **Plans for exams:** topics are spread over the days before the date, and you can add the plan to your calendar.
+- **Cheers you on** with short messages, a streak for right answers in a row, and the days you studied.
 - **Keeps your mistakes** until you get them right on three different days.
 - **Also:** search, read aloud, a focus timer and backups.
 
@@ -26,7 +27,11 @@ How each study feature relates to research, including where the evidence is weak
 |---|---|---|
 | ![Paper and clay](docs/images/clay-today.webp) | ![Handmade](docs/images/handmade-today.webp) | ![A quiz answer in Otter pond](docs/images/otter-quiz.webp) |
 
-They share one layout, so switching changes the look and nothing else.
+They share one layout, so switching changes the look and nothing else. Each has its own character, modelled in 3D.
+
+Progress shows your last scores and what to work on:
+
+![Progress screen](docs/images/clay-progress.webp)
 
 Notes sit beside the original page:
 

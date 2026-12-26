@@ -25,13 +25,13 @@ Layout follows what helps people remember. Checked 26 December 2026. Effect size
 | Fixed breaks saved time in one study of 87 students ([Biwer et al. 2023](https://pubmed.ncbi.nlm.nih.gov/36859717/)). Another with 94 found faster fatigue and no difference in work finished ([Smits et al. 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12292963/)) | The focus timer is optional, can be stopped at any time and never affects progress | Mixed |
 | Listening while reading barely helped when readers set their own pace, g = 0.06 ([Clinton-Lisell 2023](https://files.eric.ed.gov/fulltext/EJ1403866.pdf)). Text-to-speech helped students with reading disabilities, d = 0.35 ([Wood et al. 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5494021)) | Read aloud is there for comfort and access, not as a study method | Weak for most readers |
 
-Subjects, search, backups, themes and file reading are there for convenience. No study was used for them.
+Subjects, search, backups, themes and file reading are there for convenience. No study was used for them. The same goes for the study days, the quiz streak and the short messages after an answer: they are there to make studying nicer. The messages praise effort and treat a miss as part of learning, and they never replace the explanation. An exam shows none of them until the end.
 
 ## What each screen answers
 
 - **Today:** what should I do now, what is weakest, where are my files. In that order.
 - **Document:** can I recall this, and where does it come from.
-- **Quiz:** one question at a time and nothing else.
+- **Quiz:** one question at a time. The streak and messages appear only after you answer.
 - **Results:** score, what to improve, what to do next.
 
 All themes share this layout. Only colour, type, shapes and artwork change.
