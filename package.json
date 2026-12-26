@@ -21,6 +21,10 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@fontsource-variable/nunito": "^6.0.0",
+    "@fontsource/bagel-fat-one": "^6.0.0",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@webgpu/types": "0.1.74",
