@@ -3,8 +3,8 @@ import type { Saved } from '../core/ingest/read'
 import { kindOf, ReadError } from '../core/ingest/types'
 import { NEEDS_LISTENER } from '../ai/models'
 import { listCategories } from '../data/categories'
-import { db, type Doc } from '../data/db'
-import { addDocument, clearOldDeleted, listDocuments, listParts, moveDocuments, placeAutomatically, removeCategory, savePart, saveReading, updateDocument } from '../data/documents'
+import type { Doc } from '../data/db'
+import { addDocument, clearOldDeleted, getOriginal, listDocuments, listParts, moveDocuments, placeAutomatically, removeCategory, savePart, saveReading, updateDocument } from '../data/documents'
 import { saveDraft } from '../data/study'
 import { subjectNamed } from './autoSubject'
 import { autoSort, speechLanguage } from './prefs'
@@ -106,7 +106,7 @@ async function readOne(doc: Doc) {
   localStorage.setItem(READING, `${doc.id} ${attempt}`)
   try {
     await updateDocument(doc.id, { status: 'reading', error: '' })
-    const original = await db.originals.get(doc.id)
+    const original = await getOriginal(doc.id)
     if (!original) throw new ReadError('The original file is not on this device. Add it again.')
     const { readFile } = await import('../core/ingest/read')
     const result = await readFile(doc.kind, original.blob, (done) => reading.set({ ...reading.get(), [doc.id]: done }), await savedParts(doc.id), speechLanguage.get())

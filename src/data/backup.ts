@@ -1,5 +1,6 @@
 import JSZip from 'jszip'
 import { z } from 'zod'
+import { getOriginal, keepOriginals } from './documents'
 import { colors, db, recordTables, type Card, type RecordTable } from './db'
 
 /** 2 added any colour and your own pictures to subjects, and 3 added picture cards. Older backups still open. */
@@ -81,7 +82,7 @@ export async function exportBackup({ originals, categoryId }: Options, onProgres
   for (const t of recordTables) zip.file(`${t}.json`, JSON.stringify(rows[t]), { compression: 'DEFLATE' })
   if (originals)
     for (const d of rows.documents) {
-      const original = !d.deletedAt && packable(d.kind as string) ? await db.originals.get(d.id) : undefined
+      const original = !d.deletedAt && packable(d.kind as string) ? await getOriginal(d.id) : undefined
       if (original) zip.file(`originals/${d.id}`, await original.blob.arrayBuffer(), { compression: 'STORE' })
     }
   const bytes = await zip.generateAsync({ type: 'uint8array' }, (m) => onProgress?.(m.percent / 100))
@@ -122,27 +123,29 @@ export async function importBackup(file: Blob): Promise<Restored> {
       return bytes && { id: d.id, blob: new Blob([bytes as BlobPart]) }
     }),
   )
-  const out: Restored = { added: 0, updated: 0, files: 0 }
-  await db.transaction('rw', [...recordTables.map((t) => db.table(t)), db.originals], async () => {
-    for (const [t, rows] of incoming) {
-      const mine = (await db.table(t).bulkGet(rows.map((r) => r.id))) as (Row | undefined)[]
-      const write = rows.flatMap((theirs, i) => {
-        const own = mine[i]
-        if (!own) return out.added++, [theirs]
-        const merged = t === 'cards' ? (mergeCard(own as never, theirs as never) as unknown as Row) : theirs.updatedAt > own.updatedAt ? theirs : own
-        if (JSON.stringify(merged) === JSON.stringify(own)) return []
-        out.updated++
-        return [merged]
-      })
-      await db.table(t).bulkPut(write)
-    }
-    const have = new Set(await db.originals.toCollection().primaryKeys())
-    const missing = blobs.filter((b) => b !== undefined).filter((b) => !have.has(b.id))
-    await db.originals.bulkPut(missing)
-    out.files = missing.length
-    // A file still being read when it was backed up can only be read again if its original came along.
-    await db.documents.filter((d) => (d.status === 'waiting' || d.status === 'reading') && !have.has(d.id) && !missing.some((m) => m.id === d.id))
-      .modify({ status: 'failed', error: 'The original file is not on this device. Add it again.' })
+  return keepOriginals(blobs.filter((b) => b !== undefined), async (originals) => {
+    const out: Restored = { added: 0, updated: 0, files: 0 }
+    await db.transaction('rw', [...recordTables.map((t) => db.table(t)), db.originals], async () => {
+      for (const [t, rows] of incoming) {
+        const mine = (await db.table(t).bulkGet(rows.map((r) => r.id))) as (Row | undefined)[]
+        const write = rows.flatMap((theirs, i) => {
+          const own = mine[i]
+          if (!own) return out.added++, [theirs]
+          const merged = t === 'cards' ? (mergeCard(own as never, theirs as never) as unknown as Row) : theirs.updatedAt > own.updatedAt ? theirs : own
+          if (JSON.stringify(merged) === JSON.stringify(own)) return []
+          out.updated++
+          return [merged]
+        })
+        await db.table(t).bulkPut(write)
+      }
+      const have = new Set(await db.originals.toCollection().primaryKeys())
+      const missing = originals.filter((b) => !have.has(b.id))
+      await db.originals.bulkPut(missing)
+      out.files = missing.length
+      // A file still being read when it was backed up can only be read again if its original came along.
+      await db.documents.filter((d) => (d.status === 'waiting' || d.status === 'reading') && !have.has(d.id) && !missing.some((m) => m.id === d.id))
+        .modify({ status: 'failed', error: 'The original file is not on this device. Add it again.' })
+    })
+    return out
   })
-  return out
 }

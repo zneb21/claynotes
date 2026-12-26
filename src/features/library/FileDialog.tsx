@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { retry } from '../../app/intake'
 import { saveFile } from '../../app/saveFile'
 import { toast } from '../../app/toast'
-import { db, type Doc } from '../../data/db'
-import { deleteDocuments, removeOriginal, updateDocument } from '../../data/documents'
+import type { Doc } from '../../data/db'
+import { deleteDocuments, getOriginal, removeOriginal, updateDocument } from '../../data/documents'
 import { Dialog } from '../../ui/Dialog'
 import { size } from './labels'
 import { MoveDialog } from './MoveDialog'
@@ -45,7 +45,7 @@ export function FileDialog({ file, close, removed }: { file: Doc; close: () => v
     )
 
   async function download() {
-    const original = await db.originals.get(file.id)
+    const original = await getOriginal(file.id)
     if (original) await saveFile(original.blob, file.name + endingOf(file, original.blob))
     else toast('The original file is not on this device')
   }

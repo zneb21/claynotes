@@ -4,7 +4,7 @@ import { beforeEach, expect, test } from 'vitest'
 import { exportBackup, importBackup } from './backup'
 import { addCategory, listCategories } from './categories'
 import { db, fresh, type Card } from './db'
-import { addDocument, clearOldDeleted, deleteDocuments, getDocument, listDocuments, listParts, moveDocuments, placeAutomatically, removeCategory, saveReading } from './documents'
+import { addDocument, clearOldDeleted, deleteDocuments, getDocument, getOriginal, listDocuments, listParts, moveDocuments, placeAutomatically, removeCategory, saveReading } from './documents'
 
 beforeEach(async () => {
   await db.delete()
@@ -129,4 +129,24 @@ test('your own colour and picture survive a backup, but only real pictures are l
 
   await db.categories.update(id, { photo: 'data:image/svg+xml;base64,PHN2Zz4=' })
   await expect(importBackup(await exportBackup({ originals: false }))).rejects.toThrow('damaged')
+})
+
+test('files are kept as plain bytes when the browser refuses to store them, as Safari can', async () => {
+  const refuse = (_: unknown, row: object) => {
+    if ('blob' in row) throw new DOMException('Error preparing Blob/File data', 'UnknownError')
+  }
+  db.originals.hook('creating', refuse)
+  try {
+    const { added } = await addDocument({ name: 'Lecture', kind: 'text', hash: 'h', blob: new File(['Hello'], 'Lecture.txt', { type: 'text/plain' }), categoryId: '' })
+    const kept = (await getOriginal(added!.id))!.blob as File
+    expect([await kept.text(), kept.name, kept.type]).toEqual(['Hello', 'Lecture.txt', 'text/plain'])
+    expect(await listDocuments()).toHaveLength(1)
+    const backup = await exportBackup({ originals: true })
+    await db.originals.clear()
+    await db.documents.clear()
+    expect(await importBackup(backup)).toMatchObject({ added: 1, files: 1 })
+    expect(await (await getOriginal(added!.id))!.blob.text()).toBe('Hello')
+  } finally {
+    db.originals.hook('creating').unsubscribe(refuse)
+  }
 })

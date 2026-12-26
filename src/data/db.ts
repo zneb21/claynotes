@@ -129,6 +129,8 @@ export type Exam = Base & { categoryId: string; name: string; date: string }
 
 /** Kept apart so that listing documents never loads their files. */
 export type Original = { id: string; blob: Blob }
+/** Safari refuses files in its database in some modes, such as private browsing, so the plain bytes are kept there. */
+export type StoredOriginal = Original | { id: string; bytes: ArrayBuffer; type: string; name: string }
 
 export const recordTables = ['categories', 'documents', 'parts', 'notes', 'questions', 'cards', 'reviews', 'attempts', 'answers', 'exams', 'pictures'] as const
 export type RecordTable = (typeof recordTables)[number]
@@ -145,7 +147,7 @@ type Tables = {
   answers: Answer
   exams: Exam
   pictures: Picture
-  originals: Original
+  originals: StoredOriginal
 }
 
 /**

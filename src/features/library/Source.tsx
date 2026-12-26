@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
-import { db, type Doc } from '../../data/db'
-import { listParts } from '../../data/documents'
+import type { Doc } from '../../data/db'
+import { getOriginal, listParts } from '../../data/documents'
 import { Icon } from '../../ui/Icon'
 import { PictureCards } from '../cards/PictureCards'
 import { clock, unitName } from './labels'
@@ -25,7 +25,7 @@ function PdfPage({ file, n, failed }: { file: Doc; n: number; failed: () => void
     let closed = false
     void (async () => {
       try {
-        const original = await db.originals.get(file.id)
+        const original = await getOriginal(file.id)
         if (!original) return failed()
         opened = await (await import('../../core/ingest/pdf')).openPdf(original.blob)
         if (closed) void opened.loadingTask.destroy()
@@ -68,7 +68,7 @@ function Pictures({ file, n }: { file: Doc; n: number }) {
     let made: string[] = []
     let stop = false
     void (async () => {
-      const original = await db.originals.get(file.id)
+      const original = await getOriginal(file.id)
       if (!original) return
       const { office } = await import('../../core/ingest/read')
       const blobs = await office<Blob[]>('pictures', original.blob, n).catch(() => [])
@@ -91,7 +91,7 @@ function useOriginal(id: string) {
   useEffect(() => {
     let made = ''
     let stop = false
-    void db.originals.get(id).then((original) => {
+    void getOriginal(id).then((original) => {
       if (stop) return
       made = original ? URL.createObjectURL(original.blob) : ''
       setUrl(made)

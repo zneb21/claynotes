@@ -1,5 +1,5 @@
 import type { Reading } from '../core/ingest/types'
-import { db, fresh, type Doc, type Kind } from './db'
+import { db, fresh, type Doc, type Kind, type Original, type StoredOriginal } from './db'
 
 /** Unsorted files have an empty category. */
 export const UNSORTED = ''
@@ -17,31 +17,54 @@ export const listParts = async (documentId: string) =>
 
 export type NewFile = { name: string; kind: Kind; hash: string; blob: Blob; categoryId: string }
 
+/** Turning a file into bytes needs all of it in memory at once, so very large ones are not tried. */
+const MOST_BYTES = 400_000_000
+
+/** Saves files as they are, and as plain bytes when the browser refuses. `write` must be safe to run again after failing. */
+export async function keepOriginals<T>(files: Original[], write: (rows: StoredOriginal[]) => Promise<T>): Promise<T> {
+  try {
+    return await write(files)
+  } catch (e) {
+    if (!files.length || /quota/i.test(e instanceof Error ? e.name + e.message : '') || files.reduce((n, f) => n + f.blob.size, 0) > MOST_BYTES) throw e
+    return write(await Promise.all(files.map(async ({ id, blob }) => ({ id, bytes: await blob.arrayBuffer(), type: blob.type, name: blob instanceof File ? blob.name : '' }))))
+  }
+}
+
+export async function getOriginal(id: string): Promise<Original | undefined> {
+  const row = await db.originals.get(id)
+  if (!row || 'blob' in row) return row
+  return { id, blob: row.name ? new File([row.bytes], row.name, { type: row.type }) : new Blob([row.bytes], { type: row.type }) }
+}
+
 /** Returns the existing file instead when the same content was already added. */
-export const addDocument = ({ name, kind, hash, blob, categoryId }: NewFile) =>
-  db.transaction('rw', db.documents, db.originals, async () => {
-    const existing = await db.documents.where('hash').equals(hash).filter((d) => !d.deletedAt).first()
-    if (existing) return { existing }
-    const doc: Doc = {
-      ...fresh(),
-      categoryId,
-      placedBy: categoryId ? 'you' : 'auto',
-      suggestion: '',
-      name,
-      kind,
-      size: blob.size,
-      hash,
-      status: 'waiting',
-      error: '',
-      unit: 'page',
-      partCount: 0,
-      overview: '',
-      engine: '',
-    }
-    await db.documents.add(doc)
-    await db.originals.put({ id: doc.id, blob })
-    return { added: doc }
-  })
+export const addDocument = ({ name, kind, hash, blob, categoryId }: NewFile) => {
+  const base = fresh()
+  return keepOriginals([{ id: base.id, blob }], (rows) =>
+    db.transaction('rw', db.documents, db.originals, async () => {
+      const existing = await db.documents.where('hash').equals(hash).filter((d) => !d.deletedAt).first()
+      if (existing) return { existing }
+      const doc: Doc = {
+        ...base,
+        categoryId,
+        placedBy: categoryId ? 'you' : 'auto',
+        suggestion: '',
+        name,
+        kind,
+        size: blob.size,
+        hash,
+        status: 'waiting',
+        error: '',
+        unit: 'page',
+        partCount: 0,
+        overview: '',
+        engine: '',
+      }
+      await db.documents.add(doc)
+      await db.originals.bulkPut(rows)
+      return { added: doc }
+    }),
+  )
+}
 
 export const updateDocument = (id: string, changes: Partial<Doc>) => db.documents.update(id, { ...changes, updatedAt: Date.now() })
 
