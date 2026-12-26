@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+<filter id="clay" x="-20%" y="-30%" width="140%" height="185%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".011 .014" numOctaves="1" seed="4" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="s0"/><feGaussianBlur in="s0" stdDeviation=".7" result="s"/>
+<feGaussianBlur in="s" stdDeviation="7" result="b"/>
+<feTurbulence type="fractalNoise" baseFrequency=".028 .045" numOctaves="2" seed="9" result="g"/>
+<feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0 0 0 0" result="ga"/>
+<feComposite in="b" in2="ga" operator="arithmetic" k2=".9" k3=".3" result="h"/>
+<feDiffuseLighting in="h" surfaceScale="8" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+<feComposite in="s" in2="d" operator="arithmetic" k1=".66" k2=".36" result="l"/>
+<feSpecularLighting in="h" surfaceScale="7" specularConstant=".5" specularExponent="16" lighting-color="#fff" result="p"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
+<feComposite in="p" in2="s" operator="in" result="pc"/>
+<feComposite in="l" in2="pc" operator="arithmetic" k2="1" k3=".3" result="o"/>
+<feComposite in="o" in2="s" operator="in" result="body"/>
+<feDropShadow in="s" dx="3" dy="9" stdDeviation="7" flood-color="#23465a" flood-opacity=".32" result="sh"/>
+<feMerge><feMergeNode in="sh"/><feMergeNode in="body"/></feMerge></filter>
+<symbol id="icon-today" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-library" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1.500v14c3-.5 6-.5 9 1.500 3-2 6-2 9-1.500v-14C18 4 15 4 12 6zM12 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-quiz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l2 2 3.5-4M4 16l2 2 3.5-4M13 7h7M13 16h7"/></g></symbol>
+<symbol id="icon-progress" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4 0 4-7 8-7s4-5 8-6M15.5 4.500H20V9"/></g></symbol>
+<symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM10 3h4l.6 2.700 2.300 1.300 2.700-.8 2 3.400-2.100 1.900v2.700l2.100 1.900-2 3.400-2.700-.8-2.300 1.300L14 21h-4l-.6-2.700-2.300-1.300-2.700.8-2-3.400 2.100-1.900V11.800L2.400 9.900l2-3.400 2.700.8 2.300-1.300z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="icon-back" viewBox="0 0 24 24"><path d="M14.500 5L7.500 12l7 7" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-check" viewBox="0 0 24 24"><path d="M4.500 12.500l5 5L20 7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>

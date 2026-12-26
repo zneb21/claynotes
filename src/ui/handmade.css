@@ -1,0 +1,15 @@
+[data-theme=handmade]{--page:#f7ffe0;--card:#fdfeee;--line:#dde3c4;--round:30px 34px 28px 36px;--cover:#9ed3dc8c;--mark:#fcb7c7;--body:700 17px/1.45 'Nunito Variable',system-ui,sans-serif;--head:400 27px/1.05 'Bagel Fat One','Nunito Variable',sans-serif;--track:0;--btn:400 20px/1 'Bagel Fat One','Nunito Variable',sans-serif;--big:clamp(48px,4.9vw,64px);background:var(--page)}
+[data-theme=handmade] b{font-weight:800}[data-theme=handmade] h2{font-size:23px}[data-theme=handmade] .hero .art{height:auto}
+[data-theme=handmade] .go,[data-theme=handmade] .alt{position:relative;isolation:isolate;transition:scale .16s cubic-bezier(.2,.9,.3,1)}
+[data-theme=handmade] .go::before,[data-theme=handmade] .alt::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--c,var(--rose));border-radius:30px 36px 28px 38px;filter:url(#clay)}
+[data-theme=handmade] .alt{--c:#f3ecd2;color:var(--ink)}
+[data-theme=handmade] .go:active{scale:.97 .92}
+[data-theme=handmade] nav{background:var(--card);border:1.5px solid var(--line);border-radius:34px 30px 36px 28px}
+[data-theme=handmade] nav i::before{background:#9ed3dc;border-radius:50% 46% 52% 48%;filter:url(#clay)}
+[data-theme=handmade] nav .plus i{color:#fff}[data-theme=handmade] nav .plus i::before{background:var(--rose)}
+[data-theme=handmade] .hero{border-radius:44px 38px 48px 36px}
+[data-theme=handmade] .hero{background:radial-gradient(62% 46% at 62% 104%,#f7ffe0 99%,#0000) #9ed3dc}[data-theme=handmade] .hero.pinkish{background:radial-gradient(62% 46% at 62% 104%,#f7ffe0 99%,#0000) #fcb7c7}
+[data-theme=handmade] .hero .art{right:14px;height:auto;width:57%;bottom:14px}[data-theme=handmade] .hero .cheer{width:40%;right:28px;bottom:22px}
+[data-theme=handmade] :is(.subjects li>a,.banner,.swatch){background:var(--c,#cfe8c6);border-radius:28px 32px 26px 34px}[data-theme=handmade] .pic svg{overflow:visible}
+[data-theme=handmade] .pink{--c:#fcb7c7}[data-theme=handmade] .sky{--c:#9ed3dc}[data-theme=handmade] .sand{--c:#f2d98c}
+@media(max-width:600px){[data-theme=handmade] nav{border-width:1.5px 0 0;border-radius:0}[data-theme=handmade] .hero,[data-theme=handmade] .hero.pinkish{background-image:none}[data-theme=handmade] .hero .art{width:100%;margin:-24px auto 10px}[data-theme=handmade] .hero .cheer{width:58%}}
