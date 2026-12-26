@@ -28,3 +28,5 @@ export const aiModel = pref<string>('ai-model', '')
 export const aiAuto = pref<boolean>('ai-auto', true)
 /** The language spoken in recordings. */
 export const speechLanguage = pref<string>('speech-language', 'en')
+/** The side of a flashcard that is shown before it is turned. */
+export const cardFirst = pref<'term' | 'definition'>('card-first', 'term')
