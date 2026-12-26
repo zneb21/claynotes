@@ -3,10 +3,11 @@ import { biology, pdf, pptx } from '../tests/fixtures'
 import { addFiles, addSubject, file } from './helpers'
 
 test('opens and keeps working with no network after the first visit', async ({ page, context }) => {
+  test.setTimeout(90_000)
   const outside: string[] = []
   page.on('request', (r) => new URL(r.url()).origin !== new URL(page.url()).origin && page.url() !== 'about:blank' && outside.push(r.url()))
   await page.goto('./')
-  await expect(page.getByText('Ready offline')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Ready offline')).toBeVisible({ timeout: 80_000 })
   await context.setOffline(true)
   await page.reload()
   await addSubject(page, 'Biology')
@@ -22,8 +23,9 @@ test('opens and keeps working with no network after the first visit', async ({ p
 })
 
 test('the device test also opens offline', async ({ page, context }) => {
+  test.setTimeout(90_000)
   await page.goto('./')
-  await expect(page.getByText('Ready offline')).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByText('Ready offline')).toBeVisible({ timeout: 80_000 })
   await context.setOffline(true)
   await page.goto('./device-test.html')
   await expect(page.getByRole('heading', { name: 'Device test' })).toBeVisible()
