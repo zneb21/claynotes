@@ -102,7 +102,7 @@
 .app .say{width:auto}.app .say h1{font-size:44px}
 .app .empty{min-height:0;padding-top:30px}
 .app .subjects{grid-template-columns:1fr 1fr;row-gap:44px}.app .subjects li>a,.app .subjects li:first-child>a,.app .page .subjects li>a,.app .page .subjects li:first-child>a{height:176px;padding:0 14px 14px}.app .pic,.app .page .subjects .pic{width:120px;height:112px}
-.app .top{flex-wrap:wrap}.app .banner{flex-wrap:wrap;padding:20px}.app .banner h1{font-size:34px}.app .banner .pic{width:120px;height:110px}
+.app .top{flex-wrap:wrap}.app .banner{flex-wrap:wrap;padding:20px}.app .banner h1{font-size:34px;flex:1 1 150px}.app .banner .pic{width:120px;height:110px}
 .app .facts{grid-template-columns:1fr}.app .facts dt{min-height:0;padding-top:12px}.app .facts dd{min-height:40px}
 .app .themes{gap:14px}.app .sheet{padding:22px 18px}.app .swatches{gap:10px}.app .swatch{font-size:13px}.app .swatch .pic{width:64px;height:52px}
 .app .toasts{bottom:calc(100px + env(safe-area-inset-bottom))}}
