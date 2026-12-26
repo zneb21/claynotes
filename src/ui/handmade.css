@@ -19,7 +19,7 @@
 [data-theme=handmade] .choice{--c:#f3ecd2;position:relative;isolation:isolate;transition:scale .16s cubic-bezier(.2,.9,.3,1)}
 [data-theme=handmade] .choice::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--c);border-radius:34px 40px 32px 42px;filter:url(#clay)}
 [data-theme=handmade] .choice:enabled:active{scale:.97 .92}
-[data-theme=handmade] .rate-1{--c:#f6b6c3}[data-theme=handmade] .rate-2{--c:#f5dd97}[data-theme=handmade] .rate-3{--c:#b5dfb1}[data-theme=handmade] .rate-4{--c:#a9d9e1}
+
 [data-theme=handmade] .choice.yes{--c:#a9dcae}[data-theme=handmade] .choice.no{--c:#ee9db0}[data-theme=handmade] .choice[aria-pressed=true]{--c:#c4e2e7;outline:3.5px solid var(--rose);outline-offset:3px;border-radius:38px}
 [data-theme=handmade] .days i.on{border:0;background:#f08fa8;box-shadow:inset -3px -4px 5px #9c3d5c73,inset 3px 3px 4px #fff9,0 2px 4px #9c3d5c59}
 [data-theme=handmade] .beads i.on::before{inset:3px;background:#fffef2;box-shadow:inset -2px -4px 5px #9c3d5c59,inset 2px 2px 3px #fff,0 2px 4px #9c3d5c59}

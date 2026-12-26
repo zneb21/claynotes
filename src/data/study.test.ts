@@ -3,7 +3,7 @@ import { beforeEach, expect, test } from 'vitest'
 import { biology, computing, economics } from '../../tests/fixtures'
 import { writeWithRules } from '../core/generate/rules'
 import { pickQuestions } from '../core/quiz/pick'
-import { dueCards, NEW_PER_DAY, nextReview, previewReview, wait } from '../core/schedule/schedule'
+import { dueCards, NEW_PER_DAY, nextReview } from '../core/schedule/schedule'
 import { db, type Card, type Question } from './db'
 import { addDocument, deleteDocuments } from './documents'
 import * as s from './study'
@@ -68,11 +68,8 @@ test('good answers push a card further away each time, and forgetting brings it 
     expect(card.due - now).toBeGreaterThan(last)
     last = card.due - now
   }
-  const p = await previewReview(card, card.due)
-  expect(p[1]).toBeLessThan(p[2])
-  expect(p[2]).toBeLessThan(p[3])
-  expect(p[3]).toBeLessThan(p[4])
-  expect([wait(1000), wait(3 * 3_600_000), wait(86_400_000), wait(40 * 86_400_000)]).toEqual(['1 min', '3 h', '1 day', '1 mo'])
+  const forgotten = await nextReview(card, 1, card.due)
+  expect(forgotten.due - card.due).toBeLessThan(last)
 })
 
 test('limits new cards per day', () => {

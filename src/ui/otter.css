@@ -20,7 +20,7 @@ background:var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 [data-theme=otter] .plant img{scale:1.12}[data-theme=otter] .papers img{scale:1.08}
 /* the pond is wide, so it sits low and lets the water lead up to the words */
 [data-theme=otter] .hero .art{width:55%;right:6px;bottom:2px}[data-theme=otter] .hero .say{width:47%}[data-theme=otter] .empty .hero .art{width:50%;right:18px;bottom:26px}
-[data-theme=otter] .rate-1{border-image-source:url(./otter/slab-no.webp)}[data-theme=otter] .rate-2{border-image-source:url(./otter/slab-sand.webp)}[data-theme=otter] .rate-3{border-image-source:url(./otter/slab-yes.webp)}[data-theme=otter] .rate-4{border-image-source:url(./otter/slab-water.webp)}
+
 [data-theme=otter] .choice.yes{border-image-source:url(./otter/slab-yes.webp)}[data-theme=otter] .choice.no{border-image-source:url(./otter/slab-no.webp)}
 [data-theme=otter] .choice[aria-pressed=true]{outline:3.5px solid #963f2b;outline-offset:3px}
 [data-theme=otter] .days i.on{border:0;background:url(./otter/bead.webp) center/104%;filter:drop-shadow(0 2px 2px #3a2a263d)}

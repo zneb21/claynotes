@@ -98,10 +98,10 @@ test('flashcards can be added, deleted, undone and reviewed until done', async (
   await expect(page.locator('.flash-back')).toHaveText('Mitochondrion')
   await card.click()
   await expect(card).not.toHaveAttribute('data-open')
-  await page.getByRole('button', { name: 'Forgot' }).click()
+  await page.getByRole('button', { name: 'Still learning' }).click()
   await expect(page.locator('.bubble')).toBeVisible()
   await page.getByRole('button', { name: 'Show answer' }).click()
-  await page.getByRole('button', { name: 'Good' }).click()
+  await page.getByRole('button', { name: 'I knew it' }).click()
   await expect(page.getByRole('heading', { name: 'All caught up' })).toBeVisible()
 })
 

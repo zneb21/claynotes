@@ -1,7 +1,7 @@
 import type { Card } from '../../data/db'
 
-export const ratings = { 1: 'Forgot', 2: 'Hard', 3: 'Good', 4: 'Easy' } as const
-export type RatingValue = keyof typeof ratings
+/** 1 is "Still learning" and 3 is "I knew it". Reviews from older versions can also hold 2 (hard) and 4 (easy). */
+export type RatingValue = 1 | 2 | 3 | 4
 type Schedule = Pick<Card, 'due' | 'memory'>
 
 let ready: ReturnType<typeof load> | undefined
@@ -27,21 +27,6 @@ export async function nextReview(card: Schedule, rating: RatingValue, time = Dat
   const engine = await scheduler()
   const now = new Date(time)
   return pack(engine.review({ card: unpack(engine, card, now), grade: rating as never, now }).card)
-}
-
-/** How long until the card would come back, in milliseconds, for each of the four answers. */
-export async function previewReview(card: Schedule, time = Date.now()): Promise<Record<RatingValue, number>> {
-  const list = await Promise.all(([1, 2, 3, 4] as const).map(async (r) => [r, (await nextReview(card, r, time)).due - time] as const))
-  return Object.fromEntries(list) as Record<RatingValue, number>
-}
-
-export function wait(ms: number): string {
-  const minutes = Math.max(1, Math.round(ms / 60_000))
-  if (minutes < 60) return `${minutes} min`
-  const hours = Math.round(minutes / 60)
-  if (hours < 24) return `${hours} h`
-  const days = Math.round(hours / 24)
-  return days < 31 ? `${days} day${days === 1 ? '' : 's'}` : days < 365 ? `${Math.round(days / 30)} mo` : `${(days / 365).toFixed(1)} yr`
 }
 
 export const NEW_PER_DAY = 20

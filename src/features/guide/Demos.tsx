@@ -129,7 +129,7 @@ export function QuizDemo() {
 }
 
 const card = { id: 'guide', front: 'How do sea otters keep from drifting apart while they sleep?', back: 'They wrap themselves in kelp, and some hold paws.' } as Card
-const waits: [string, string][] = [['Forgot', 'Comes back in this session'], ['Hard', 'Comes back soon'], ['Good', 'Comes back in a few days'], ['Easy', 'Waits the longest']]
+const waits: [string, string][] = [['Still learning', 'Comes back in this session'], ['I knew it', 'Comes back in a few days, then waits longer each time']]
 
 export function CardDemo() {
   const [open, setOpen] = useState(false)
@@ -140,15 +140,15 @@ export function CardDemo() {
   }
   return (
     <>
-      <p className="tag">{open ? 'Now say how well you knew it' : 'Try it: tap the card'}</p>
+      <p className="tag">{open ? 'Now say if you knew it' : 'Try it: tap the card'}</p>
       <div className="deck">
         <FlipCard card={card} open={open} flip={flip} />
       </div>
       {open ? (
-        <div className="rates" role="group" aria-label="How well did you remember?">
+        <div className="rates" role="group" aria-label="Did you know it?">
           {waits.map(([name], i) => (
-            <button key={name} className={`choice rate rate-${i + 1}`} aria-pressed={rated === i} onClick={() => setRated(i)}>
-              <b>{name}</b>
+            <button key={name} className={i ? 'go' : 'go alt'} aria-pressed={rated === i} onClick={() => setRated(i)}>
+              {name}
             </button>
           ))}
         </div>

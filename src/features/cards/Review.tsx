@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import type { Card } from '../../data/db'
 import { listCards, listDue, reviewCard } from '../../data/study'
 import { cardCheer } from '../../core/cheer/cheer'
-import { previewReview, ratings, wait, type RatingValue } from '../../core/schedule/schedule'
 import { canSpeak, hush, speak } from '../../app/voice'
 import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
@@ -25,10 +24,9 @@ async function load(id: string) {
 
 export function Review({ id }: { id: string }) {
   const [queue, setQueue] = useState<Card[]>()
-  /** Which side is up. `seen` stays true once the answer was shown, so turning back does not hide the ratings. */
+  /** Which side is up. `seen` stays true once the answer was shown, so turning back does not hide the two answers. */
   const [open, setOpen] = useState(false)
   const [seen, setSeen] = useState(false)
-  const [next, setNext] = useState<Record<RatingValue, number>>()
   const [done, setDone] = useState(0)
   const [turns, setTurns] = useState(0)
   const [cheer, setCheer] = useState<{ text: string; good: boolean }>()
@@ -40,21 +38,19 @@ export function Review({ id }: { id: string }) {
     void load(id).then(setQueue)
   }, [id])
 
-  const flip = useCallback(async () => {
+  const flip = useCallback(() => {
     if (!card) return
     if (canSpeak) hush()
-    if (!seen) setNext(await previewReview(card))
     setSeen(true)
     setOpen((now) => !now)
-  }, [card, seen])
+  }, [card])
 
   const rate = useCallback(
-    async (rating: RatingValue) => {
+    async (rating: 1 | 3) => {
       if (!card) return
       setOpen(false)
       setSeen(false)
       if (canSpeak) hush()
-      setNext(undefined)
       setTurns((n) => n + 1)
       setCheer({ text: cardCheer(rating, turns), good: rating > 1 })
       const updated = await reviewCard(card, rating)
@@ -67,11 +63,11 @@ export function Review({ id }: { id: string }) {
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (editing || e.repeat || (e.target instanceof HTMLElement && e.target.closest('button,a,input,textarea') && !'1234'.includes(e.key))) return
+      if (editing || e.repeat || (e.target instanceof HTMLElement && e.target.closest('button,a,input,textarea') && !'12'.includes(e.key))) return
       if (e.key === ' ' || (e.key === 'Enter' && !seen)) {
         e.preventDefault()
-        void flip()
-      } else if (seen && e.key.length === 1 && '1234'.includes(e.key)) void rate(Number(e.key) as RatingValue)
+        flip()
+      } else if (seen && (e.key === '1' || e.key === '2')) void rate(e.key === '1' ? 1 : 3)
     }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
@@ -128,20 +124,20 @@ export function Review({ id }: { id: string }) {
         )}
       </div>
       <div className="deck" data-left={Math.min(3, queue.length)}>
-        <FlipCard key={`${card.id}${turns}`} card={card} open={open} flip={() => void flip()} />
+        <FlipCard key={`${card.id}${turns}`} card={card} open={open} flip={() => flip()} />
       </div>
       <div className="feedback" aria-live="polite">
-        {seen && next ? (
-          <div className="rates" role="group" aria-label="How well did you remember?">
-            {([1, 2, 3, 4] as const).map((r) => (
-              <button key={r} className={`choice rate rate-${r}`} onClick={() => void rate(r)}>
-                <b>{ratings[r]}</b>
-                <span>{wait(next[r])}</span>
-              </button>
-            ))}
+        {seen ? (
+          <div className="rates" role="group" aria-label="Did you know it?">
+            <button className="go alt" onClick={() => void rate(1)}>
+              Still learning
+            </button>
+            <button className="go" onClick={() => void rate(3)}>
+              I knew it
+            </button>
           </div>
         ) : (
-          <button className="go" onClick={() => void flip()}>
+          <button className="go" onClick={() => flip()}>
             Show answer
           </button>
         )}
