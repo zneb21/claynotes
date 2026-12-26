@@ -1,14 +1,18 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
+import { adding } from '../../app/adding'
 import { go } from '../../app/route'
 import { getCategory } from '../../data/categories'
+import { listDocuments } from '../../data/documents'
 import { SubjectArt } from '../../ui/Art'
 import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
+import { FileList } from './FileList'
 import { SubjectDialog } from './SubjectDialog'
 
 export function SubjectPage({ id }: { id: string }) {
   const subject = useLiveQuery(() => getCategory(id), [id])
+  const files = useLiveQuery(async () => (await listDocuments()).filter((d) => d.categoryId === id), [id])
   const [editing, setEditing] = useState(false)
   if (subject === undefined) return <section className="page" role="status" aria-label="Loading subject" />
   if (!subject)
@@ -33,8 +37,14 @@ export function SubjectPage({ id }: { id: string }) {
         </button>
       </header>
       <div className="panel">
-        <h2>Files</h2>
-        <p className="lead">No files yet. Adding PDFs, Word files and slides is the next part being built.</p>
+        <div className="panel-top">
+          <h2>Files</h2>
+          <button className="txt" onClick={() => adding.set({ to: id })}>
+            Add files
+          </button>
+        </div>
+        {files?.length === 0 && <p className="lead">No files yet. Anything you add here stays in {subject.name}.</p>}
+        {!!files?.length && <FileList files={files} />}
       </div>
       {editing && <SubjectDialog subject={subject} close={() => setEditing(false)} deleted={() => go('library')} />}
     </section>

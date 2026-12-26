@@ -1,19 +1,35 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
+import { adding } from '../../app/adding'
 import { listCategories } from '../../data/categories'
+import { listDocuments } from '../../data/documents'
 import { Empty } from '../../ui/Empty'
+import { FileList } from './FileList'
+import { SubjectDialog } from './SubjectDialog'
 import { GridLoading, SubjectGrid } from './SubjectGrid'
 
-export function Library({ add }: { add: () => void }) {
+export function Library() {
   const subjects = useLiveQuery(listCategories)
+  const files = useLiveQuery(listDocuments)
   const [moving, setMoving] = useState(false)
-  if (subjects?.length === 0)
+  const [naming, setNaming] = useState(false)
+  const dialog = naming && <SubjectDialog close={() => setNaming(false)} />
+  const unsorted = files?.filter((f) => !f.categoryId) ?? []
+  if (subjects?.length === 0 && files?.length === 0)
     return (
-      <Empty title="Your library is empty" text="Make a subject for each class. Your files, notes and quizzes will live inside it.">
-        <button className="go" onClick={add}>
-          New subject
-        </button>
-      </Empty>
+      <>
+        <Empty title="Your library is empty" text="Add your class files and Claynotes sorts them, or make the subjects yourself first.">
+          <div className="pair">
+            <button className="go" onClick={() => adding.set({ to: '' })}>
+              Add files
+            </button>
+            <button className="txt" onClick={() => setNaming(true)}>
+              New subject
+            </button>
+          </div>
+        </Empty>
+        {dialog}
+      </>
     )
   return (
     <section className="page">
@@ -24,11 +40,21 @@ export function Library({ add }: { add: () => void }) {
             {moving ? 'Done' : 'Change order'}
           </button>
         )}
-        <button className="go" onClick={add}>
+        <button className="txt" onClick={() => setNaming(true)}>
           New subject
         </button>
+        <button className="go" onClick={() => adding.set({ to: '' })}>
+          Add files
+        </button>
       </header>
-      {subjects ? <SubjectGrid subjects={subjects} moving={moving && subjects.length > 1} /> : <GridLoading />}
+      {subjects && files ? <SubjectGrid subjects={subjects} files={files} moving={moving && subjects.length > 1} /> : <GridLoading />}
+      {unsorted.length > 0 && (
+        <div className="panel">
+          <h2>Unsorted</h2>
+          <FileList files={unsorted} />
+        </div>
+      )}
+      {dialog}
     </section>
   )
 }

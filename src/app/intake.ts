@@ -1,0 +1,115 @@
+import { categorize } from '../core/categorize/categorize'
+import { kindOf, ReadError } from '../core/ingest/types'
+import { listCategories } from '../data/categories'
+import { db, type Doc } from '../data/db'
+import { addDocument, clearOldDeleted, listDocuments, listParts, placeAutomatically, saveReading, updateDocument } from '../data/documents'
+import { autoSort } from './prefs'
+import { store } from './store'
+
+/** How far each file has been read, from 0 to 1. Only kept while the app is open. */
+export const reading = store<Record<string, number>>({})
+const READING = 'claynotes-reading'
+
+async function hashOf(blob: Blob) {
+  const edge = 4_000_000
+  // Long recordings are recognised by their size and both ends, so they never load into memory whole.
+  const sample = blob.size > edge * 8 ? new Blob([blob.slice(0, edge), blob.slice(-edge)]) : blob
+  const digest = await crypto.subtle.digest('SHA-256', await sample.arrayBuffer())
+  return `${blob.size}-${[...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')}`
+}
+
+const friendly = (e: unknown) => {
+  if (e instanceof ReadError) return e.message
+  if (e instanceof Error && /quota/i.test(e.name + e.message)) return 'This device is out of space. Delete some files, then try again.'
+  return 'Something went wrong while reading this file. Try again.'
+}
+
+export type Added = { added: Doc[]; problems: string[] }
+
+/** Saves files on the device, then reads them one at a time in the background. */
+export async function addFiles(files: File[], categoryId: string): Promise<Added> {
+  const out: Added = { added: [], problems: [] }
+  void navigator.storage?.persist?.().catch(() => undefined)
+  for (const file of files) {
+    try {
+      if (!file.size) throw new ReadError('This file is empty.')
+      const kind = kindOf(file.name, file.type)
+      const { added, existing } = await addDocument({ name: file.name.replace(/\.[^.]+$/, ''), kind, hash: await hashOf(file), blob: file, categoryId })
+      if (added) out.added.push(added)
+      else if (existing) out.problems.push(`${file.name}: you already added this${existing.name === file.name.replace(/\.[^.]+$/, '') ? '' : ` as ${existing.name}`}.`)
+    } catch (e) {
+      out.problems.push(`${file.name}: ${friendly(e)}`)
+    }
+  }
+  void runQueue()
+  return out
+}
+
+async function sort(doc: Doc) {
+  if (doc.placedBy === 'you' || doc.categoryId || !autoSort.get()) return
+  const textOf = async (id: string) => (await listParts(id)).map((p) => `${p.title}\n${p.text}`).join('\n').slice(0, 20_000)
+  const documents = await listDocuments()
+  const subjects = await Promise.all(
+    (await listCategories()).map(async (c) => ({
+      id: c.id,
+      name: c.name,
+      texts: await Promise.all(documents.filter((d) => d.categoryId === c.id && d.placedBy === 'you').slice(0, 8).map((d) => textOf(d.id))),
+    })),
+  )
+  const match = categorize(`${doc.name}\n${await textOf(doc.id)}`, subjects)
+  await placeAutomatically(doc.id, match.id, match.suggestion)
+}
+
+async function readOne(doc: Doc) {
+  // Safari can close a page that runs out of memory. A file that did that twice is not tried a third time.
+  const [lastId, tries] = (localStorage.getItem(READING) ?? '').split(' ')
+  const attempt = lastId === doc.id ? Number(tries) + 1 : 1
+  if (attempt > 2) {
+    localStorage.removeItem(READING)
+    return updateDocument(doc.id, { status: 'failed', error: 'This file is too big for this device to read. Try a smaller part of it.' })
+  }
+  localStorage.setItem(READING, `${doc.id} ${attempt}`)
+  try {
+    await updateDocument(doc.id, { status: 'reading', error: '' })
+    const original = await db.originals.get(doc.id)
+    if (!original) throw new ReadError('The original file is not on this device. Add it again.')
+    const { readFile } = await import('../core/ingest/read')
+    const result = await readFile(doc.kind, original.blob, (done) => reading.set({ ...reading.get(), [doc.id]: done }))
+    if (!result.parts.some((p) => p.text.trim() || p.title.trim()))
+      throw new ReadError(doc.kind === 'pdf' ? 'This PDF is made of pictures, so there is no text to read yet.' : 'There is no text in this file.')
+    await saveReading(doc.id, result)
+    await sort(doc)
+  } catch (e) {
+    if (!(e instanceof ReadError)) console.error(e)
+    await updateDocument(doc.id, { status: 'failed', error: friendly(e) })
+  } finally {
+    localStorage.removeItem(READING)
+    reading.set(Object.fromEntries(Object.entries(reading.get()).filter(([id]) => id !== doc.id)))
+  }
+}
+
+let running = false
+/** Reads every waiting file, including any left unfinished when the app last closed. */
+export async function runQueue() {
+  if (running) return
+  running = true
+  try {
+    for (;;) {
+      const next = (await listDocuments()).filter((d) => d.status === 'waiting' || d.status === 'reading').at(-1)
+      if (!next) break
+      await readOne(next)
+    }
+  } finally {
+    running = false
+  }
+}
+
+export async function retry(id: string) {
+  await updateDocument(id, { status: 'waiting', error: '' })
+  void runQueue()
+}
+
+export function startIntake() {
+  void runQueue()
+  void clearOldDeleted()
+}

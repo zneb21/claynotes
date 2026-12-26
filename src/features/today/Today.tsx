@@ -1,6 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useOffline, type Offline } from '../../app/offline'
+import { adding } from '../../app/adding'
 import { listCategories } from '../../data/categories'
+import { listDocuments } from '../../data/documents'
 import { HeroArt } from '../../ui/Art'
 import { GridLoading, SubjectGrid } from '../library/SubjectGrid'
 
@@ -10,8 +12,9 @@ const status: Record<Offline, [string, string]> = {
   failed: ['Needs internet', 'This browser could not save the app. Try opening it in Safari or Chrome.'],
 }
 
-export function Today({ add }: { add: () => void }) {
+export function Today() {
   const subjects = useLiveQuery(listCategories)
+  const files = useLiveQuery(listDocuments) ?? []
   const [title, detail] = status[useOffline()]
   const count = subjects?.length ?? 0
   return (
@@ -32,10 +35,10 @@ export function Today({ add }: { add: () => void }) {
           ) : (
             <>
               <p className="kick">Welcome to Claynotes</p>
-              <h1>Start with a subject</h1>
-              <p>Make one for each class you want to review.</p>
-              <button className="go" onClick={add}>
-                New subject
+              <h1>Start with a file</h1>
+              <p>Add a lecture, slides or notes. It never leaves this device.</p>
+              <button className="go" onClick={() => adding.set({ to: '' })}>
+                Add files
               </button>
             </>
           )}
@@ -54,7 +57,7 @@ export function Today({ add }: { add: () => void }) {
       {count !== 0 && (
         <div className="subs">
           <h2>Subjects</h2>
-          <SubjectGrid subjects={subjects ?? []} />
+          <SubjectGrid subjects={subjects ?? []} files={files} />
         </div>
       )}
       {!subjects && (

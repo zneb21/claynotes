@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { applyUpdate, useOffline, useUpdateReady } from '../../app/offline'
+import { autoSort } from '../../app/prefs'
 import { setTheme, themes, useTheme, type Theme } from '../../app/theme'
+import { Backup } from './Backup'
 import clay from '../../ui/art/theme-clay.webp'
 import handmade from '../../ui/art/theme-handmade.webp'
 
@@ -9,6 +11,7 @@ const size = (bytes: number) => (bytes < 1e6 ? 'under 1 MB' : bytes < 1e9 ? `${M
 
 export function Settings() {
   const theme = useTheme()
+  const sorting = autoSort.use()
   const offline = useOffline()
   const updateReady = useUpdateReady()
   const [kept, setKept] = useState<boolean>()
@@ -43,6 +46,15 @@ export function Settings() {
           ))}
         </div>
       </div>
+      <Backup />
+      <div className="panel">
+        <h2>Sorting</h2>
+        <label className="switch">
+          <input type="checkbox" role="switch" checked={sorting} onChange={(e) => autoSort.set(e.target.checked)} />
+          Sort new files into subjects for me
+        </label>
+        <p className="hint">Files you place yourself always stay where you put them.</p>
+      </div>
       <div className="panel">
         <h2>Offline and storage</h2>
         <dl className="facts">
@@ -61,7 +73,7 @@ export function Settings() {
           </dd>
         </dl>
         {refused && <p className="hint">The browser said no for now. Adding Claynotes to your Home Screen usually helps.</p>}
-        <p className="hint">Your data lives only on this device. Deleting the app deletes it too.</p>
+        <p className="hint">Your data lives only on this device. Deleting the app deletes it too. Files you delete are cleared for good after 30 days.</p>
         {updateReady && (
           <button className="go" onClick={applyUpdate}>
             Update Claynotes

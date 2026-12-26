@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import sprite from '../ui/sprite.svg?raw'
 import { Icon, type IconName } from '../ui/Icon'
+import { FilePage } from '../features/library/FilePage'
+import { AddDialog } from '../features/library/AddDialog'
 import { Library } from '../features/library/Library'
-import { SubjectDialog } from '../features/library/SubjectDialog'
 import { SubjectPage } from '../features/library/SubjectPage'
 import { Progress } from '../features/progress/Progress'
 import { Quiz } from '../features/quiz/Quiz'
 import { Settings } from '../features/settings/Settings'
 import { Today } from '../features/today/Today'
-import { go, screens, useRoute, type Screen } from './route'
+import { adding } from './adding'
+import { screens, useRoute, type Screen } from './route'
 import { Toast } from './toast'
 
 const names: Record<Screen, string> = {
@@ -17,14 +19,14 @@ const names: Record<Screen, string> = {
   quiz: 'Quiz',
   progress: 'Progress',
   settings: 'Settings',
+  file: 'File',
 }
 
 export function App() {
-  const { screen, id } = useRoute()
-  const [adding, setAdding] = useState(false)
+  const { screen, id, part } = useRoute()
+  const add = adding.use()
   const main = useRef<HTMLElement>(null)
   const opened = useRef(false)
-  const add = () => setAdding(true)
 
   useEffect(() => {
     document.title = `${names[screen]} · Claynotes`
@@ -40,14 +42,14 @@ export function App() {
       <div className="sprite" dangerouslySetInnerHTML={{ __html: sprite }} />
       <nav aria-label="Main">
         {screens.map((s) => (
-          <a key={s} href={`#/${s}`} aria-current={s === screen ? 'page' : undefined}>
+          <a key={s} href={`#/${s}`} aria-current={s === screen || (screen === 'file' && s === 'library') ? 'page' : undefined}>
             <i>
               <Icon name={s as IconName} />
             </i>
             {names[s]}
           </a>
         ))}
-        <button className="plus" onClick={add}>
+        <button className="plus" onClick={() => adding.set({ to: screen === 'library' ? (id ?? '') : '' })}>
           <i>
             <Icon name="add" />
           </i>
@@ -55,13 +57,14 @@ export function App() {
         </button>
       </nav>
       <main ref={main} tabIndex={-1}>
-        {screen === 'today' && <Today add={add} />}
-        {screen === 'library' && (id ? <SubjectPage key={id} id={id} /> : <Library add={add} />)}
+        {screen === 'today' && <Today />}
+        {screen === 'library' && (id ? <SubjectPage key={id} id={id} /> : <Library />)}
+        {screen === 'file' && <FilePage key={id} id={id ?? ''} part={Number(part) || 1} />}
         {screen === 'quiz' && <Quiz />}
         {screen === 'progress' && <Progress />}
         {screen === 'settings' && <Settings />}
       </main>
-      {adding && <SubjectDialog close={() => setAdding(false)} saved={(newId) => go(`library/${newId}`)} />}
+      {add && <AddDialog to={add.to} close={() => adding.set(null)} />}
       <Toast />
     </div>
   )
