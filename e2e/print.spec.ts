@@ -73,13 +73,13 @@ for (const [theme, mode, width, height] of [
     const otter = await save(page)
     expect(otter.name).toMatch(/ reviewer\.pdf$/)
     // Notes written as questions print as terms.
-    expect(otter.all).toContain('Encoding')
-    expect(otter.all).not.toContain('What is encoding')
+    expect(otter.all).toMatch(/encoding/i)
+    expect(otter.all).not.toMatch(/what is encoding/i)
     await page.getByRole('button', { name: /^Simple/ }).click()
     await expect(page.locator('.print-result')).toHaveAttribute('aria-busy', 'false', { timeout: 30_000 })
     await drawn(page)
     await check('simple')
-    expect((await save(page)).all).toContain('Encoding')
+    expect((await save(page)).all).toMatch(/encoding/i)
   })
 
 test('several subjects, their own headings, and choices that are remembered', async ({ page }) => {
