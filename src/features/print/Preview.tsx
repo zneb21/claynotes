@@ -47,7 +47,7 @@ function Sheet({ pdf, n, paper }: { pdf: Pdf; n: number; paper: Paper }) {
 
 /** The real file, page by page, so what you see is what prints. */
 export function Preview({ blob, paper }: { blob: Blob; paper: Paper }) {
-  const [pdf, setPdf] = useState<Pdf>()
+  const [shown, setShown] = useState<{ blob: Blob; pdf: Pdf }>()
   useEffect(() => {
     let live = true
     let opened: Pdf | undefined
@@ -56,7 +56,7 @@ export function Preview({ blob, paper }: { blob: Blob; paper: Paper }) {
       .then((next) => {
         if (!live) return void next.loadingTask.destroy()
         opened = next
-        setPdf(next)
+        setShown({ blob, pdf: next })
       })
       .catch(() => {})
     return () => {
@@ -64,9 +64,10 @@ export function Preview({ blob, paper }: { blob: Blob; paper: Paper }) {
       void opened?.loadingTask.destroy()
     }
   }, [blob])
-  if (!pdf) return null
+  if (!shown) return null
+  const { pdf } = shown
   return (
-    <div className="sheets" role="group" aria-label="Pages" tabIndex={0}>
+    <div className="sheets" role="group" aria-label="Pages" tabIndex={0} aria-busy={shown.blob !== blob}>
       {Array.from({ length: pdf.numPages }, (_, i) => (
         <Sheet key={`${pdf.fingerprints[0]} ${i}`} pdf={pdf} n={i + 1} paper={paper} />
       ))}

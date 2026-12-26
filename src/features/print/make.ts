@@ -63,6 +63,6 @@ export async function makeReviewer(choices: Choice[], length: Length, look: Look
   if (!subjects.length) return null
   const [{ makePdf }, { artist }] = await Promise.all([import('../../core/print/pdf'), import('./draw')])
   const { bytes, pages } = await makePdf(subjects, look, loadFont, look.design === 'otter' ? artist(subjects.map((s) => s.look)) : undefined)
-  const name = subjects.length > 1 ? 'My reviewer' : `${subjects[0]!.name.replace(/[\\/:*?"<>|]/g, ' ').trim()} reviewer`
+  const name = subjects.length > 1 ? 'My reviewer' : `${subjects[0]!.name.replace(/[\\/:*?"<>|\s]+/g, ' ').trim()} reviewer`
   return { blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }), pages, name: `${name}.pdf` }
 }
