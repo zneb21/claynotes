@@ -39,11 +39,23 @@ export function fromOutline(parts: Text[]): Block[] {
   const lists = parts.some((p) => linesOf(p.text).some(marked))
   let title = ''
   const point = (text: string, mark: string) => blocks.push({ kind: 'item', text, mark })
-  for (const part of parts) {
+  // Typed notes keep a heading and the first term under it as "LEAVES: Stomata". The titles after it are terms too.
+  const glued = parts.map((p) => p.title.match(/^(\P{Ll}{3,}?): (.*\p{Ll}.*)$/u))
+  const typed = glued.some((g) => g && inCapitals(g[1]!))
+  for (const [at, part] of parts.entries()) {
     const name = cleanTitle(part.title)
-    if (name && name !== title) {
-      blocks.push({ kind: 'title', text: name })
-      title = name
+    const count = name.match(number)?.[1]
+    const pair = glued[at]
+    // "1. Open by day" with "2." right under it starts a list.
+    if (count && Number(part.text.match(number)?.[1]) === Number(count) + 1) point(name.replace(number, ''), `${count}.`)
+    else if (typed && pair && inCapitals(pair[1]!)) {
+      if (pair[1] !== title) blocks.push({ kind: 'bar', text: pair[1]! })
+      blocks.push({ kind: 'term', text: pair[2]! })
+      title = pair[1]!
+    } else if (name && name !== title) {
+      const kind = !typed ? 'title' : inCapitals(name) ? 'bar' : 'term'
+      blocks.push({ kind, text: name })
+      if (kind !== 'term') title = name
     }
     const lines = linesOf(part.text).flatMap((l) => {
       const head = l.match(joined)?.[1]

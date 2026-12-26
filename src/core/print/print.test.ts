@@ -143,6 +143,25 @@ test('every page is built from the same pieces, however the file mixes them', ()
   for (const word of ['minerals', 'winter', 'boats', 'channel']) expect(said.join()).toContain(word)
 })
 
+test('typed notes keep their headings, terms and lists apart', () => {
+  const parts = [
+    { title: 'LEAVES AND LIGHT: Chlorophyll', text: '- Green pigment\n- Takes in red light' },
+    { title: 'Stomata', text: '- Pores in the leaf' },
+    { title: '1. Open by day', text: '2. Close at night' },
+  ]
+  expect(fromFile({ name: 'My notes.txt', parts, notes: [], cards: [] }, 2).map((b) => ('text' in b ? `${b.kind}: ${b.text}` : ''))).toEqual([
+    'title: My notes',
+    'bar: LEAVES AND LIGHT',
+    'term: Chlorophyll',
+    'item: Green pigment',
+    'item: Takes in red light',
+    'term: Stomata',
+    'item: Pores in the leaf',
+    'item: Open by day',
+    'item: Close at night',
+  ])
+})
+
 test('a paragraph in larger letters than the rest of its page is not a title', () => {
   const lines = (text: string, size: number, y: number) => (text.match(/.{1,60}(?:\s|$)/g) ?? []).map((str, i): TextItem => ({ str: str.trim(), size, x: 72, y: y - i * size * 1.2, width: str.length * size * 0.5, eol: true }))
   const small = 'Small print about the picture above goes here. '.repeat(14)
