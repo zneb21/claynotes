@@ -17,6 +17,9 @@ importers:
       '@mlc-ai/web-llm':
         specifier: 0.2.89
         version: 0.2.89
+      '@pdf-lib/fontkit':
+        specifier: ^1.1.1
+        version: 1.1.1
       '@tesseract.js-data/eng':
         specifier: 1.0.0
         version: 1.0.0
@@ -44,6 +47,9 @@ importers:
       onnxruntime-web:
         specifier: 1.31.0-dev.20260914-8d85527a0
         version: 1.31.0-dev.20260914-8d85527a0
+      pdf-lib:
+        specifier: ^1.17.1
+        version: 1.17.1
       pdfjs-dist:
         specifier: ^6.5.438
         version: 6.5.438
@@ -76,6 +82,18 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       '@fontsource/bagel-fat-one':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/barlow':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/grandstander':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/lobster':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/nunito':
         specifier: ^6.0.0
         version: 6.0.0
       '@playwright/test':
@@ -123,6 +141,9 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(terser@5.51.4))
+      wawoff2:
+        specifier: ^2.0.1
+        version: 2.0.1
       workbox-build:
         specifier: 7.4.1
         version: 7.4.1
@@ -702,6 +723,18 @@ packages:
   '@fontsource/bagel-fat-one@6.0.0':
     resolution: {integrity: sha512-DyepbDRbXiIOWNAun+s4kiDwmJDQTBWqolMuQo6FR1U6zKPKUxEZLRNyiU9hIf6ivnyHiELSqKUqysB/V9zxjg==}
 
+  '@fontsource/barlow@6.0.0':
+    resolution: {integrity: sha512-0zU7Q9otRAMJXmXuCzHE76c5kQwQGXW/NGvJYt85t4t7hWj9W3DP19/o+bILyAhe3NJWmh+fxY54YNBWGDPUnA==}
+
+  '@fontsource/grandstander@6.0.0':
+    resolution: {integrity: sha512-pD/4vheY2QalY1kPScnRVH9R9lFcTuj5qSUDGJ4HcQdE+GAWMQqfjaXw2/k+hb9ocf9jsj3lZxDKP0OuwNHHLQ==}
+
+  '@fontsource/lobster@6.0.0':
+    resolution: {integrity: sha512-1a7vpYp3zWjYY5ObbZPI4EksMa4XvMaXzwfT9Iu58UGRSHfWnOzKTauXsVH5FRBma33UuN2qlBy41KfyIckSvw==}
+
+  '@fontsource/nunito@6.0.0':
+    resolution: {integrity: sha512-vGan0V7Bano5Y2F2/E/y7PVx509Mst2ab6KVZlI15v29nPk6tfEHGqwtH6Vhse+s74hiDOVsG0JY7SpiXm0XqQ==}
+
   '@huggingface/jinja@0.5.13':
     resolution: {integrity: sha512-jM17MqFily1iyT/1LD3r5w8/CZiyapVB0+7vOw48PfVtzyKsXStmHE4jVTyDAD05Tqv3un1xrS9ILUU1ugQAYQ==}
     engines: {node: '>=18'}
@@ -1022,6 +1055,15 @@ packages:
 
   '@oxc-project/types@0.164.0':
     resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
+
+  '@pdf-lib/fontkit@1.1.1':
+    resolution: {integrity: sha512-KjMd7grNapIWS/Dm0gvfHEilSyAmeLvrEGVcqLGi0VYebuqqzTbgF29efCx7tvx+IEbG3zQciRSWl3GkUSvjZg==}
+
+  '@pdf-lib/standard-fonts@1.0.0':
+    resolution: {integrity: sha512-hU30BK9IUN/su0Mn9VdlVKsWBS6GyhVfqjwl1FjZN4TxP6cCw0jP2w7V3Hf5uX7M0AZJ16vey9yE0ny7Sa59ZA==}
+
+  '@pdf-lib/upng@1.0.1':
+    resolution: {integrity: sha512-dQK2FUMQtowVP00mtIksrlZhdFXQZPC+taih1q4CvPZ5vqdxR/LKBaFg0oAfzd1GlHZXXSPdQfzQnt+ViGvEIQ==}
 
   '@playwright/test@1.66.1':
     resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
@@ -1534,6 +1576,9 @@ packages:
 
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
+
+  argparse@2.0.1:
+    resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
 
   argparse@3.0.5:
     resolution: {integrity: sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw==}
@@ -2450,6 +2495,9 @@ packages:
     resolution: {integrity: sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==}
     engines: {node: 18 || 20 || >=22}
 
+  pdf-lib@1.17.1:
+    resolution: {integrity: sha512-V/mpyJAoTsN4cnP31vc0wfNA1+p20evqqnap0KLoRUN0Yk/p3wN52DOEsL4oBFcLdb76hlpKPtzJIgo67j/XLw==}
+
   pdfjs-dist@6.5.438:
     resolution: {integrity: sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==}
     engines: {node: '>=22.13.0 || >=24'}
@@ -2760,6 +2808,9 @@ packages:
     resolution: {integrity: sha512-0p24HPUDf1THvanl/pyq2p0jfst111BKl9lB9p7NiByHhwkEPtNOkBUd6YV2jxiucI8cD/X9DnrQs1PbcrOFmQ==}
     engines: {node: '>=24.0.0'}
 
+  tslib@1.14.1:
+    resolution: {integrity: sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg==}
+
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
@@ -2951,6 +3002,10 @@ packages:
 
   wasm-feature-detect@1.10.1:
     resolution: {integrity: sha512-+wz9+WpMKgQ7H1tm41nJbFwAvwX4DqY0jNY8Blw5Qe6hHg1yhCJ+AqU0R4lgX7p3pyo8irYIl1+mMNoBwSj2Zg==}
+
+  wawoff2@2.0.1:
+    resolution: {integrity: sha512-r0CEmvpH63r4T15ebFqeOjGqU4+EgTx4I510NtK35EMciSdcTxCw3Byy3JnBonz7iyIFZ0AbVo0bbFpEVuhCYA==}
+    hasBin: true
 
   webidl-conversions@3.0.1:
     resolution: {integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==}
@@ -3797,6 +3852,14 @@ snapshots:
 
   '@fontsource/bagel-fat-one@6.0.0': {}
 
+  '@fontsource/barlow@6.0.0': {}
+
+  '@fontsource/grandstander@6.0.0': {}
+
+  '@fontsource/lobster@6.0.0': {}
+
+  '@fontsource/nunito@6.0.0': {}
+
   '@huggingface/jinja@0.5.13': {}
 
   '@huggingface/tokenizers@0.2.0': {}
@@ -4037,6 +4100,18 @@ snapshots:
   '@open-spaced-repetition/srs-kit@1.0.1': {}
 
   '@oxc-project/types@0.164.0': {}
+
+  '@pdf-lib/fontkit@1.1.1':
+    dependencies:
+      pako: 1.0.11
+
+  '@pdf-lib/standard-fonts@1.0.0':
+    dependencies:
+      pako: 1.0.11
+
+  '@pdf-lib/upng@1.0.1':
+    dependencies:
+      pako: 1.0.11
 
   '@playwright/test@1.66.1':
     dependencies:
@@ -4434,6 +4509,8 @@ snapshots:
       fast-uri: 3.1.9
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
+
+  argparse@2.0.1: {}
 
   argparse@3.0.5: {}
 
@@ -5386,6 +5463,13 @@ snapshots:
       lru-cache: 11.6.8
       minipass: 7.1.3
 
+  pdf-lib@1.17.1:
+    dependencies:
+      '@pdf-lib/standard-fonts': 1.0.0
+      '@pdf-lib/upng': 1.0.1
+      pako: 1.0.11
+      tslib: 1.14.1
+
   pdfjs-dist@6.5.438:
     optionalDependencies:
       '@napi-rs/canvas': 1.2.1
@@ -5814,6 +5898,8 @@ snapshots:
     dependencies:
       '@open-spaced-repetition/srs-kit': 1.0.1
 
+  tslib@1.14.1: {}
+
   tslib@2.9.1: {}
 
   type-check@0.4.0:
@@ -5959,6 +6045,10 @@ snapshots:
       - msw
 
   wasm-feature-detect@1.10.1: {}
+
+  wawoff2@2.0.1:
+    dependencies:
+      argparse: 2.0.1
 
   webidl-conversions@3.0.1: {}
 

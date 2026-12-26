@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
+import { decompress } from 'wawoff2'
 import type { ManifestTransform } from 'workbox-build'
 
 /** Fonts and decoders for PDFs, and the text recognition for scans, served from this site so they work offline. */
@@ -16,6 +17,24 @@ const assets = [
   { path: 'ocr/tesseract-core-simd-lstm.wasm.js', file: 'node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js' },
   ...['eng', 'fil'].map((l) => ({ path: `ocr/${l}.traineddata.gz`, file: `node_modules/@tesseract.js-data/${l}/4.0.0_best_int/${l}.traineddata.gz` })),
 ]
+
+/** Fonts for printed reviewers. A PDF cannot hold web fonts, so they are unpacked into plain ones here. */
+const printFonts = Object.entries({
+  'nunito-600': 'nunito/files/nunito-latin-600-normal',
+  'nunito-800': 'nunito/files/nunito-latin-800-normal',
+  'nunito-more': 'nunito/files/nunito-latin-ext-600-normal',
+  'grandstander-700': 'grandstander/files/grandstander-latin-700-normal',
+  'barlow-400': 'barlow/files/barlow-latin-400-normal',
+  'barlow-700': 'barlow/files/barlow-latin-700-normal',
+  'lobster-400': 'lobster/files/lobster-latin-400-normal',
+}).map(([name, file]) => ({ path: `print/${name}.ttf`, file: `node_modules/@fontsource/${file}.woff2` }))
+// One at a time, because the unpacker reuses its memory.
+let unpacking: Promise<unknown> = Promise.resolve()
+const unpack = (file: string) => {
+  const next = unpacking.then(async () => Buffer.from(await decompress(readFileSync(file))))
+  unpacking = next.catch(() => {})
+  return next
+}
 
 /**
  * Workbox saves the app one file at a time, which took a minute on a first visit. This script runs beside it and
@@ -60,11 +79,14 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
           const asset = assets.find((a) => req.url?.endsWith(a.path))
-          if (asset) res.end(readFileSync(asset.file))
+          const font = printFonts.find((f) => req.url?.endsWith(f.path))
+          if (font) void unpack(font.file).then((data) => res.end(data), next)
+          else if (asset) res.end(readFileSync(asset.file))
           else next()
         })
       },
-      generateBundle() {
+      async generateBundle() {
+        for (const f of printFonts) this.emitFile({ type: 'asset', fileName: f.path, source: await unpack(f.file) })
         for (const a of assets) this.emitFile({ type: 'asset', fileName: a.path, source: readFileSync(a.file) })
       },
     },
@@ -87,7 +109,7 @@ export default defineConfig({
         // Without this, a first visit that loses its connection cannot open screens it has not shown yet.
         clientsClaim: true,
         // Fonts ship many alphabets. Only the Latin ones, which cover English and Filipino, are needed offline.
-        globPatterns: ['**/*.{js,mjs,css,html,png,svg,webp}', '**/*-latin-*.woff2', 'pdf/**/*', 'ocr/**/*'],
+        globPatterns: ['**/*.{js,mjs,css,html,png,svg,webp}', '**/*-latin-*.woff2', 'pdf/**/*', 'ocr/**/*', 'print/**/*'],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         importScripts: ['warm.js'],
         manifestTransforms: [warmUp],
