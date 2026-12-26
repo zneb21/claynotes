@@ -10,6 +10,7 @@ import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
 import { CardList } from '../cards/CardList'
 import { quizScope } from '../../app/quizStart'
+import { Exams } from './Exams'
 import { FileList } from './FileList'
 import { SubjectDialog } from './SubjectDialog'
 
@@ -63,6 +64,7 @@ export function SubjectPage({ id }: { id: string }) {
           </button>
         </div>
       )}
+      <Exams subjectId={id} />
       <div className="panel">
         <h2>Flashcards</h2>
         <CardList cards={cards} categoryId={id} study={`cards/subject:${id}`} />

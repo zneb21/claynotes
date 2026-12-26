@@ -5,15 +5,18 @@ import { FilePage } from '../features/library/FilePage'
 import { AddDialog } from '../features/library/AddDialog'
 import { Library } from '../features/library/Library'
 import { SubjectPage } from '../features/library/SubjectPage'
+import { Mistakes } from '../features/mistakes/Mistakes'
 import { Progress } from '../features/progress/Progress'
 import { Review } from '../features/cards/Review'
 import { Quiz } from '../features/quiz/Quiz'
 import { QuizRun } from '../features/quiz/QuizRun'
 import { Results } from '../features/quiz/Results'
+import { Search } from '../features/search/Search'
 import { Settings } from '../features/settings/Settings'
 import { Today } from '../features/today/Today'
 import { adding } from './adding'
 import { screens, useRoute, type Screen } from './route'
+import { TimerPill } from './timer'
 import { Toast } from './toast'
 
 const names: Record<Screen, string> = {
@@ -25,10 +28,12 @@ const names: Record<Screen, string> = {
   file: 'File',
   cards: 'Flashcards',
   results: 'Results',
+  search: 'Search',
+  mistakes: 'Mistakes',
 }
 
 /** Which sidebar item stays lit on a screen that is not in the sidebar. */
-const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'today', results: 'quiz' }
+const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'today', results: 'quiz', search: 'library', mistakes: 'today' }
 
 export function App() {
   const { screen, id, part } = useRoute()
@@ -71,10 +76,13 @@ export function App() {
         {screen === 'quiz' && (id === 'run' ? <QuizRun /> : <Quiz />)}
         {screen === 'cards' && <Review key={id} id={id ?? 'due'} />}
         {screen === 'results' && <Results id={id ?? ''} />}
+        {screen === 'search' && <Search />}
+        {screen === 'mistakes' && <Mistakes />}
         {screen === 'progress' && <Progress />}
         {screen === 'settings' && <Settings />}
       </main>
       {add && <AddDialog to={add.to} close={() => adding.set(null)} />}
+      <TimerPill />
       <Toast />
     </div>
   )

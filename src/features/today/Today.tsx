@@ -5,8 +5,11 @@ import { useOffline, type Offline } from '../../app/offline'
 import { useRun } from '../../app/quizStart'
 import { listCategories } from '../../data/categories'
 import { listDocuments } from '../../data/documents'
-import { getProgress, listDue } from '../../data/study'
+import { listExamPlans } from '../../data/exams'
+import { getProgress, listDue, listMistakes } from '../../data/study'
 import { HeroArt } from '../../ui/Art'
+import { startTimer, useTimer } from '../../app/timer'
+import { countdown, studyToday } from '../library/Exams'
 import { plural } from '../library/labels'
 import { GridLoading, SubjectGrid } from '../library/SubjectGrid'
 import { TopicList } from '../progress/TopicList'
@@ -23,8 +26,10 @@ export function Today() {
   const subjects = useLiveQuery(listCategories)
   const backedUp = lastBackup.use()
   const later = backupLater.use()
-  const data = useLiveQuery(async () => ({ now: Date.now(), files: await listDocuments(), due: await listDue(), topics: [...(await getProgress()).topics.values()] }))
+  const data = useLiveQuery(async () => ({ now: Date.now(), files: await listDocuments(), due: await listDue(), topics: [...(await getProgress()).topics.values()], mistakes: (await listMistakes()).filter((m) => !m.doneToday).length, exam: (await listExamPlans())[0] }))
   const run = useRun()
+  const timer = useTimer()
+  const exam = data?.exam
   const [title, detail] = status[useOffline()]
   const files = data?.files ?? []
   const due = data?.due.length ?? 0
@@ -94,9 +99,41 @@ export function Today() {
         ) : (
           <p>{detail}</p>
         )}
+        {!timer && !run && files.length > 0 && (
+          <button className="txt" onClick={() => startTimer('focus')}>
+            Focus for 25 minutes
+          </button>
+        )}
       </div>
       <div className="panel first">
         <h2>Work on these first</h2>
+        {exam && (
+          <div className="todo">
+            <span>
+              <b>
+                {exam.subject}: {exam.exam.name}
+              </b>
+              {countdown(exam.daysLeft).replace(/^./, (c) => c.toUpperCase())}
+              {exam.today.length ? `. Today: ${exam.today.join(', ')}` : ''}
+            </span>
+            {exam.today.length > 0 && (
+              <button className="txt" onClick={() => void studyToday(exam)}>
+                Study
+              </button>
+            )}
+          </div>
+        )}
+        {!!data?.mistakes && (
+          <div className="todo">
+            <span>
+              <b>{plural(data.mistakes, 'mistake')} to fix</b>
+              Right on two different days clears them.
+            </span>
+            <a className="txt" href="#/mistakes">
+              Fix
+            </a>
+          </div>
+        )}
         {unfinished.length ? (
           <>
             <p className="hint">Recall a topic on 3 different days to finish it.</p>

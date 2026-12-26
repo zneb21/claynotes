@@ -1,16 +1,17 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { GOAL_DAYS } from '../../core/grade/progress'
 import { percent } from '../../core/grade/grade'
-import { getProgress, listAttempts } from '../../data/study'
+import { getConfidence, getProgress, listAttempts, listMistakes } from '../../data/study'
 import { Empty } from '../../ui/Empty'
+import { plural } from '../library/labels'
 import { TopicList } from './TopicList'
 
 const day = (t: number) => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
 
 export function Progress() {
-  const data = useLiveQuery(async () => ({ attempts: await listAttempts(), ...(await getProgress()) }))
+  const data = useLiveQuery(async () => ({ attempts: await listAttempts(), confidence: await getConfidence(), mistakes: (await listMistakes()).length, ...(await getProgress()) }))
   if (!data) return <section className="page" role="status" aria-label="Loading progress" />
-  const { attempts, topics } = data
+  const { attempts, topics, confidence: c, mistakes } = data
   if (!attempts.length)
     return (
       <Empty title="Nothing to show yet" text="After your first quiz, this page shows your scores and the topics to work on.">
@@ -48,6 +49,40 @@ export function Progress() {
           })}
         </ol>
       </div>
+      {c.sure.total + c.guess.total >= 5 && (
+        <div className="panel">
+          <h2>Do you know what you know?</h2>
+          <dl className="knows">
+            {([['When you felt sure', c.sure], ['When you were guessing', c.guess]] as const).map(
+              ([label, x]) =>
+                x.total > 0 && (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>
+                      <b>{percent(x.right, x.total)}%</b> right, {x.right} of {x.total}
+                    </dd>
+                  </div>
+                ),
+            )}
+          </dl>
+          <p className="hint">
+            {c.sure.total >= 5 && percent(c.sure.right, c.sure.total) < 80
+              ? 'Some things you feel sure about are not right yet. Those mistakes are the most worth fixing.'
+              : 'When you feel sure, you are usually right. Spend your time on the ones you guess.'}
+          </p>
+        </div>
+      )}
+      {mistakes > 0 && (
+        <div className="panel strip">
+          <div>
+            <h2>Mistakes</h2>
+            <p className="lead">{plural(mistakes, 'question')} to get right on two different days.</p>
+          </div>
+          <a className="go alt" href="#/mistakes">
+            See them
+          </a>
+        </div>
+      )}
       {groups.map(
         ([title, list]) =>
           list.length > 0 && (

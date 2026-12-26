@@ -4,6 +4,7 @@ import { adding } from '../../app/adding'
 import { listCategories } from '../../data/categories'
 import { listDocuments } from '../../data/documents'
 import { Empty } from '../../ui/Empty'
+import { Icon } from '../../ui/Icon'
 import { FileList } from './FileList'
 import { SubjectDialog } from './SubjectDialog'
 import { GridLoading, SubjectGrid } from './SubjectGrid'
@@ -35,6 +36,9 @@ export function Library() {
     <section className="page">
       <header className="top">
         <h1>Library</h1>
+        <a className="round" href="#/search" aria-label="Search">
+          <Icon name="search" />
+        </a>
         {subjects && subjects.length > 1 && (
           <button className="txt" aria-pressed={moving} onClick={() => setMoving(!moving)}>
             {moving ? 'Done' : 'Change order'}
