@@ -1,4 +1,5 @@
 import type { Block } from './content'
+import { capitals } from './shape'
 import type { PageColors } from './colors'
 
 export type Face = 'body' | 'bold' | 'title'
@@ -26,7 +27,7 @@ export type Look = { design: Design; paper: Paper; text: TextSize; name: string;
 
 const INK = '#1f1b24'
 type Word = { text: string; face: Face; w: number }
-type Line = { words: Word[]; w: number; last: boolean }
+type Line = { words: Word[]; w: number }
 
 /** Splits words that are wider than a column, such as a long web address. */
 function fit(word: Word, width: number, size: number, measure: Measure): Word[] {
@@ -53,25 +54,25 @@ function strongWords(text: string, strong: string[]): { text: string; bold: bool
 export function wrap(text: string, width: number, face: Face, size: number, measure: Measure, strong: string[] = []): Line[] {
   const space = measure(' ', face, size)
   const lines: Line[] = []
-  let line: Line = { words: [], w: 0, last: false }
+  let line: Line = { words: [], w: 0 }
   for (const { text: raw, bold } of strongWords(text, strong)) {
     const own = bold ? 'bold' : face
     for (const word of fit({ text: raw, face: own, w: measure(raw, own, size) }, width, size, measure)) {
       const w = line.words.length ? line.w + space + word.w : word.w
       if (line.words.length && w > width) {
         lines.push(line)
-        line = { words: [word], w: word.w, last: false }
+        line = { words: [word], w: word.w }
       } else {
         line.words.push(word)
         line.w = w
       }
     }
   }
-  if (line.words.length) lines.push({ ...line, last: true })
+  if (line.words.length) lines.push(line)
   return lines
 }
 
-type Align = 'left' | 'center' | 'even'
+type Align = 'left' | 'center'
 type Piece = { block: Block; gap: number; lines: Line[]; line: number; size: number; pad: number }
 
 /** Sets subjects in two columns, each starting on its own page. Page numbers carry on after `before`. */
@@ -89,7 +90,10 @@ export function layOut(subjects: Subject[], look: Look, measure: Measure, before
   const pages: Page[] = []
 
   for (const subject of subjects) {
-    const { colors, blocks } = subject
+    const { colors } = subject
+    // One file that is named like its subject does not need saying twice.
+    const [head, ...rest] = subject.blocks
+    const blocks = head?.kind === 'title' && head.text.toLowerCase() === subject.name.toLowerCase() ? rest : subject.blocks
     let page: Page = []
     let side = 0
     let y = 0
@@ -100,19 +104,16 @@ export function layOut(subjects: Subject[], look: Look, measure: Measure, before
 
     const put = (line: Line, at: number, room: number, base: number, s: number, color: string, align: Align) => {
       const natural = measure(' ', 'body', s)
-      const spare = (room - line.w) / Math.max(1, line.words.length - 1)
-      // Even edges like a printed page, but never with wide holes between the words.
-      const extra = align === 'even' && !line.last && spare < natural * 0.9 ? spare : 0
       let left = at + (align === 'center' ? (room - line.w) / 2 : 0)
       let run: { text: string; face: Face; x: number } | null = null
       const flush = () => run && page.push({ kind: 'text', text: run.text, x: run.x, y: base, size: s, face: run.face, color })
       for (const word of line.words) {
-        if (run && !extra && run.face === word.face) run.text += ` ${word.text}`
+        if (run && run.face === word.face) run.text += ` ${word.text}`
         else {
           flush()
           run = { text: word.text, face: word.face, x: left }
         }
-        left += word.w + natural + extra
+        left += word.w + natural
       }
       flush()
     }
@@ -194,8 +195,11 @@ export function layOut(subjects: Subject[], look: Look, measure: Measure, before
 
     const prepare = (block: Block): Piece => {
       const piece = (text: string, room: number, face: Face, s: number, line: number, gap: number, p = 0, strong?: string[]): Piece => ({ block, gap, lines: wrap(text, room, face, s, measure, strong), line: s * line, size: s, pad: p })
-      if (block.kind === 'title') return piece(block.text, column, 'title', size * (otter ? 1.75 : 2), 1.16, size * 0.9)
-      if (block.kind === 'bar') return piece(otter ? block.text : block.text.toUpperCase(), column - 16, otter ? 'title' : 'bold', size * (otter ? 1.12 : 1.04), 1.2, size * 1.1, otter ? 5.5 : 1.8)
+      if (block.kind === 'title') {
+        const s = size * (otter ? 1.75 : 2)
+        return piece(block.text, column, 'title', wrap(block.text, column, 'title', s, measure).length > 2 ? s * 0.8 : s, 1.16, size * 0.9)
+      }
+      if (block.kind === 'bar') return piece(capitals(block.text), column - 16, otter ? 'title' : 'bold', size * (otter ? 1.12 : 1.04), 1.2, size * 1.1, otter ? 5.5 : 1.8)
       if (block.kind === 'term') return piece(block.text, inner, 'bold', size, 1.27, size * 0.4)
       if (block.kind === 'text') return piece(block.text, inner, 'body', size, 1.27, size * 0.2)
       if (block.kind === 'item') return piece(block.text, inner - indent, 'body', size, 1.27, size * 0.08, 0, block.strong)
@@ -204,18 +208,22 @@ export function layOut(subjects: Subject[], look: Look, measure: Measure, before
     const cellsOf = (cells: string[]) => cells.map((c, i) => wrap(c, inner / cells.length - 10, i ? 'body' : 'bold', size, measure))
     const tall = (p: Piece) => (p.block.kind === 'row' ? Math.max(1, ...cellsOf(p.block.cells).map((c) => c.length)) * p.line + p.pad * 2 : p.lines.length * p.line + p.pad * 2)
 
+    /** What must fit in a column before a piece may start there. */
+    const least = (p: Piece) => (p.block.kind === 'item' || p.block.kind === 'text' ? (p.lines.length < 4 ? p.lines.length : 2) * p.line : tall(p))
+
     startPage(true)
     const pieces = blocks.map(prepare).filter((p) => p.block.kind === 'row' || p.lines.length)
     pieces.forEach((piece, i) => {
       const { block, lines, line } = piece
       const heading = block.kind === 'title' || block.kind === 'bar' || block.kind === 'term'
       // A heading never sits alone at the foot of a column: it moves with what it names.
-      let need = piece.gap + (heading || block.kind === 'row' ? tall(piece) : Math.min(lines.length, lines.length < 4 ? 3 : 2) * line)
+      let need = piece.gap + least(piece)
       if (heading)
         for (let j = i + 1; j < pieces.length; j++) {
           const next = pieces[j]!
           const more = next.block.kind === 'title' || next.block.kind === 'bar' || next.block.kind === 'term'
-          need += next.gap + (more || next.block.kind === 'row' ? tall(next) : Math.min(2, next.lines.length) * next.line)
+          // The small spaces after a heading and at the top of a panel count too.
+          need += next.gap + least(next) + size * 0.85
           if (!more) break
         }
       if (block.kind === 'title' || block.kind === 'bar') closePanel()
@@ -266,7 +274,7 @@ export function layOut(subjects: Subject[], look: Look, measure: Measure, before
           if (block.mark === '-' && otter) page.push({ kind: 'box', x: x() + pad + size * 1.15, y: base - size * 0.5, w: size * 0.42, h: size * 0.42, r: size * 0.21, color: colors.deep })
           else say(block.mark, x() + pad + size * 1.75 - measure(block.mark, 'body', size), base, size, 'body', INK)
         }
-        put(l, x() + left, column - pad - left, base, size, INK, block.kind === 'term' ? 'left' : 'even')
+        put(l, x() + left, column - pad - left, base, size, INK, 'left')
         y += line
       })
     })

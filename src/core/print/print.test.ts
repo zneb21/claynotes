@@ -43,12 +43,12 @@ test('a table in a PDF stays a table, and a bold term is not joined to the line 
     true,
   )
   expect(fromFile({ name: 'x', parts: [part!], notes: [], cards: [] }, 2).slice(1)).toEqual([
-    { kind: 'text', text: 'A short study of the lives of river fish' },
+    { kind: 'item', text: 'A short study of the lives of river fish', mark: '-' },
     { kind: 'term', text: 'Scales' },
     { kind: 'item', text: 'Plates of “thin” bone too', mark: '-' },
     { kind: 'row', cells: ['Trout', 'Cold / Fast water'] },
     { kind: 'row', cells: ['Catfish', 'Mud'] },
-    { kind: 'text', text: 'Next idea' },
+    { kind: 'item', text: 'Next idea', mark: '-' },
   ])
 })
 
@@ -75,7 +75,7 @@ test('slides become sections, and tables stay tables', () => {
     { kind: 'bar', text: 'Cells' },
     { kind: 'item', text: 'Smallest unit of life', mark: '-' },
     { kind: 'term', text: 'Nucleus' },
-    { kind: 'item', text: 'holds the DNA', mark: '-' },
+    { kind: 'item', text: 'Holds the DNA', mark: '-' },
     { kind: 'row', cells: ['Trout', 'Cold'] },
     { kind: 'row', cells: ['Catfish', 'Mud'] },
   ])
@@ -87,9 +87,10 @@ test('notes written as questions print as terms, and Short leaves out the finer 
   expect(fromNotes(notes, 1)).toEqual([
     { kind: 'bar', text: 'Memory' },
     { kind: 'term', text: 'Encoding' },
-    { kind: 'item', mark: '-', text: 'Turning an experience into a memory.', strong: ['cue'] },
-    { kind: 'item', mark: '-', text: 'It needs a cue.', strong: ['cue'] },
+    { kind: 'item', mark: '-', text: 'Turning an experience into a memory.' },
+    { kind: 'item', mark: '-', text: 'It needs a cue.' },
   ])
+  expect(fromNotes([note('Why is it that sleep helps?', 'Because the brain replays the day.', 1)], 1)[1]).toEqual({ kind: 'item', mark: '-', text: 'Sleep helps because the brain replays the day.' })
   expect(fromNotes(notes, 3).filter((b) => b.kind === 'term')).toHaveLength(1)
 })
 
@@ -101,6 +102,55 @@ test('words stay readable in every subject colour', () => {
     expect(contrast(c.deep, '#ffffff')).toBeGreaterThan(4.5)
     expect(contrast(c.accent, c.onAccent)).toBeGreaterThan(4.5)
   }
+})
+
+/** Pages the way real files mix them: loud names, glued headings, paragraphs in large type, slides and small print. */
+const essay = 'Rivers carry water from high ground to the sea. A river is a natural stream of water that flows toward a lake or an ocean. The speed of the water depends on the slope of the land. Fast water carries stones, because it has more energy. Slow water drops mud on the banks. Floods happen when more rain falls than the channel can hold. Farmers use the mud, which is rich in minerals. A delta is a flat area of land that forms where a river meets the sea. Many birds rest there every winter. Towns grew along rivers since boats were the easiest way to travel.'
+const mixed = [
+  { title: '', text: '# 2.0 RIVERS & LAKES 2.1 MOVING WATER\nTHE WATER CYCLE (WC) – is the path that water takes around the planet.\n- Rain falls on the hills\n- Streams join and grow\nWHERE RIVERS BEGIN\nANNA RIVERA (1901) – mapped the first spring in the hills.\n- She walked for ten days\n- SPRING – a place where water leaves the ground. It is often cold.\nBEN LAKE & CARLA POND showed that rain feeds springs, not the sea.\n- They measured rain' },
+  { title: 'Rivers carry water from high ground to the sea. A river is a natural stream of water that flows', text: 'toward a lake or an ocean. The slope sets its speed.\nFigure 2.3 A river bend\n2.2 How Rivers Shape Land\n' + essay },
+  { title: '2.3 Lakes', text: `# ${essay}\n- A lake is still\n- A pond is small` },
+]
+
+test('every page is built from the same pieces, however the file mixes them', () => {
+  const sizes = ([1, 2, 3] as const).map((length) => {
+    const blocks = fromFile({ name: 'Rivers.pdf', parts: mixed, notes: [], cards: [] }, length)
+    for (const b of blocks) {
+      if (b.kind === 'title' || b.kind === 'bar' || b.kind === 'term') expect(b.text.length).toBeLessThan(90)
+      if (b.kind === 'text') expect(b.text).toMatch(/:$/)
+      if (b.kind === 'item') expect(b.text.length).toBeLessThan(200)
+    }
+    // Nothing that names something stands alone.
+    blocks.forEach((b, i) => {
+      if (b.kind === 'term' || b.kind === 'bar') expect(['item', 'row', 'text', ...(b.kind === 'bar' ? ['term'] : [])]).toContain(blocks[i + 1]?.kind)
+    })
+    return blocks.reduce((n, b) => n + ('text' in b ? b.text.length : 0), 0)
+  })
+  expect(sizes[0]!).toBeLessThan(sizes[1]! * 0.85)
+  expect(sizes[1]!).toBeLessThan(sizes[2]! * 0.85)
+  const blocks = fromFile({ name: 'Rivers.pdf', parts: mixed, notes: [], cards: [] }, 3)
+  expect(blocks.slice(0, 5)).toEqual([
+    { kind: 'title', text: '2.0 Rivers & Lakes' },
+    { kind: 'bar', text: '2.1 MOVING WATER' },
+    { kind: 'term', text: 'The Water Cycle (WC)' },
+    { kind: 'item', mark: '-', text: 'The path that water takes around the planet.' },
+    { kind: 'item', mark: '-', text: 'Rain falls on the hills' },
+  ])
+  const said = blocks.map((b) => ('text' in b ? `${b.kind}: ${b.text}` : ''))
+  for (const line of ['term: Anna Rivera (1901)', 'term: Ben Lake & Carla Pond', 'item: Showed that rain feeds springs, not the sea.', 'bar: 2.2 How Rivers Shape Land', 'bar: 2.3 Lakes', 'term: Delta', 'item: A flat area of land that forms where a river meets the sea']) expect(said).toContain(line)
+  expect(said.join()).not.toContain('Figure 2.3')
+  // Everything a paragraph says is still there when everything is asked for.
+  for (const word of ['minerals', 'winter', 'boats', 'channel']) expect(said.join()).toContain(word)
+})
+
+test('a paragraph in larger letters than the rest of its page is not a title', () => {
+  const lines = (text: string, size: number, y: number) => (text.match(/.{1,60}(?:\s|$)/g) ?? []).map((str, i): TextItem => ({ str: str.trim(), size, x: 72, y: y - i * size * 1.2, width: str.length * size * 0.5, eol: true }))
+  const small = 'Small print about the picture above goes here. '.repeat(14)
+  const [part] = pagesToParts([[...lines('Lakes', 20, 740), ...lines(essay, 12, 700), ...lines(small, 8, 400)]], true)
+  expect(part!.title).toBe('Lakes')
+  expect(part!.text).not.toContain('#')
+  const [other] = pagesToParts([[...lines(essay, 12, 700), ...lines(small, 8, 400)]], true)
+  expect(other!.title).toBe('')
 })
 
 const many: Block[] = Array.from({ length: 40 }, (_, i): Block[] => [
@@ -124,6 +174,14 @@ test('nothing leaves its column, overlaps the footer or gets lost, on any paper'
           expect(m.x + rough(m.text, m.face, m.size)).toBeLessThanOrEqual(width - 20)
           expect(m.y).toBeLessThanOrEqual(height - 20)
         }
+        // A heading at the foot of a column would name nothing.
+        for (const page of pages)
+          for (const left of [true, false]) {
+            const column = page.flatMap((m) => (m.kind === 'text' && m.x < width / 2 === left && m.y < height - 36 && m.text !== 'You can do this!' ? [m] : []))
+            const low = Math.max(...column.map((m) => m.y))
+            const foot = column.filter((m) => m.y > low - 2)
+            if (column.length > 3 && !foot.some((m) => m.text === 'Trout')) expect(foot.some((m) => m.face === 'body'), `${design} ${paper} ${text}: ${foot.map((m) => m.text).join()}`).toBe(true)
+          }
         const all = words.map((m) => m.text).join(' ')
         for (let i = 0; i < 40; i++) expect(all).toContain(`Term ${i}`)
         for (const marks of pages)
