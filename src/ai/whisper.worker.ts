@@ -9,6 +9,13 @@ env.backends.onnx.wasm!.wasmPaths = {
   wasm: new URL(ortWasm, self.location.origin).href,
 }
 
+const online = env.fetch
+/** Files of this site are fine. Anything else counts as not found, and stored files never get this far. */
+const storedOnly: typeof env.fetch = (input, init) => {
+  const url = new URL(input, self.location.origin)
+  return url.origin === self.location.origin || url.protocol === 'blob:' ? online(input, init) : Promise.resolve(new Response(null, { status: 404 }))
+}
+
 let transcriber: AutomaticSpeechRecognitionPipeline | undefined
 
 self.onmessage = async (event: MessageEvent<{ id: number; audio?: Float32Array; language?: string; local?: boolean }>) => {
@@ -16,8 +23,9 @@ self.onmessage = async (event: MessageEvent<{ id: number; audio?: Float32Array; 
   try {
     if (!audio) {
       // Downloads only when asked to. Otherwise a missing model is an error, never a surprise download.
-      env.allowRemoteModels = !local
+      // The library finds stored files by their web address, so it has to believe the web is allowed.
       env.allowLocalModels = false
+      env.fetch = local ? storedOnly : online
       transcriber = (await pipeline('automatic-speech-recognition', WHISPER, {
         device: 'webgpu',
         dtype: { encoder_model: 'fp32', decoder_model_merged: 'q4' },
