@@ -11,6 +11,7 @@ import { TopicMap } from '../features/map/TopicMap'
 import { Match } from '../features/match/Match'
 import { Mistakes } from '../features/mistakes/Mistakes'
 import { Progress } from '../features/progress/Progress'
+import { Print } from '../features/print/Print'
 import { PickReview } from '../features/cards/PickReview'
 import { Review } from '../features/cards/Review'
 import { Quiz } from '../features/quiz/Quiz'
@@ -43,12 +44,13 @@ const names: Record<Screen, string> = {
   guide: 'How to use Claynotes',
   match: 'Match game',
   map: 'Topic map',
+  print: 'Printable reviewer',
 }
 
 const pieces: Record<(typeof screens)[number], string> = { today: 'house', library: 'book-open', quiz: 'question', progress: 'chart-bar', settings: 'gear' }
 
 /** Which sidebar item stays lit on a screen that is not in the sidebar. */
-const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'library', results: 'quiz', search: 'library', mistakes: 'today', guide: 'settings', match: 'library', map: 'library' }
+const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'library', results: 'quiz', search: 'library', mistakes: 'today', guide: 'settings', match: 'library', map: 'library', print: 'library' }
 
 export function App() {
   const { screen, id, part } = useRoute()
@@ -111,6 +113,7 @@ export function App() {
         {screen === 'cards' && (id ? <Review key={id} id={id} /> : <PickReview />)}
         {screen === 'match' && <Match key={id} id={id ?? 'all'} />}
         {screen === 'map' && <TopicMap key={id} id={id ?? ''} />}
+        {screen === 'print' && <Print key={id} from={id ?? ''} />}
         {screen === 'results' && <Results id={id ?? ''} />}
         {screen === 'search' && <Search />}
         {screen === 'mistakes' && <Mistakes />}

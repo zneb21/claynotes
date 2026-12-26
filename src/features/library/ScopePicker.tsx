@@ -23,7 +23,7 @@ type Props = {
 
 const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 
-function Tile({ name, scope, subject, tone, piece, counts, unit, choose, open }: { name: string; scope: Scope; subject?: Category; tone: string; piece?: string; counts: Counts } & Pick<Props, 'unit' | 'choose' | 'open'>) {
+export function Tile({ name, scope, subject, tone, piece, counts, unit, choose, open }: { name: string; scope: Scope; subject?: Category; tone: string; piece?: string; counts: Counts } & Pick<Props, 'unit' | 'choose' | 'open'>) {
   const surface = useSurface(subject?.color ?? tone)
   const inside = (
     <>

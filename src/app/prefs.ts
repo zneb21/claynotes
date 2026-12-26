@@ -30,3 +30,11 @@ export const aiAuto = pref<boolean>('ai-auto', true)
 export const speechLanguage = pref<string>('speech-language', 'en')
 /** The side of a flashcard that is shown before it is turned. */
 export const cardFirst = pref<'term' | 'definition'>('card-first', 'term')
+
+/** How printed reviewers look, and who they are for. */
+export const printDesign = pref<'otter' | 'simple'>('print-design', 'otter')
+export const printPaper = pref<'a4' | 'short' | 'long' | 'b5'>('print-paper', 'a4')
+export const printText = pref<'small' | 'medium' | 'large'>('print-text', 'medium')
+export const printLength = pref<1 | 2 | 3>('print-length', 2)
+export const printName = pref<string>('print-name', '')
+export const printCourse = pref<string>('print-course', '')

@@ -1,7 +1,7 @@
 import type { Category } from '../data/db'
 import { poseUrl } from './Mascot'
 import { pieceUrl } from './pictures'
-import { useTheme } from '../app/theme'
+import { useTheme, type Theme } from '../app/theme'
 import clayCoins from './art/coins.webp'
 import clayComputer from './art/computer.webp'
 import clayPapers from './art/papers.webp'
@@ -12,6 +12,9 @@ const clay = { coins: clayCoins, computer: clayComputer, papers: clayPapers, pla
 const pond = { ...clay, plant: kelp }
 
 const isScene = (name: string): name is keyof typeof clay => Object.hasOwn(clay, name)
+
+/** The address of a subject's picture, for drawing it somewhere other than the screen. */
+export const artUrl = ({ picture, photo }: Pick<Category, 'picture' | 'photo'>, theme: Theme) => photo ?? pieceUrl(picture) ?? (theme === 'otter' ? pond : clay)[isScene(picture) ? picture : 'papers']
 
 /** Your own picture, one of the small clay pieces, or one of the four larger scenes. Artwork is decoration: the text beside it always says the same thing. */
 export function SubjectArt({ subject: { picture, photo } }: { subject: Pick<Category, 'picture' | 'photo'> }) {
