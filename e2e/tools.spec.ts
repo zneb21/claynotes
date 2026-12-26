@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
+import { oneLine, sidesOf } from '../src/core/sides'
 import { expect, test, type Page } from './test'
 
 const sizes = [['otter', 1180, 820], ['otter', 820, 1180], ['handmade', 820, 1180], ['handmade', 390, 844]] as const
@@ -50,7 +51,7 @@ for (const [theme, width, height] of sizes)
     await check('subject')
 
     // Every front has one partner. The answers are read from the cards themselves.
-    const pairs = await page.evaluate(async () => {
+    const rows = await page.evaluate(async () => {
       const db = await new Promise<IDBDatabase>((ok, no) => {
         const r = indexedDB.open('claynotes')
         r.onsuccess = () => ok(r.result)
@@ -61,24 +62,25 @@ for (const [theme, width, height] of sizes)
         r.onsuccess = () => ok(r.result as { front: string; back: string }[])
       })
       db.close()
-      return rows.map((c) => [c.front, c.back] as const)
+      return rows
     })
+    const pairs = rows.map((c) => [oneLine(sidesOf(c)), c.back] as const)
     await page.getByRole('link', { name: 'Match game' }).click()
-    await expect(page.getByRole('group', { name: 'Fronts' }).getByRole('button')).toHaveCount(5)
-    const fronts = await page.getByRole('group', { name: 'Fronts' }).getByRole('button').allInnerTexts()
+    await expect(page.getByRole('group', { name: 'Terms' }).getByRole('button')).toHaveCount(5)
+    const fronts = await page.getByRole('group', { name: 'Terms' }).getByRole('button').allInnerTexts()
     const tap = (side: string, text: string) => page.getByRole('group', { name: side }).getByRole('button', { name: text, exact: true }).click()
     const backOf = (front: string) => pairs.find(([f]) => f === front)![1]
-    await tap('Fronts', fronts[0]!)
-    await tap('Backs', backOf(fronts[1]!))
+    await tap('Terms', fronts[0]!)
+    await tap('Definitions', backOf(fronts[1]!))
     await expect(page.getByText('Not a pair. Try again.')).toBeVisible()
-    await tap('Fronts', fronts[0]!)
-    await tap('Backs', backOf(fronts[0]!))
-    await tap('Fronts', fronts[1]!)
+    await tap('Terms', fronts[0]!)
+    await tap('Definitions', backOf(fronts[0]!))
+    await tap('Terms', fronts[1]!)
     await check('match')
-    await tap('Backs', backOf(fronts[1]!))
+    await tap('Definitions', backOf(fronts[1]!))
     for (const f of fronts.slice(2)) {
-      await tap('Fronts', f)
-      await tap('Backs', backOf(f))
+      await tap('Terms', f)
+      await tap('Definitions', backOf(f))
     }
     await expect(page.getByRole('heading', { name: 'All matched' })).toBeVisible()
     await expect(page.getByText('with 1 miss')).toBeVisible()

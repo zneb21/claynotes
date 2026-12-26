@@ -15,7 +15,7 @@ The guided tour, from notes to a quiz to flashcards:
 - **Reads your files:** PDF, Word, PowerPoint, text, photos, scanned pages, audio and video.
 - **Writes notes as questions**, so you recall the answer before you see it. Every note links to its page or moment in the recording.
 - **Makes quizzes** with a percentage, topics to improve, and an explanation for every answer.
-- **Schedules flashcards** with FSRS. Pick a subject, tap a card to flip it, and add, edit or delete your own.
+- **Schedules flashcards** with FSRS. Pick a subject, tap a card to flip it from term to definition or the other way round, and add, edit or delete your own.
 - **Sorts by subject:** make subjects yourself, upload straight into one, or let the app choose. It makes a new subject when none fits, and any file can be moved later.
 - **Subjects that look like yours:** any colour, 117 clay icons, or your own picture.
 - **Plans for exams:** topics are spread over the days before the date, and you can add the plan to your calendar.
