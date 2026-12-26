@@ -4,7 +4,7 @@ import { dayOf, GOAL_DAYS, progressByTopic, topicKey } from '../core/grade/progr
 import { confidence, findMistakes, type Mistake } from '../core/grade/mistakes'
 import { isCorrect } from '../core/grade/grade'
 import { dueCards, nextReview, type RatingValue } from '../core/schedule/schedule'
-import { db, fresh, type Answer, type Attempt, type Card, type Note, type Question, type Source } from './db'
+import { db, fresh, type Answer, type Attempt, type Card, type Cover, type Note, type Question, type Source } from './db'
 import { listDocuments } from './documents'
 
 const alive = <T extends { deletedAt: number }>(rows: T[]) => rows.filter((r) => !r.deletedAt)
@@ -62,6 +62,52 @@ export const reportQuestion = (id: string, reported: 0 | 1) => db.questions.upda
 export const addCard = (card: Pick<Card, 'front' | 'back' | 'documentId' | 'categoryId' | 'topic'>) =>
   db.cards.add({ ...fresh(), ...card, part: 0, source: 'you', due: 0, memory: {} })
 
+/** Makes one card for each covered label. */
+export const addPictureCards = (about: { title: string; documentId: string; categoryId: string }, data: string, labels: (Cover & { label: string })[]) =>
+  db.transaction('rw', db.pictures, db.cards, async () => {
+    const pictureId = await db.pictures.add({ ...fresh(), data, covers: labels.map(({ x, y, w, h }) => ({ x, y, w, h })) })
+    await db.cards.bulkAdd(
+      labels.map(({ label }, cover) => ({
+        ...fresh(),
+        documentId: about.documentId,
+        categoryId: about.categoryId,
+        topic: about.title,
+        front: `${about.title}, label ${cover + 1}`,
+        back: label,
+        part: 0,
+        source: 'you' as const,
+        due: 0,
+        memory: {},
+        pictureId,
+        cover,
+      })),
+    )
+  })
+
+/** Every topic of a subject in the order it is taught, file by file. */
+export async function getTopicMap(categoryId: string) {
+  const files = (await listDocuments()).filter((d) => d.categoryId === categoryId).reverse()
+  const ids = files.map((d) => d.id)
+  const [parts, answers, questions] = await Promise.all([
+    db.parts.where('documentId').anyOf(ids).toArray(),
+    db.answers.where('documentId').anyOf(ids).toArray(),
+    db.questions.where('documentId').anyOf(ids).filter((q) => !q.deletedAt && !q.reported).toArray(),
+  ])
+  const progress = progressByTopic(answers)
+  const asked = Map.groupBy(questions, (q) => topicKey(q.documentId, q.topic))
+  return files.map((file) => {
+    const own = alive(parts).filter((p) => p.documentId === file.id && p.topic).sort((a, b) => a.n - b.n)
+    return {
+      file,
+      topics: [...new Set(own.map((p) => p.topic))].map((topic) => {
+        const key = topicKey(file.id, topic)
+        return { key, topic, questions: asked.get(key) ?? [], progress: progress.get(key) }
+      }),
+    }
+  })
+}
+export type TopicStone = Awaited<ReturnType<typeof getTopicMap>>[number]['topics'][number]
+
 /** Cards from files that still exist. A subject's own cards need no file. */
 export async function listCards(scope: { documentId?: string; categoryId?: string } = {}): Promise<Card[]> {
   const cards = scope.documentId !== undefined
@@ -71,7 +117,7 @@ export async function listCards(scope: { documentId?: string; categoryId?: strin
       : await db.cards.toArray()
   const files = new Set((await listDocuments()).map((d) => d.id))
   const subjects = new Set(alive(await db.categories.toArray()).map((c) => c.id))
-  return alive(cards).filter((c) => (c.documentId ? files.has(c.documentId) : subjects.has(c.categoryId))).sort((a, b) => a.createdAt - b.createdAt || a.part - b.part)
+  return alive(cards).filter((c) => (c.documentId ? files.has(c.documentId) : subjects.has(c.categoryId))).sort((a, b) => a.createdAt - b.createdAt || a.part - b.part || (a.cover ?? 0) - (b.cover ?? 0))
 }
 
 export const listDue = async (scope?: { documentId?: string; categoryId?: string }) => dueCards(await listCards(scope), await db.reviews.toArray())

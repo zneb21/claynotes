@@ -90,7 +90,15 @@ export type Card = Base & {
   due: number
   /** The scheduler's own memory of this card. */
   memory: Record<string, number | string>
+  /** A picture card asks for one covered label. */
+  pictureId?: string | undefined
+  cover?: number | undefined
 }
+
+/** Where a label is covered, as fractions of the picture, so it fits any size. */
+export type Cover = { x: number; y: number; w: number; h: number }
+/** One picture shared by all the cards made from it. */
+export type Picture = Base & { data: string; covers: Cover[] }
 
 /** Review history is only ever added to. */
 export type Review = Base & { cardId: string; rating: number }
@@ -122,7 +130,7 @@ export type Exam = Base & { categoryId: string; name: string; date: string }
 /** Kept apart so that listing documents never loads their files. */
 export type Original = { id: string; blob: Blob }
 
-export const recordTables = ['categories', 'documents', 'parts', 'notes', 'questions', 'cards', 'reviews', 'attempts', 'answers', 'exams'] as const
+export const recordTables = ['categories', 'documents', 'parts', 'notes', 'questions', 'cards', 'reviews', 'attempts', 'answers', 'exams', 'pictures'] as const
 export type RecordTable = (typeof recordTables)[number]
 
 type Tables = {
@@ -136,6 +144,7 @@ type Tables = {
   attempts: Attempt
   answers: Answer
   exams: Exam
+  pictures: Picture
   originals: Original
 }
 
@@ -157,6 +166,8 @@ db.version(2).stores({
   exams: 'id, categoryId',
   originals: 'id',
 })
+// Adds picture cards. Nothing older changes, so no upgrade step is needed.
+db.version(3).stores({ pictures: 'id' })
 
 export function fresh(): Base {
   const now = Date.now()

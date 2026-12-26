@@ -5,7 +5,9 @@ import { writeWithRules } from '../core/generate/rules'
 import { pickQuestions } from '../core/quiz/pick'
 import { dueCards, NEW_PER_DAY, nextReview } from '../core/schedule/schedule'
 import { db, type Card, type Question } from './db'
-import { addDocument, deleteDocuments } from './documents'
+import { exportBackup, importBackup } from './backup'
+import { addCategory } from './categories'
+import { addDocument, deleteDocuments, saveReading } from './documents'
 import * as s from './study'
 
 const draft = writeWithRules([biology, economics, computing].map((text, i) => ({ n: i + 1, title: `Part ${'ABC'[i]}`, text })))
@@ -89,4 +91,31 @@ test('a quiz never asks two questions about one sentence, and brings back mistak
   const { answers, topics } = await s.getProgress()
   expect(pickQuestions(questions, answers, topics, { ...want, count: 1 })[0]!.id).toBe(missed.id)
   expect(pickQuestions(questions, [], new Map(), { ...want, types: ['blank'], count: 3 }).every((q) => q.type === 'blank')).toBe(true)
+})
+
+test('picture cards share one picture, and travel in backups and study packs', async () => {
+  const subject = await addCategory({ name: 'Biology', color: 'sky', picture: 'plant' })
+  const cover = { x: 0.1, y: 0.1, w: 0.2, h: 0.1 }
+  const data = 'data:image/jpeg;base64,AAAA'
+  await s.addPictureCards({ title: 'Cell', documentId: '', categoryId: subject }, data, [{ ...cover, label: 'Nucleus' }, { ...cover, label: 'Wall' }])
+  const cards = await s.listCards({ categoryId: subject })
+  expect(cards.map((c) => [c.front, c.back, c.cover])).toEqual([['Cell, label 1', 'Nucleus', 0], ['Cell, label 2', 'Wall', 1]])
+  expect(new Set(cards.map((c) => c.pictureId)).size).toBe(1)
+  await db.pictures.add({ ...(await db.pictures.toArray())[0]!, id: 'other' })
+  const pack = await exportBackup({ originals: false, categoryId: subject })
+  await db.delete()
+  await db.open()
+  await importBackup(pack)
+  expect((await db.pictures.toArray()).map((p) => p.data)).toEqual([data])
+  expect(await s.listCards({ categoryId: subject })).toHaveLength(2)
+})
+
+test('the topic map keeps the order of the file and knows what was answered', async () => {
+  await saveReading(id, { unit: 'section', parts: [biology, economics, computing].map((text, i) => ({ title: `Part ${'ABC'[i]}`, text })) })
+  await s.saveDraft(id, draft, 'rules')
+  const [{ topics }] = (await s.getTopicMap('')) as [Awaited<ReturnType<typeof s.getTopicMap>>[number]]
+  expect(topics.length).toBeGreaterThan(0)
+  const question = topics[0]!.questions[0]!
+  await s.saveAttempt({ title: '', mode: 'practice', seconds: 1 }, [{ question, given: question.answer, sure: true }])
+  expect((await s.getTopicMap(''))[0]!.topics[0]!.progress).toMatchObject({ total: 1, correct: 1, days: 1 })
 })

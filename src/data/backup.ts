@@ -2,8 +2,8 @@ import JSZip from 'jszip'
 import { z } from 'zod'
 import { colors, db, recordTables, type Card, type RecordTable } from './db'
 
-/** 2 added any colour and your own pictures to subjects. Older backups still open. */
-const FORMAT = 2
+/** 2 added any colour and your own pictures to subjects, and 3 added picture cards. Older backups still open. */
+const FORMAT = 3
 const text = z.string()
 const num = z.number()
 const base = { id: text.min(1), createdAt: num, updatedAt: num, deletedAt: num }
@@ -11,7 +11,8 @@ const source = z.enum(['rules', 'ai', 'pasted', 'you'])
 const level = z.union([z.literal(1), z.literal(2), z.literal(3)])
 const color = z.union([z.enum(colors), text.regex(/^#[0-9a-f]{6}$/i)])
 /** Only pictures, so a backup from someone else cannot bring in anything that runs. */
-const photo = text.max(2_000_000).regex(/^data:image\/(png|jpeg);base64,[a-z0-9+/=]+$/i)
+const photo = text.max(6_000_000).regex(/^data:image\/(png|jpeg);base64,[a-z0-9+/=]+$/i)
+const side = num.min(0).max(1)
 const item = { documentId: text, topic: text, part: num, source }
 
 /** Everything in a backup is checked before it is saved, so a damaged file cannot break the app. */
@@ -48,11 +49,12 @@ const schemas: Record<RecordTable, z.ZodType<{ id: string; updatedAt: number }>>
     difficulty: level,
     reported: num,
   }),
-  cards: z.object({ ...base, ...item, categoryId: text, front: text, back: text, due: num, memory: z.record(text, z.union([num, text])) }),
+  cards: z.object({ ...base, ...item, categoryId: text, front: text, back: text, due: num, memory: z.record(text, z.union([num, text])), pictureId: text.optional(), cover: num.optional() }),
   reviews: z.object({ ...base, cardId: text, rating: num }),
   attempts: z.object({ ...base, title: text, documentIds: z.array(text), mode: z.enum(['practice', 'exam']), total: num, correct: num, seconds: num, streak: num.optional() }),
   answers: z.object({ ...base, attemptId: text, questionId: text, documentId: text, topic: text, given: text, correct: num, skipped: num, sure: num }),
   exams: z.object({ ...base, categoryId: text, name: text, date: text }),
+  pictures: z.object({ ...base, data: photo, covers: z.array(z.object({ x: side, y: side, w: side, h: side })) }),
 }
 
 type Row = { id: string; updatedAt: number } & Record<string, unknown>
@@ -71,6 +73,8 @@ export async function exportBackup({ originals, categoryId }: Options, onProgres
     rows.documents = rows.documents.filter((d) => files.has(d.id))
     for (const t of ['parts', 'notes', 'questions'] as const) rows[t] = rows[t].filter((r) => files.has(r.documentId as string) && !r.deletedAt)
     rows.cards = rows.cards.filter((c) => c.categoryId === categoryId && !c.deletedAt).map((c) => ({ ...c, due: 0, memory: {} }))
+    const shown = new Set(rows.cards.map((c) => c.pictureId))
+    rows.pictures = rows.pictures.filter((p) => shown.has(p.id))
     rows.reviews = rows.attempts = rows.answers = rows.exams = []
   }
   zip.file('claynotes.json', JSON.stringify({ app: 'claynotes', format: FORMAT, exportedAt: Date.now(), kind: categoryId === undefined ? 'backup' : 'pack' }))
