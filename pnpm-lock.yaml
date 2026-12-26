@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/grandstander':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@huggingface/transformers':
         specifier: 4.3.2
         version: 4.3.2(@types/node@26.6.12)
@@ -701,6 +704,9 @@ packages:
 
   '@fontsource-variable/gabarito@6.0.0':
     resolution: {integrity: sha512-IN/BAAkPkBMyVUvlE+abc/rVHFctQQgOViJtjvDubX369nPmrybDFkXvW9r64W+aVgm+E8Xwr6l3HLo9U6+auA==}
+
+  '@fontsource-variable/grandstander@6.0.0':
+    resolution: {integrity: sha512-ZzIT3e1mkaKq5Xog7Bo0BQnN9YAbb3jII7cT4p4Ru5ZWgCCulZq5xksAOCvirUOZ0P8rHMoaiT4JgMCrWjSe2w==}
 
   '@fontsource-variable/nunito@6.0.0':
     resolution: {integrity: sha512-qByJzvwLcMfSxFI0w32xCHpchUTwcvzn2eKBpR7zz33fpDF6VX828xUqrl7JS0dA+IOEKbXHlmZM9Rszb5kpkg==}
@@ -3800,6 +3806,8 @@ snapshots:
   '@fontsource-variable/dm-sans@6.0.0': {}
 
   '@fontsource-variable/gabarito@6.0.0': {}
+
+  '@fontsource-variable/grandstander@6.0.0': {}
 
   '@fontsource-variable/nunito@6.0.0': {}
 

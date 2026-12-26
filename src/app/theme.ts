@@ -1,12 +1,13 @@
 import { store } from './store'
 
-export const themes = { clay: 'Paper and clay', handmade: 'Handmade' } as const
+export const themes = { clay: 'Paper and clay', handmade: 'Handmade', otter: 'Otter pond' } as const
 export type Theme = keyof typeof themes
 const KEY = 'claynotes-theme'
 
 function saved(): Theme {
   try {
-    return localStorage.getItem(KEY) === 'handmade' ? 'handmade' : 'clay'
+    const name = localStorage.getItem(KEY)
+    return name && Object.hasOwn(themes, name) ? (name as Theme) : 'clay'
   } catch {
     return 'clay' // storage can be blocked
   }

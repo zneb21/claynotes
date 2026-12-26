@@ -6,9 +6,10 @@ import { Ai } from './Ai'
 import { Backup } from './Backup'
 import { Listening } from './Listening'
 import clay from '../../ui/art/theme-clay.webp'
+import otter from '../../ui/otter/theme.webp'
 import handmade from '../../ui/art/theme-handmade.webp'
 
-const previews: Record<Theme, string> = { clay, handmade }
+const previews: Record<Theme, string> = { clay, handmade, otter }
 const size = (bytes: number) => (bytes < 1e6 ? 'under 1 MB' : bytes < 1e9 ? `${Math.round(bytes / 1e6)} MB` : `${(bytes / 1e9).toFixed(1)} GB`)
 
 export function Settings() {
