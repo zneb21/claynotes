@@ -12,22 +12,24 @@ export const listQuestions = async (documentIds: string[]) => alive(await db.que
 
 /**
  * Saves what an engine wrote. Anything you edited stays, and so does the history of
- * questions you answered and cards you reviewed. With `topics`, only those are replaced.
+ * questions you answered and cards you reviewed. With `topic`, only that one is replaced.
  */
-export const saveDraft = (documentId: string, draft: Draft, source: Source, topics?: string[]) =>
+export const saveDraft = (documentId: string, draft: Draft, source: Source, topic?: string) =>
   db.transaction('rw', [db.documents, db.parts, db.notes, db.questions, db.cards, db.answers], async () => {
     const doc = await db.documents.get(documentId)
     if (!doc) return
-    const replace = (r: { source: Source; topic: string }) => r.source !== 'you' && (!topics || topics.includes(r.topic))
+    const replace = (r: { source: Source; topic: string }) => r.source !== 'you' && (topic === undefined || r.topic === topic)
     const answered = new Set((await db.answers.where('documentId').equals(documentId).toArray()).map((a) => a.questionId))
+    const before = (await listNotes(documentId)).filter((n) => n.topic === topic).map((n) => n.order)
     await db.notes.where('documentId').equals(documentId).filter(replace).delete()
     const old = await db.questions.where('documentId').equals(documentId).filter(replace).toArray()
     await db.questions.bulkDelete(old.filter((q) => !answered.has(q.id)).map((q) => q.id))
     await db.questions.bulkUpdate(old.filter((q) => answered.has(q.id)).map((q) => ({ key: q.id, changes: { deletedAt: Date.now(), updatedAt: Date.now() } })))
     await db.cards.where('documentId').equals(documentId).filter((c) => replace(c) && !c.memory.dueAt).delete()
 
-    const offset = topics ? Math.max(0, ...(await listNotes(documentId)).map((n) => n.order + 1)) : 0
-    await db.notes.bulkAdd(draft.notes.map((n) => ({ ...fresh(), documentId, source, ...n, order: n.order + offset })))
+    // A rewritten topic keeps its place among the others.
+    const start = topic === undefined ? 0 : before.length ? Math.min(...before) : Math.max(0, ...(await listNotes(documentId)).map((n) => n.order + 1))
+    await db.notes.bulkAdd(draft.notes.map((n, i) => ({ ...fresh(), documentId, source, ...n, order: topic === undefined ? n.order : start + i / 1000 })))
     await db.questions.bulkAdd(draft.questions.map((q) => ({ ...fresh(), documentId, source, reported: 0, ...q })))
     const kept = new Set((await db.cards.where('documentId').equals(documentId).toArray()).map((c) => c.front))
     await db.cards.bulkAdd(
@@ -35,7 +37,7 @@ export const saveDraft = (documentId: string, draft: Draft, source: Source, topi
         .filter((n) => n.level < 3 && !kept.has(n.question))
         .map((n) => ({ ...fresh(), documentId, categoryId: doc.categoryId, topic: n.topic, front: n.question, back: n.answer, part: n.part, source, due: 0, memory: {} })),
     )
-    if (!topics) {
+    if (topic === undefined) {
       await db.parts.where('documentId').equals(documentId).modify((p) => void (p.topic = draft.topics[p.n] ?? ''))
       await db.documents.update(documentId, { overview: draft.overview, engine: source, updatedAt: Date.now() })
     }
@@ -92,7 +94,10 @@ export async function saveAttempt(about: Pick<Attempt, 'title' | 'mode' | 'secon
     attempt.correct += correct
     answers.push({ ...fresh(), attemptId: attempt.id, questionId: q.id, documentId: q.documentId, topic: q.topic, given, correct, skipped: given.trim() ? 0 : 1, sure: sure ? 1 : 0 })
   }
-  await db.transaction('rw', db.attempts, db.answers, async () => {
+  await db.transaction('rw', db.attempts, db.answers, db.questions, async () => {
+    // New notes can replace a question while its quiz is open. The results still need it.
+    const stored = await db.questions.bulkGet(list.map((g) => g.question.id))
+    await db.questions.bulkPut(list.filter((_, i) => !stored[i]).map((g) => ({ ...g.question, deletedAt: Date.now() })))
     await db.attempts.add(attempt)
     await db.answers.bulkAdd(answers)
   })
