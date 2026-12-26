@@ -18,6 +18,7 @@ The guided tour, from notes to a quiz to flashcards:
 - **Schedules flashcards** with FSRS. Pick a subject, tap a card to flip it from term to definition or the other way round, and add, edit or delete your own.
 - **Sorts by subject:** make subjects yourself, upload straight into one, or let the app choose. It makes a new subject when none fits, and any file can be moved later.
 - **Subjects that look like yours:** any colour, 117 clay icons, or your own picture.
+- **Prints reviewers:** pick subjects or files and get a two-column PDF of headings, terms and points, in clay with the otter or in a simple layout that saves ink. Made on the device, on A4, Letter, long bond or B5.
 - **Plans for exams:** topics are spread over the days before the date, and you can add the plan to your calendar.
 - **Picture cards:** cover the labels on a diagram, map or page of your file, and each one becomes a flashcard.
 - **More ways to practise:** a matching game, a topic map for each subject, and scratch paper for a Pencil, finger or mouse.
