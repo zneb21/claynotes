@@ -146,15 +146,13 @@ export function Review({ id }: { id: string }) {
           </button>
         )}
       </div>
-      {sides.term && (
-        <FirstSide
-          changed={() => {
-            if (canSpeak) hush()
-            setOpen(false)
-            setSeen(false)
-          }}
-        />
-      )}
+      <FirstSide
+        changed={() => {
+          if (canSpeak) hush()
+          setOpen(false)
+          setSeen(false)
+        }}
+      />
       {editing && (
         <CardDialog
           card={card}

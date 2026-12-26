@@ -28,16 +28,20 @@ export function FlipCard({ card, open, flip }: { card: Card; open: boolean; flip
     >
       <div className="ask face-front" aria-hidden={open}>
         {topic && <p className="kick">{topic}</p>}
-        <h1 className={size(first)}>{card.pictureId ? 'What is under the question mark?' : first}</h1>
-        {!swapped && tag}
-        {card.pictureId && <CardPicture id={card.pictureId} asked={card.cover ?? 0} open={false} />}
+        <div className="card-body">
+          <h1 className={size(first)}>{card.pictureId ? 'What is under the question mark?' : first}</h1>
+          {!swapped && tag}
+          {card.pictureId && <CardPicture id={card.pictureId} asked={card.cover ?? 0} open={false} />}
+        </div>
         <span className="turn">Tap the card to turn it</span>
       </div>
       <div className="ask sky face-back" aria-hidden={!open}>
-        <h1 className="asked">{swapped ? back : front}</h1>
-        {card.pictureId && <CardPicture id={card.pictureId} asked={card.cover ?? 0} open />}
-        <p className="flash-back">{swapped ? front : back}</p>
-        {swapped && tag}
+        <div className="card-body">
+          <h1 className="asked">{swapped ? back : front}</h1>
+          {card.pictureId && <CardPicture id={card.pictureId} asked={card.cover ?? 0} open />}
+          <p className={`flash-back ${size(swapped ? front : back)}`}>{swapped ? front : back}</p>
+          {swapped && tag}
+        </div>
       </div>
     </div>
   )

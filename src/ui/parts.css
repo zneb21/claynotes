@@ -266,7 +266,18 @@
 .app .notes .note-head h1{font-size:clamp(26px,2.7vw,34px);line-height:1.1}
 .app .overview:has(.points){margin-top:20px}
 .app .file-top .back{min-width:0}.app .file-top .back svg{flex:none}.app .file-top .back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.app .file-top>:not(.back){flex:none}
-/* a term on one side, its meaning on the other */
-.app .side-hint,.app .mini small{font-size:16px;font-weight:700;color:var(--ink)}.app .side-hint{margin-top:8px}.app .mini small{display:block;margin-top:4px;font-size:14.5px}
-.app .deck .flip[data-term] .ask{text-align:center;align-items:center}.app .deck h1.longest{font-size:clamp(19px,2vw,24px);line-height:1.35}
+/* a term on one side, its meaning on the other. The words sit in the middle whatever else is on the card */
+.app .flip:not([data-picture]) .ask{display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;text-align:center}
+.app .flip:not([data-picture]) .kick{grid-row:1;margin:0}.app .flip:not([data-picture]) .turn{grid-row:3;align-self:end;padding-top:14px}
+.app .flip:not([data-picture]) .card-body{grid-row:2;display:grid;justify-items:center;max-width:34em;padding:12px 0}
+.app .flip[data-picture] .card-body{display:contents}.app .flip[data-picture] .ask{text-align:center}
+.app .flip:not([data-picture]) :is(h1,.flash-back){margin:0;text-wrap:balance}
+.app .deck .flip[data-term] .face-front h1:not(.longer){font-size:clamp(32px,4.2vw,52px);line-height:1.12}
+.app .deck h1.longest,.app .deck .flash-back.longest{font-size:clamp(19px,2vw,24px);line-height:1.38}.app .deck .flash-back.longer:not(.longest){font-size:clamp(21px,2.3vw,27px)}
+/* what was asked, then a short line, then the answer */
+.app .flip:not([data-picture]) .asked::after{content:'';display:block;width:56px;height:6px;margin:16px auto 18px;border-radius:4px 5px 3px 5px;background:currentColor;opacity:.28}
+.app .side-hint{margin-top:16px;padding:7px 18px;border-radius:18px;background:var(--glass);font-size:16px;font-weight:700;color:var(--ink)}
+.app .mini small{display:block;margin-top:4px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.app .mini>*{padding:50px 18px;min-height:184px}
 .app .first-side{width:fit-content}.app .review .first-side{margin:14px auto 0}
+@media(max-width:600px){.app .mini>*{padding:50px 12px;font-size:15.5px;min-height:170px}}
