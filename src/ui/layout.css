@@ -1,4 +1,4 @@
-.app{min-height:100dvh;--ink:#2e2a3b;--soft:#5b5766;--rose:#9c3d5c;--solid:var(--rose);--gap:18px;--rail:122px;color:var(--ink);padding:16px 18px 18px var(--rail);font:var(--body)}
+.app{--top:max(16px,calc(env(safe-area-inset-top,0px) + 4px));min-height:100dvh;--ink:#2e2a3b;--soft:#5b5766;--rose:#9c3d5c;--solid:var(--rose);--gap:18px;--rail:122px;color:var(--ink);padding:var(--top) 18px 18px var(--rail);font:var(--body)}
 .app h1,.app h2{font:var(--head);line-height:1.05;letter-spacing:var(--track);text-wrap:balance}
 .app h2{font-size:25px}
 .app img{display:block;max-width:none}
@@ -51,7 +51,7 @@
 .app .banner h1{font-size:44px;flex:1;overflow-wrap:anywhere}
 .app .page .subjects li>a,.app .page .subjects li:first-child>a{height:212px;padding:0 18px 18px}.app .page .subjects .pic{width:min(100% - 16px,170px);height:148px}
 .app .banner .pic{position:relative;inset:auto;width:190px;height:170px;margin-top:-50px;flex:none}
-.app .empty{min-height:calc(100dvh - 34px);display:grid;align-content:center}
+.app .empty{min-height:calc(100dvh - var(--top) - 18px);display:grid;align-content:center}
 .app .empty .hero{grid-area:auto;min-height:460px;max-width:980px;width:100%;margin:auto}
 .app .empty .art{width:36%}
 .app .themes{display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:20px;margin-top:16px;font-weight:700}
@@ -86,7 +86,7 @@
 .app .first{align-self:stretch}
 .app .hero{min-height:440px}.app .art{width:auto;height:calc(100% + 6px)}.app .empty .art{width:auto;height:86%}
 }
-@media(max-width:600px){.app{--rail:14px;--gap:16px;padding:14px 14px 110px}
+@media(max-width:600px){.app{--rail:14px;--gap:16px;padding:var(--top) 14px 110px}
 .app nav{inset:auto 0 0;width:auto;height:calc(86px + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);flex-direction:row;gap:0;border-radius:0}.app nav :is(a,button){flex:1;width:auto;font-size:12px}.app nav .plus{margin:0}
 .app .board{display:flex;flex-direction:column;padding-top:20px}
 .app .hero,.app .empty .hero{min-height:0;flex-direction:column-reverse;align-items:flex-start;padding:18px 22px 24px}.app .art,.app .empty .art{position:static;width:auto;height:220px;margin:-30px auto 8px}

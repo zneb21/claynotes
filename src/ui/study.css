@@ -50,7 +50,7 @@
 .app .pills label:has(:checked){background:#34313f;border-color:#34313f;color:#fff}
 .app .pills label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 /* one question, nothing else. Short answers sit 2 by 2, long ones in a single column */
-.app .quiz{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 34px);width:min(900px,100%);margin-inline:auto}
+.app .quiz{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - var(--top) - 18px);width:min(900px,100%);margin-inline:auto}
 .app .quiz-top{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-bottom:12px;font-weight:700}
 .app .timer{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:19px}
 .app .ask{padding:26px 34px 32px}

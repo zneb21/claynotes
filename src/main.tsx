@@ -16,9 +16,11 @@ import './ui/otter.css'
 import { App } from './app/App'
 import { ErrorScreen } from './app/ErrorScreen'
 import { startIntake } from './app/intake'
+import { startKeyboard } from './app/keyboard'
 import './app/offline'
 
 startIntake()
+startKeyboard()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

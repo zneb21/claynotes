@@ -48,3 +48,18 @@
 /* light or dark */
 .app .modes{width:max-content;max-width:100%;margin-top:20px}
 @media(max-width:600px){.app .scores{gap:3px}}
+/* typed answers sit near the top, clear of the on-screen keyboard, so the page has no reason to move */
+@media(pointer:coarse) and (max-height:900px){
+.app .quiz:has(.typed){justify-content:flex-start}
+.app .quiz:has(.typed) .quiz-top{margin-bottom:6px}
+.app .quiz:has(.typed) .ask{padding:16px 28px 20px}
+.app .quiz:has(.typed) .ask{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px}.app .quiz:has(.typed) h1{grid-column:1/-1}
+.app .quiz:has(.typed) .beads{margin-bottom:0}.app .quiz:has(.typed) .kick{grid-column:2}
+.app .quiz:has(.typed) h1{font-size:clamp(23px,2.7vw,32px)}
+.app .quiz .typed{margin-top:14px}.app .quiz .typed input{height:64px}
+.app .quiz:has(.typed) .feedback{min-height:0;padding-top:14px}}
+/* the keyboard is open: use only the space above it, and scroll a long question inside its card */
+[data-keyboard] .app:is(*,:has(.scratch)) .quiz{min-height:0;height:calc(var(--seen) - var(--top) - 10px);padding-bottom:0;justify-content:flex-start}
+[data-keyboard] .app .quiz>*{flex:none}
+[data-keyboard] .app .quiz>.ask{flex:0 1 auto;min-height:84px;overflow-y:auto}
+[data-keyboard] .app dialog:not(.tour){margin-top:14px;max-height:calc(var(--seen) - 28px)}
