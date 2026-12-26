@@ -16,6 +16,8 @@
   "dependencies": {
     "@huggingface/transformers": "4.3.2",
     "@mlc-ai/web-llm": "0.2.89",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/fil": "1.0.0",
     "@xmldom/xmldom": "^0.9.12",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
@@ -26,6 +28,8 @@
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "6.1.2",
     "ts-fsrs": "^6.0.1",
     "zod": "^4.6.7"
   },

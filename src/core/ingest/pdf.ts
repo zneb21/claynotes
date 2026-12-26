@@ -1,6 +1,8 @@
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
 import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url'
+import { pageFrom } from './sections'
 import { pagesToParts, type TextItem } from './pdfText'
+import type { Saved } from './read'
 import { ReadError, type Reading } from './types'
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
@@ -15,7 +17,7 @@ export async function openPdf(blob: Blob) {
   }
 }
 
-export async function readPdf(blob: Blob, onProgress: (done: number) => void): Promise<Reading> {
+export async function readPdf(blob: Blob, onProgress: (done: number) => void, saved: Saved): Promise<Reading> {
   const pdf = await openPdf(blob)
   try {
     const pages: TextItem[][] = []
@@ -26,9 +28,33 @@ export async function readPdf(blob: Blob, onProgress: (done: number) => void): P
         items.flatMap((i) => ('str' in i ? [{ str: i.str, size: Math.hypot(i.transform[2] as number, i.transform[3] as number), x: i.transform[4] as number, y: i.transform[5] as number, width: i.width, eol: i.hasEOL }] : [])),
       )
       page.cleanup()
-      onProgress(n / pdf.numPages)
+      onProgress((n / pdf.numPages) * 0.1)
     }
-    return { unit: 'page', parts: pagesToParts(pages) }
+    const parts = pagesToParts(pages)
+    // Pages with no text at all are scans, so their picture is read instead.
+    const scans = pages.flatMap((items, i) => (items.some((t) => t.str.trim()) ? [] : [i]))
+    if (scans.length) {
+      const { openReader } = await import('./ocr')
+      const reader = await openReader()
+      try {
+        for (const [done, i] of scans.entries()) {
+          let text = saved.get(i + 1)?.text
+          if (text === undefined) {
+            const canvas = document.createElement('canvas')
+            await (await drawPage(pdf, i + 1, canvas, 1700 / Math.min(devicePixelRatio || 1, 2))).promise
+            text = await reader.read(canvas)
+            // Safari keeps the memory of a canvas until its size is cleared.
+            canvas.width = canvas.height = 0
+            await saved.set({ n: i + 1, text, seconds: 0 })
+          }
+          parts[i] = pageFrom(text)
+          onProgress(0.1 + ((done + 1) / scans.length) * 0.9)
+        }
+      } finally {
+        await reader.close()
+      }
+    }
+    return { unit: 'page', parts }
   } finally {
     await pdf.loadingTask.destroy()
   }
