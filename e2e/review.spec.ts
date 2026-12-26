@@ -18,6 +18,7 @@ test('missed questions are kept, and can be practised', async ({ page }) => {
     await page.getByRole('button', { name: 'I do not know' }).click()
     await page.getByRole('button', { name: i < 5 ? 'Next' : 'See results' }).click()
   }
+  await expect(page.getByText('% right')).toBeVisible()
   await page.goto('./#/mistakes')
   await expect(page.locator('.missed li')).toHaveCount(5)
   await page.getByRole('button', { name: 'Practise 5' }).click()

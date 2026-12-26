@@ -26,7 +26,7 @@ test('reads photos and scanned pages offline', async ({ page, context }) => {
     await page.getByRole('link', { name: /Earth science/ }).click()
     await expect(page.getByRole('link', { name: `${name} ` })).toContainText('1 page', { timeout: 45_000 })
     await page.getByRole('link', { name: `${name} ` }).click()
-    await page.getByRole('button', { name: 'What is evaporation?' }).click()
+    await page.locator('.q', { hasText: 'What is evaporation?' }).click()
     await expect(page.locator('.ans')).toContainText('liquid water into vapor')
     await page.getByRole('button', { name: 'Show original' }).click()
     await page.getByRole('button', { name: 'Text', exact: true }).click()

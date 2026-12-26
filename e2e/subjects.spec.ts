@@ -9,7 +9,7 @@ test('add, edit, delete and undo a subject', async ({ page }) => {
   await page.getByRole('radio', { name: 'Pink' }).check()
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByRole('heading', { name: 'Marine Biology' })).toBeVisible()
-  await expect(page.locator('.banner')).toHaveClass(/pink/)
+  await expect(page.locator('header.banner')).toHaveClass(/pink/)
 
   await page.getByRole('button', { name: 'Edit' }).click()
   await page.getByRole('button', { name: 'Delete subject' }).click()
@@ -26,9 +26,9 @@ test('any colour, any icon and your own picture', async ({ page }) => {
   await page.getByLabel('Find an icon').fill('guitar')
   await page.getByRole('radio', { name: 'Guitar' }).check()
   await page.getByRole('button', { name: 'Save' }).click()
-  await expect(page.locator('.banner')).toHaveCSS('background-color', 'rgb(18, 52, 86)')
-  await expect(page.locator('.banner h1')).toHaveCSS('color', 'rgb(255, 255, 255)')
-  await expect(page.locator('.banner img')).toHaveAttribute('src', /guitar/)
+  await expect(page.locator('header.banner')).toHaveCSS('background-color', 'rgb(18, 52, 86)')
+  await expect(page.locator('header.banner h1')).toHaveCSS('color', 'rgb(255, 255, 255)')
+  await expect(page.locator('header.banner img')).toHaveAttribute('src', /guitar/)
 
   await page.getByRole('button', { name: 'Edit' }).click()
   await page.getByLabel('Upload a picture').setInputFiles({ name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('no') })
@@ -44,8 +44,8 @@ test('any colour, any icon and your own picture', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Remove it' })).toBeVisible()
   await page.getByRole('button', { name: 'Save' }).click()
   await page.reload()
-  await expect(page.locator('.banner img')).toHaveAttribute('src', /^data:image\/jpeg/)
-  expect(await page.locator('.banner img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(360)
+  await expect(page.locator('header.banner img')).toHaveAttribute('src', /^data:image\/jpeg/)
+  expect(await page.locator('header.banner img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(360)
 })
 
 test('refuses a repeated name and says why', async ({ page }) => {
