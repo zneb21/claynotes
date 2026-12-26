@@ -1,7 +1,8 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
+import type { ManifestTransform } from 'workbox-build'
 
 /** Fonts and decoders for PDFs, and the text recognition for scans, served from this site so they work offline. */
 const pdfAssets = ['standard_fonts', 'wasm'].flatMap((dir) =>
@@ -15,6 +16,38 @@ const assets = [
   { path: 'ocr/tesseract-core-simd-lstm.wasm.js', file: 'node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js' },
   ...['eng', 'fil'].map((l) => ({ path: `ocr/${l}.traineddata.gz`, file: `node_modules/@tesseract.js-data/${l}/4.0.0_best_int/${l}.traineddata.gz` })),
 ]
+
+/**
+ * Workbox saves the app one file at a time, which took a minute on a first visit. This script runs beside it and
+ * fills the same cache eight files at a time, so Workbox finds them there. Anything it misses, Workbox still gets.
+ */
+const warmUp: ManifestTransform = (manifest) => {
+  const files = manifest.map(({ url, revision }) => [url, revision])
+  writeFileSync(
+    'dist/warm.js',
+    `const files = ${JSON.stringify(files)}
+async function warm() {
+  const cache = await caches.open('workbox-precache-v2-' + registration.scope)
+  const next = async () => {
+    for (let file = files.shift(); file; file = files.shift()) {
+      const [path, revision] = file
+      const url = new URL(path, registration.scope)
+      const key = new URL(url)
+      if (revision) key.searchParams.set('__WB_REVISION__', revision)
+      try {
+        if (await cache.match(key)) continue
+        const response = await fetch(url, { cache: revision ? 'reload' : 'default', credentials: 'same-origin' })
+        if (response.ok && !response.redirected) await cache.put(key, response)
+      } catch {}
+    }
+  }
+  await Promise.all(Array.from({ length: 8 }, next))
+}
+addEventListener('install', (event) => event.waitUntil(warm()))
+`,
+  )
+  return { manifest, warnings: [] }
+}
 
 export default defineConfig({
   base: '/claynotes/',
@@ -56,6 +89,8 @@ export default defineConfig({
         // Fonts ship many alphabets. Only the Latin ones, which cover English and Filipino, are needed offline.
         globPatterns: ['**/*.{js,mjs,css,html,png,svg,webp}', '**/*-latin-*.woff2', 'pdf/**/*', 'ocr/**/*'],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
+        importScripts: ['warm.js'],
+        manifestTransforms: [warmUp],
         // The transcription runtime is large, so it is stored on first use.
         runtimeCaching: [
           {
