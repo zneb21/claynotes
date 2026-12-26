@@ -10,3 +10,4 @@ test-results/
 # study material never belongs in the repo
 /study-files/
 *.studypack
+claynotes-*.zip

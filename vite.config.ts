@@ -1,6 +1,14 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
+
+/** Fonts and decoders that some PDFs need, served from this site so they work offline. */
+const pdfAssets = ['standard_fonts', 'wasm'].flatMap((dir) =>
+  readdirSync(`node_modules/pdfjs-dist/${dir}`)
+    .filter((f) => !/LICENSE|\.(js|mjs)$/.test(f))
+    .map((f) => ({ path: `pdf/${dir}/${f}`, file: `node_modules/pdfjs-dist/${dir}/${f}` })),
+)
 
 export default defineConfig({
   base: '/claynotes/',
@@ -8,6 +16,19 @@ export default defineConfig({
   build: { target: 'es2023', chunkSizeWarningLimit: 8000, rolldownOptions: { input: ['index.html', 'device-test.html'] } },
   plugins: [
     react(),
+    {
+      name: 'pdf-assets',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const asset = pdfAssets.find((a) => req.url?.endsWith(a.path))
+          if (asset) res.end(readFileSync(asset.file))
+          else next()
+        })
+      },
+      generateBundle() {
+        for (const a of pdfAssets) this.emitFile({ type: 'asset', fileName: a.path, source: readFileSync(a.file) })
+      },
+    },
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
@@ -25,7 +46,7 @@ export default defineConfig({
       },
       workbox: {
         // Fonts ship many alphabets. Only the Latin ones, which cover English and Filipino, are needed offline.
-        globPatterns: ['**/*.{js,mjs,css,html,png,svg,webp}', '**/*-latin-*.woff2'],
+        globPatterns: ['**/*.{js,mjs,css,html,png,svg,webp}', '**/*-latin-*.woff2', 'pdf/**/*'],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         // The transcription runtime is large, so it is stored on first use.
         runtimeCaching: [
