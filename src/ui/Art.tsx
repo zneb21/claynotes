@@ -8,6 +8,8 @@ import plant from './handmade/plant.svg?raw'
 import scene from './handmade/scene.svg?raw'
 import clayCoins from './art/coins.webp'
 import clayComputer from './art/computer.webp'
+import faceNo from './art/face-no.webp'
+import faceYes from './art/face-yes.webp'
 import hero from './art/hero.webp'
 import clayPapers from './art/papers.webp'
 import clayPlant from './art/plant.webp'
@@ -36,4 +38,13 @@ export function HeroArt({ count }: { count: number }) {
 export function CheerArt() {
   if (useTheme() === 'clay') return <img className="art" src={results} alt="" width="680" height="900" />
   return <Drawn svg={cheer} />
+}
+
+export function FaceArt({ happy }: { happy: boolean }) {
+  if (useTheme() !== 'clay') return null
+  return (
+    <span className="face">
+      <img src={happy ? faceYes : faceNo} alt="" />
+    </span>
+  )
 }
