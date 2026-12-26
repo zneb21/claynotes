@@ -1,8 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
+import { keyPoints, readable } from '../../core/keyPoints'
 import type { Doc } from '../../data/db'
 import { getOriginal, listParts } from '../../data/documents'
 import { Icon } from '../../ui/Icon'
+import { Marked } from '../../ui/Marked'
+import { Points } from '../../ui/Points'
 import { PictureCards } from '../cards/PictureCards'
 import { clock, unitName } from './labels'
 
@@ -135,8 +138,43 @@ function capture(root: HTMLElement) {
   return canvas.toDataURL('image/jpeg', 0.88)
 }
 
+/** The words of one part: the key points first, and everything else on request. */
+function Words({ text, full, setFull }: { text: string; full: boolean; setFull: (full: boolean) => void }) {
+  const points = keyPoints(text)
+  const { list, pieces } = readable(text)
+  const terms = points.map((p) => p.term).filter(Boolean)
+  const short = points.length > 0 && !full
+  return (
+    <>
+      {points.length > 0 && (
+        <div className="seg view-seg" role="group" aria-label="How much to read">
+          <button aria-pressed={!full} onClick={() => setFull(false)}>
+            Key points
+          </button>
+          <button aria-pressed={full} onClick={() => setFull(true)}>
+            Full text
+          </button>
+        </div>
+      )}
+      {short ? (
+        <Points points={points} />
+      ) : list ? (
+        <Points points={pieces.map((p) => ({ term: '', text: p }))} />
+      ) : (
+        pieces.map((piece, i) => (
+          <p key={i}>
+            <Marked text={piece} terms={terms} />
+          </p>
+        ))
+      )}
+    </>
+  )
+}
+
+type Props = { file: Doc; n: number; open: (n: number) => void; full: boolean; setFull: (full: boolean) => void }
+
 /** The original, one page, slide or section at a time. */
-export function Source({ file, n, open }: { file: Doc; n: number; open: (n: number) => void }) {
+export function Source({ file, n, open, full, setFull }: Props) {
   const parts = useLiveQuery(() => listParts(file.id), [file.id])
   const [asText, setAsText] = useState(file.kind !== 'pdf' && file.kind !== 'image')
   const [noPages, setNoPages] = useState(false)
@@ -173,7 +211,7 @@ export function Source({ file, n, open }: { file: Doc; n: number; open: (n: numb
       {text ? (
         <article className="paper">
           {part?.title && <h2>{part.title}</h2>}
-          {part?.text.split('\n').map((line, i) => <p key={i}>{line}</p>)}
+          {part?.text && <Words text={part.text} full={full} setFull={setFull} />}
           {part && !part.text && !part.title && <p className="hint">No text here.</p>}
           {file.kind === 'pptx' && <Pictures file={file} n={n} />}
         </article>

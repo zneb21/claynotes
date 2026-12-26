@@ -3,9 +3,12 @@ import { Fragment, useState } from 'react'
 import { quizScope } from '../../app/quizStart'
 import { go } from '../../app/route'
 import { canSpeak, speak, speaking } from '../../app/voice'
+import { keyPoints } from '../../core/keyPoints'
+import { sentences } from '../../core/text'
 import type { Doc, Note } from '../../data/db'
 import { listCards, listNotes } from '../../data/study'
 import { Marked } from '../../ui/Marked'
+import { Points } from '../../ui/Points'
 import { CardList } from '../cards/CardList'
 import { Piece } from '../../ui/Mascot'
 import { kindPieces, plural, unitName } from '../library/labels'
@@ -19,6 +22,7 @@ const lengths = [
 ] as const
 
 function Point({ note, open, toggle, file, show, edit }: { note: Note; open: boolean; toggle: () => void; file: Doc; show: (n: number) => void; edit: () => void }) {
+  const lines = sentences(note.answer)
   return (
     <li>
       <button className="q" aria-expanded={open} onClick={toggle}>
@@ -27,9 +31,13 @@ function Point({ note, open, toggle, file, show, edit }: { note: Note; open: boo
       </button>
       {open && (
         <div className="ans">
-          <p>
-            <Marked text={note.answer} terms={note.terms} />
-          </p>
+          {lines.length > 1 ? (
+            <Points points={lines.map((text) => ({ term: '', text }))} terms={note.terms} />
+          ) : (
+            <p>
+              <Marked text={note.answer} terms={note.terms} />
+            </p>
+          )}
           {note.part > 0 && (
             <button className="txt" onClick={() => show(note.part)}>
               {unitName(file.unit, note.part)}
@@ -56,6 +64,7 @@ export function Notes({ file, show }: { file: Doc; show: (n: number) => void }) 
   const talking = speaking.use()
   const allOpen = shown.length > 0 && shown.every((n) => open.includes(n.id))
   const topics = [...new Set(shown.map((n) => n.topic))]
+  const gist = keyPoints(file.overview, 3, 1)
 
   return (
     <article className="notes panel">
@@ -76,7 +85,13 @@ export function Notes({ file, show }: { file: Doc; show: (n: number) => void }) 
           </button>
         )}
       </div>
-      {file.overview && <p className="overview">{file.overview}</p>}
+      {gist.length ? (
+        <div className="overview">
+          <Points points={gist} />
+        </div>
+      ) : (
+        file.overview && <p className="overview">{file.overview}</p>
+      )}
       <WritingStatus file={file} />
       <div className="main-tools">
         <div className="seg main-seg" role="group" aria-label="Show">

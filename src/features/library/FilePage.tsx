@@ -17,6 +17,8 @@ export function FilePage({ id, part, asked }: { id: string; part: number; asked:
   const [page, setPage] = useState(part)
   // On narrow screens the original opens on request, so notes come first.
   const [showing, setShowing] = useState(asked)
+  // Someone sent here to check an exact place needs every word of it.
+  const [full, setFull] = useState(asked)
   if (file === undefined) return <section className="page" role="status" aria-label="Loading file" />
   if (!file)
     return (
@@ -32,7 +34,7 @@ export function FilePage({ id, part, asked }: { id: string; part: number; asked:
       <header className="file-top">
         <a className="back" href={`#/${home}`}>
           <Icon name="back" />
-          {subject?.name ?? 'Library'}
+          <span>{subject?.name ?? 'Library'}</span>
         </a>
         {file.status === 'ready' && (
           <button className="txt narrow" aria-expanded={showing} onClick={() => setShowing(!showing)}>
@@ -45,12 +47,13 @@ export function FilePage({ id, part, asked }: { id: string; part: number; asked:
       </header>
       {file.status === 'ready' ? (
         <div className="doc" data-showing={showing || undefined}>
-          <Source file={file} n={Math.max(1, Math.min(page, file.partCount))} open={setPage} />
+          <Source file={file} n={Math.max(1, Math.min(page, file.partCount))} open={setPage} full={full} setFull={setFull} />
           <Notes
             file={file}
             show={(n) => {
               setPage(n)
               setShowing(true)
+              setFull(true)
               document.querySelector('.source')?.scrollIntoView({ block: 'nearest' })
             }}
           />

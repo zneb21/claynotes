@@ -253,3 +253,16 @@
 @media(max-width:600px){.app .trail{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:6px 14px 8px}.app .trail li{flex:0 0 80px}.app .trail a{font-size:13.5px}
 .app .lesson{padding:22px 18px 20px}.app .lesson>.stage-say{padding-right:0;min-height:0}.app .lesson .stage-say :is(h1,.kick){padding-right:100px}.app .lesson .stage-say h1{min-height:74px}.app .lesson>.stage-say>.mascot{width:96px;top:-14px;bottom:auto;right:-4px}.app .lesson .stage-say>p:not(.kick){padding-right:0}.app .lesson .try{padding:16px}
 .app .bins button{padding:8px 12px;gap:10px}.app .kinds{gap:10px}}
+/* key points: a clay bead, the term, then a few words about it */
+.app .points{display:grid;gap:12px;font-size:18px;line-height:1.42}
+.app .points li{position:relative;padding-left:30px;overflow-wrap:anywhere;text-wrap:pretty}
+.app .points li::before{content:'';position:absolute;left:2px;top:.36em;width:15px;height:15px;border-radius:50% 46% 52% 48%;background:var(--tint);box-shadow:inset -2px -3px 4px #0003,inset 2px 2px 3px #fff8,0 2px 3px -1px #0004}
+.app .points b{display:block;font-size:19.5px;line-height:1.25;margin-bottom:2px}
+.app .paper .points{gap:0}
+.app .paper .points li{padding:13px 0 13px 32px}.app .paper .points li::before{top:calc(13px + .36em)}
+.app .paper .points li+li{border-top:1.5px solid var(--line)}
+.app .paper .view-seg{justify-self:start}
+.app .ans .points{padding-top:4px;gap:8px}
+.app .notes .note-head h1{font-size:clamp(26px,2.7vw,34px);line-height:1.1}
+.app .overview:has(.points){margin-top:20px}
+.app .file-top .back{min-width:0}.app .file-top .back svg{flex:none}.app .file-top .back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.app .file-top>:not(.back){flex:none}
