@@ -17,10 +17,8 @@ test('reads PDF, Word, PowerPoint and text, and sorts them', async ({ page }) =>
   ])
   await expect(page.getByRole('link', { name: 'Biology 1 file' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Economics 1 file' })).toBeVisible()
-  await expect(page.locator('.files li')).toHaveCount(2)
-
-  await page.getByRole('button', { name: 'Put in Computer Science' }).click()
   await expect(page.getByRole('link', { name: 'Computer Science 1 file' })).toBeVisible()
+  await expect(page.locator('.files li')).toHaveCount(1)
 
   await page.getByRole('link', { name: 'Biology 1 file' }).click()
   await page.getByRole('link', { name: 'Leaves' }).click()
@@ -46,6 +44,24 @@ test('a file added to a subject stays there, and moving can be undone', async ({
   await expect(page.getByText('No files yet')).toBeVisible()
   await page.getByRole('button', { name: 'Undo' }).click()
   await expect(page.getByRole('link', { name: 'Leaves' })).toBeVisible()
+})
+
+test('a subject made for you can be undone, and a file can move to a new subject', async ({ page }) => {
+  await page.goto('./')
+  await addFiles(page, [file('Systems.txt', computing)])
+  await expect(page.getByText('Made Computer Science for Systems')).toBeVisible()
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.getByRole('heading', { name: 'Unsorted' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Computer Science/ })).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Move Systems' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'New subject' }).click()
+  await page.getByLabel('Name').fill('Block 4')
+  await page.getByRole('button', { name: 'Add subject' }).click()
+  await page.getByRole('link', { name: 'Block 4 1 file' }).click()
+  await page.getByLabel('Files for Block 4').setInputFiles([file('Prices.txt', economics)])
+  await expect(page.locator('.files li')).toHaveCount(2)
+  await expect(page.locator('.about')).toContainText('2files')
 })
 
 test('explains files it cannot use', async ({ page }) => {
