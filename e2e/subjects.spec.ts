@@ -65,9 +65,9 @@ test('changing the order is remembered', async ({ page }) => {
   await page.goto('./#/library')
   await page.getByRole('button', { name: 'Change order' }).click()
   await page.getByRole('button', { name: 'Move Economics earlier' }).click()
-  await expect(page.locator('.subjects b')).toHaveText(['Economics', 'Biology'])
+  await expect(page.locator('.subjects a b')).toHaveText(['Economics', 'Biology'])
   await page.reload()
-  await expect(page.locator('.subjects b')).toHaveText(['Economics', 'Biology'])
+  await expect(page.locator('.subjects a b')).toHaveText(['Economics', 'Biology'])
 })
 
 test('switching theme is remembered and keeps subjects', async ({ page }) => {

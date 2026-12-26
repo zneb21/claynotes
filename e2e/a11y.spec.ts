@@ -4,6 +4,8 @@ import { expect, test } from '@playwright/test'
 for (const theme of ['clay', 'handmade', 'otter'])
   test(`every main screen passes the accessibility checks in the ${theme} theme`, async ({ page }) => {
     test.setTimeout(60_000)
+    // Without motion, so colours are measured once a screen has settled and not while it fades in.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.addInitScript((t) => localStorage.setItem('claynotes-theme', t), theme)
     const check = async (name: string) => {
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
@@ -22,7 +24,7 @@ for (const theme of ['clay', 'handmade', 'otter'])
     await page.getByRole('link', { name: /How memory works/ }).click()
     await page.locator('.q').first().click()
     await check('notes')
-    for (const [path, ready] of [['today', 'to go'], ['library', 'Sample: How learning works'], ['cards/due', 'Show answer'], ['quiz', 'Start quiz'], ['search', 'Finds words'], ['settings', 'Device test'], ['progress', 'Progress']] as const) {
+    for (const [path, ready] of [['today', 'to go'], ['library', 'Sample: How learning works'], ['cards', 'What do you want to review?'], ['cards/due', 'Show answer'], ['quiz', 'Start quiz'], ['search', 'Finds words'], ['settings', 'Device test'], ['progress', 'Progress']] as const) {
       await page.goto(`./#/${path}`)
       await expect(page.getByText(ready).last()).toBeVisible()
       await check(path)

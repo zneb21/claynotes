@@ -81,7 +81,7 @@ for (const [name, selector] of Object.entries(screens)) {
   }
   out[`show ${name}`] = mid(times)
 }
-await go('#/cards/due', '.flash')
+await go('#/cards/due', '.deck')
 await page.getByRole('button', { name: 'Show answer' }).waitFor()
 out['flip a card'] = await page.evaluate(
   () =>

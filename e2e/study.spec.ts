@@ -37,7 +37,7 @@ test('a practice quiz explains each answer and ends in a score with areas to imp
   await open(page)
   await page.getByRole('button', { name: 'Quiz me' }).click()
   await page.locator('.pills').getByText('5', { exact: true }).click()
-  for (const other of ['Fill in the blank', 'Identification', 'True or false']) await page.getByText(other).click()
+  for (const other of ['Fill in the blank', 'Identification', 'True or false']) await page.getByLabel(other).uncheck()
   await page.getByRole('button', { name: 'Start quiz' }).click()
   for (let i = 1; i <= 5; i++) {
     await expect(page.getByText(`Question ${i} of 5`)).toBeVisible()
@@ -58,8 +58,8 @@ test('exam mode is timed, waits until the end, and typed answers can be overrule
   await open(page)
   await page.getByRole('button', { name: 'Quiz me' }).click()
   await page.locator('.pills').getByText('5', { exact: true }).click()
-  for (const other of ['Fill in the blank', 'Multiple choice', 'True or false']) await page.getByText(other).click()
-  await page.getByText('Exam mode').click()
+  for (const other of ['Fill in the blank', 'Multiple choice', 'True or false']) await page.getByLabel(other).uncheck()
+  await page.getByRole('switch', { name: /Exam mode/ }).check()
   await page.getByRole('button', { name: 'Start quiz' }).click()
   await expect(page.getByRole('timer')).toHaveText(/^[45]:\d\d$/)
   await page.getByPlaceholder('Your answer').fill('my own wording')
@@ -86,9 +86,20 @@ test('flashcards can be added, deleted, undone and reviewed until done', async (
   await page.goto('./#/today')
   await expect(page.getByRole('heading', { name: '1 card to go' })).toBeVisible()
   await page.getByRole('link', { name: 'Start reviewing' }).click()
-  await page.getByRole('button', { name: 'Show answer' }).click()
-  await expect(page.getByText('Mitochondrion')).toBeVisible()
+  // You choose what to review, and can search for it.
+  await page.getByLabel('Find a subject or file').fill('nothing like this')
+  await expect(page.getByText('Nothing found')).toBeVisible()
+  await page.getByLabel('Find a subject or file').fill('scie')
+  await page.getByRole('link', { name: /^Science 1 card/ }).click()
+  // Tapping the card turns it over, and back again.
+  const card = page.locator('.deck .flip')
+  await card.click()
+  await expect(card).toHaveAttribute('data-open', 'true')
+  await expect(page.locator('.flash-back')).toHaveText('Mitochondrion')
+  await card.click()
+  await expect(card).not.toHaveAttribute('data-open')
   await page.getByRole('button', { name: 'Forgot' }).click()
+  await expect(page.locator('.bubble')).toBeVisible()
   await page.getByRole('button', { name: 'Show answer' }).click()
   await page.getByRole('button', { name: 'Good' }).click()
   await expect(page.getByRole('heading', { name: 'All caught up' })).toBeVisible()
@@ -97,7 +108,7 @@ test('flashcards can be added, deleted, undone and reviewed until done', async (
 test('a keyboard can answer, and an old library is reminded to back up', async ({ page }) => {
   await open(page)
   await page.getByRole('button', { name: 'Quiz me' }).click()
-  for (const other of ['Fill in the blank', 'Identification', 'True or false']) await page.getByText(other).click()
+  for (const other of ['Fill in the blank', 'Identification', 'True or false']) await page.getByLabel(other).uncheck()
   await page.getByRole('button', { name: 'Start quiz' }).click()
   await expect(page.locator('.choice')).toHaveCount(4)
   await page.keyboard.press('b')
@@ -107,4 +118,26 @@ test('a keyboard can answer, and an old library is reminded to back up', async (
   await page.reload()
   await page.getByRole('button', { name: 'Later' }).click()
   await expect(page.locator('.remind')).toHaveCount(0)
+})
+
+test('a quiz covers the subject you pick, and counts right answers in a row', async ({ page }) => {
+  await open(page)
+  await page.goto('./#/quiz')
+  await page.getByRole('button', { name: /^Science/ }).click()
+  await expect(page.locator('.begin')).toContainText('Science')
+  await page.locator('.pills').getByText('5', { exact: true }).click()
+  await page.getByRole('button', { name: 'Start quiz' }).click()
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.getByText(`Question ${i} of 5`)).toBeVisible()
+    const answer = await page.evaluate(() => {
+      const run = JSON.parse(localStorage.getItem('claynotes-quiz')!) as { at: number; questions: { answer: string }[] }
+      return run.questions[run.at]!.answer
+    })
+    if (await page.locator('.choice').count()) await page.locator('.choice').getByText(answer, { exact: true }).click()
+    else await page.getByPlaceholder('Your answer').fill(answer)
+    await page.getByRole('button', { name: 'I am sure' }).click()
+    if (i > 1) await expect(page.locator('.streak')).toHaveText(`${i} in a row`)
+    if (i === 3) await expect(page.locator('.feedback strong')).toContainText('Three in a row')
+    await page.getByRole('button', { name: 'Next' }).click()
+  }
 })
