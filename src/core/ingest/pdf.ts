@@ -13,7 +13,9 @@ export async function openPdf(blob: Blob) {
     return await pdfjs.getDocument({ data: await blob.arrayBuffer(), standardFontDataUrl: `${assets}standard_fonts/`, wasmUrl: `${assets}wasm/` }).promise
   } catch (e) {
     if (e instanceof Error && e.name === 'PasswordException') throw new ReadError('This PDF is password protected. Save an unprotected copy, then add it again.')
-    throw new ReadError('This PDF is damaged and could not be opened.')
+    if (e instanceof Error && e.name === 'InvalidPDFException') throw new ReadError('This PDF is damaged and could not be opened.')
+    // Anything else, such as the reader itself not loading, says nothing about the file.
+    throw e
   }
 }
 

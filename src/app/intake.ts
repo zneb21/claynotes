@@ -24,11 +24,13 @@ async function hashOf(blob: Blob) {
   return `${blob.size}-${[...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')}`
 }
 
+const UNSURE = 'Something went wrong while reading this file. Try again.'
+
 const friendly = (e: unknown) => {
   if (e instanceof ReadError) return e.message
   if (e instanceof Error && e.message === NEEDS_LISTENER) return NEEDS_LISTENER
   if (e instanceof Error && /quota/i.test(e.name + e.message)) return 'This device is out of space. Delete some files, then try again.'
-  return 'Something went wrong while reading this file. Try again.'
+  return UNSURE
 }
 
 export type Added = { added: Doc[]; problems: string[] }
@@ -97,7 +99,13 @@ async function savedParts(id: string): Promise<Saved> {
 
 /** Closing the app stops the reading half way. That is not a fault in the file, so it stays in the queue for next time. */
 let closing = false
-addEventListener('pagehide', () => (closing = true))
+/** Files that already had their second try. */
+const retried = new Set<string>()
+addEventListener('pagehide', () => {
+  closing = true
+  // A crash never gets here, so this does not count as one.
+  localStorage.removeItem(READING)
+})
 addEventListener('pageshow', (e) => {
   closing = false
   if (e.persisted) void runQueue()
@@ -126,7 +134,13 @@ async function readOne(doc: Doc) {
     improveNew(doc.id)
   } catch (e) {
     if (closing) return
-    if (!(e instanceof ReadError)) console.error(e)
+    if (friendly(e) === UNSURE) {
+      console.error(e)
+      // Safari stops loading before it says the app is closing, so wait to see if that is why. If not, try once more.
+      localStorage.removeItem(READING)
+      await new Promise((done) => setTimeout(done, 1500))
+      if (closing || !retried.has(doc.id)) return void retried.add(doc.id)
+    }
     await updateDocument(doc.id, { status: 'failed', error: friendly(e) })
   } finally {
     localStorage.removeItem(READING)
@@ -158,6 +172,7 @@ export async function retryRecordings() {
 }
 
 export async function retry(id: string) {
+  retried.delete(id)
   await updateDocument(id, { status: 'waiting', error: '' })
   void runQueue()
 }
