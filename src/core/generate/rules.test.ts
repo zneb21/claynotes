@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest'
 import { biology, computing, economics } from '../../../tests/fixtures'
 import { normalize } from './checks'
-import { define, findTopics, writeWithRules } from './rules'
+import { define } from './define'
+import { findTopics, writeWithRules } from './rules'
 
 const parts = [biology, economics, computing].map((text, i) => ({ n: i + 1, title: ['Photosynthesis', 'Markets', 'Operating systems'][i]!, text }))
 const draft = writeWithRules(parts)

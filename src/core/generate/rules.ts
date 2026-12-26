@@ -1,5 +1,6 @@
 import { contentWords, isStop, seeded, sentences, shuffle, stem, words } from '../text'
 import { checkQuestion, normalize } from './checks'
+import { define, general, vague, type Definition } from './define'
 import type { Draft, DraftNote, DraftItem, SourcePart } from './types'
 
 /**
@@ -16,8 +17,6 @@ const isFilipino = (text: string) => (text.match(filipino)?.length ?? 0) > words
 
 const cleanTitle = (t: string) => t.replace(/\s*\((cont(inued|\.|'d)?|\d+(\s*(of|\/)\s*\d+)?)\)\s*$/i, '').replace(/^\d+(\.\d+)*[.)]?\s+/, '').trim()
 
-/** Words so general that asking for them teaches nothing. */
-const general = new Set('process part thing number amount type kind way time example form stage step person people group area place set case fact idea result use problem course day week year unit work level side end line point name word order bagay paraan uri bahagi'.split(' '))
 const beforeNoun = /^(the|an?|of|each|every|this|these|into|from|in|by|with|between|called|its|their|ang|mga|ng|sa)$/i
 
 /**
@@ -85,34 +84,6 @@ export function findTopics(parts: SourcePart[]): Topic[] {
     used.add(name.toLowerCase())
     return { ...t, name }
   })
-}
-
-const vague = /^(it|its|this|that|these|those|they|there|here|he|she|we|you|i|one|some|many|most|each|both|which|what|who|when|where|if|as|ito|iyon|sila|siya|another|the (first|second|third|last|rest|other|process|result|reason|following|main|same))\b/i
-const T = "[\\p{L}\\p{N}][\\p{L}\\p{N}'’()/-]*(?: [\\p{L}\\p{N}(][\\p{L}\\p{N}'’()/-]*){0,4}?"
-const article = '((?:the|an?|ang(?: mga)?)\\s+)?'
-/** Each gives the article, the term and the meaning, in the order listed. */
-const patterns: [RegExp, 'term' | 'meaning'][] = [
-  [new RegExp(`^(.{12,}?),? (?:is|are) (?:also |often |usually )?(?:called|known as|termed) ${article}(${T})[.]?$`, 'iu'), 'meaning'],
-  [new RegExp(`^(.{12,}?),? (?:(?:in|through|by|with|from|into) )?an? (?:process|problem|state|condition|method|technique|system|structure) (?:called|known as) ${article}(${T})[.]?$`, 'iu'), 'meaning'],
-  [new RegExp(`^${article}(${T}) (?:is|are) (?:defined as |the term for )?((?:an?|the|any|when|how|one of|made|used|small|large|usually)\\b.{10,})$`, 'iu'), 'term'],
-  [new RegExp(`^${article}(${T}) (?:refers? to|means?|describes?|consists? of|happens when|occurs when) (.{10,})$`, 'iu'), 'term'],
-  [new RegExp(`^(ang (?:mga )?)(${T}) ay (.{12,})$`, 'iu'), 'term'],
-  [new RegExp(`^()(${T})\\s*(?::|\\s[–—-])\\s+(.{12,})$`, 'u'), 'term'],
-]
-type Definition = { term: string; article: string; meaning: string }
-
-export function define(sentence: string): Definition | null {
-  for (const [pattern, first] of patterns) {
-    const m = sentence.match(pattern)
-    if (!m) continue
-    const [before = '', term, rest] = (first === 'term' ? [m[1], m[2], m[3]] : [m[2], m[3], m[1]]).map((x) => x?.trim() ?? '') as [string, string, string]
-    // The main idea ends where the sentence starts adding another one.
-    const meaning = rest.replace(/^(\S+) also /, '$1 ').replace(/^(.{20,}?), (?:and|but) .*$/, '$1').replace(/[.;,]$/, '')
-    if (vague.test(term) || general.has(stem(term.toLowerCase())) && first === 'meaning' || contentWords(term).length === 0 || words(term).length > 5) continue
-    if (first === 'meaning' && (vague.test(meaning) || /\b(called|known as|it|them)\b/i.test(meaning))) continue
-    return { term, article: before.toLowerCase(), meaning }
-  }
-  return null
 }
 
 /** One sentence can define two things: "X is called A, and Y is called B." */
