@@ -43,6 +43,8 @@ test('any colour, any icon and your own picture', async ({ page }) => {
   await page.getByLabel('Upload a picture').setInputFiles({ name: 'mine.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') })
   await expect(page.getByRole('button', { name: 'Remove it' })).toBeVisible()
   await page.getByRole('button', { name: 'Save' }).click()
+  // The dialog closes once the picture is stored.
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.reload()
   await expect(page.locator('header.banner img')).toHaveAttribute('src', /^data:image\/jpeg/)
   expect(await page.locator('header.banner img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(360)
