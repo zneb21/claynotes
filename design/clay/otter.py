@@ -122,8 +122,8 @@ def otter(mood='calm', arms=(), turn=0, tilt=0, nod=0, tail=None, feet='stand', 
     if feet == 'stand':
         for s in (-1, 1):
             clay([ball((s * .37, -.3, .13), (.25, .36, .14))] + [ball((s * .37 + (k - 1) * .135, -.62, .115), (.08, .1, .085)) for k in range(3)], mat(PAW, .66, .55), .02, .02, 4)
-    elif feet == 'up':  # lying back, soles showing
-        for s in (-1, 1):
+    elif feet in ('up', 'one'):  # lying back, soles showing. In the pond the other foot is under water
+        for s in (-1, 1)[:1 if feet == 'one' else 2]:
             clay(tube([(s * .42, -.35, .5), (s * .5, -.75, .42)], .23, .19), mat(FUR, .66, .55), .024, .02, 5)
             clay([ball((s * .52, -.95, .52), (.19, .14, .27))] + [ball((s * .52 + (k - 1) * .115, -.98, .78), (.068, .075, .085)) for k in range(3)], mat(PAW, .66, .55), .018, .015, 4)
     for a in arms:
@@ -207,7 +207,7 @@ def otter_hero():
     rocks(2.36, 34, skip=((4.35, 5.3),))
     rings((-.05, -.25), 1.55, 1.9)
     place((-.72, .1, -.62), -.62, .84, 1.22)
-    otter('calm', FLOAT, .5, -.5, .06, None, 'up')
+    otter('calm', FLOAT, .5, -.5, .06, None, 'one')
     clay([ball((0, -1.0, 1.16), (.2, .17, .19)), ball((.05, -1.0, 1.24), (.15, .14, .13))], mat('9DBBD3', .45, .5), .018, .02, 4)
     place((0, 0, 0))
     clay(tube([(-1.1, -.1, -.15), (-1.55, -.2, .1), (-1.8, -.25, .5), (-1.72, -.3, .95)], .24, .12), mat(FUR, .66, .55), .028, .03, 6)
@@ -228,7 +228,7 @@ def otter_hero():
 
 @shot
 def otter_desk():
-    """For Paper and clay: hugging a pencil beside its papers."""
+    """For Handmade: hugging a pencil beside its papers."""
     place((1.75, .5, 0), -.3, 0, .82)
     pile()
     place((0, 0, 0))
