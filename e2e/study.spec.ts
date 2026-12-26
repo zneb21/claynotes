@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './test'
 import { biology, computing, economics, pdf } from '../tests/fixtures'
 import { addFiles, addSubject, file } from './helpers'
 

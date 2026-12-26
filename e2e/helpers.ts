@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test'
+import { expect, type Page } from './test'
 
 export async function addSubject(page: Page, name: string) {
   await page.getByRole('button', { name: 'Add', exact: true }).click()

@@ -8,6 +8,8 @@ const { runnerImport } = await import('vite')
 const { module: fx } = await runnerImport(new URL('../tests/fixtures.ts', import.meta.url).pathname.replace(/^\/(\w:)/, '$1'))
 const browser = await chromium.launch(process.env.CHANNEL ? { channel: process.env.CHANNEL } : {})
 const context = await browser.newContext({ viewport: { width: 1180, height: 820 }, deviceScaleFactor: 2 })
+// The welcome screen waits for a tap, so it is left out of the timings.
+await context.addInitScript(() => location.origin !== 'null' && sessionStorage.setItem('claynotes-welcomed', 'yes'))
 const page = await context.newPage()
 const out = {}
 const mid = (list) => Math.round([...list].sort((a, b) => a - b)[Math.floor(list.length / 2)])

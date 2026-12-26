@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, test } from './test'
 
 for (const [theme, mode] of [['otter', 'light'], ['otter', 'dark'], ['handmade', 'light'], ['handmade', 'dark']])
   test(`every main screen passes the accessibility checks in ${theme} ${mode}`, async ({ page }) => {

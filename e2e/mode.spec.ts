@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './test'
 
 test('the app starts light, can follow the device or stay dark, and remembers it', async ({ page }) => {
   const mode = () => page.evaluate(() => document.documentElement.dataset.mode)

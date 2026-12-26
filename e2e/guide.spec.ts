@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './test'
 
 test('the guide teaches each step by letting you try it, and saves nothing', async ({ page }) => {
   await page.goto('./#/settings')

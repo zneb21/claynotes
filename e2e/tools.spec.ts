@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './test'
 
 const sizes = [['otter', 1180, 820], ['otter', 820, 1180], ['handmade', 820, 1180], ['handmade', 390, 844]] as const
 

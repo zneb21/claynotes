@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './test'
 
 const card = (page: Page) => page.getByRole('dialog', { name: 'Guided tour' })
 const says = (page: Page, title: string) => expect(card(page).getByRole('heading', { name: title })).toBeVisible()

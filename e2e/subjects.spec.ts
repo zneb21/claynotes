@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './test'
 import { addSubject as add } from './helpers'
 
 test('add, edit, delete and undo a subject', async ({ page }) => {
