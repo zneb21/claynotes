@@ -1,6 +1,7 @@
 """Presses flat icons into thick clay pieces for subject pictures, using the tools in clay.py.
 
 blender -b --factory-startup -P design/clay/icons.py -- <out dir> <name,name|all> [scale]
+blender -b --factory-startup -P design/clay/icons.py -- <out dir> ui   (plain white, the app tints them)
 Shapes: Phosphor Icons (MIT, see icons/LICENSE).
 """
 import os
@@ -32,6 +33,12 @@ PIECES = {
 }
 
 
+# Icons inside the app. They are one plain clay, so a theme can give them all the same colour.
+UI = '''house book-open cards chart-bar gear target puzzle-piece books folder-simple star graduation-cap palette backpack cloud
+heartbeat robot microphone key brain leaf first-aid-kit fire trophy medal notebook newspaper chart-pie-slice pencil camera headphones
+film-slate scales lightbulb question hand-tap'''.split()
+
+
 def backing(made):
     """A thinner second colour behind every cut-out: the same outlines without their holes."""
     out = []
@@ -52,7 +59,7 @@ def backing(made):
     return out
 
 
-def icon(name, h):
+def icon(name, h, ui=False):
     fresh()
     before = set(bpy.data.objects)
     bpy.ops.import_curve.svg(filepath=os.path.join(here, 'icons', f'{name}.svg'))
@@ -73,15 +80,18 @@ def icon(name, h):
         plain = name in ('game-controller', 'planet', 'soccer-ball', 'test-tube', 'tree')
         o.data.extrude, o.data.bevel_depth, o.data.bevel_resolution, o.data.offset = (.21, 0, 0, 0) if plain else (.17, .06, 4, -.035)
     back = backing(made)
-    pieces = [clay(made, mat(h, .6), .022, .035, 5)]
+    pieces = [clay(made, mat(h, .6, .5 if ui else 1), .022, .02 if ui else .035, 5)]
     if back:
-        pieces.append(clay(back, mat('4A4658' if h == CREAMY else 'FBF3DF', .6), .03, .02, 5))
+        pieces.append(clay(back, mat('B9B2AE' if ui else '4A4658' if h == CREAMY else 'FBF3DF', .6), .03, .02, 5))
     for o in pieces:
-        o.matrix_world = Matrix.Translation((0, 0, 1.2)) @ Matrix.Rotation(math.radians(17), 4, 'Z') @ Matrix.Rotation(math.radians(84), 4, 'X') @ o.matrix_world
+        o.matrix_world = Matrix.Translation((0, 0, 1.2)) @ Matrix.Rotation(math.radians(9 if ui else 17), 4, 'Z') @ Matrix.Rotation(math.radians(84), 4, 'X') @ o.matrix_world
     lights()
     shoot(name, 260, 260, (0, -11, 3.4), (0, 0, 1.2), ortho=2.75, alpha=True, samples=64)
 
 
+if wanted == 'ui':
+    for n in UI:
+        icon(n, 'F6F3F0', True)
 for h, names in PIECES.items():
     for n in names.split():
         if wanted == 'all' or n in wanted.split(','):
