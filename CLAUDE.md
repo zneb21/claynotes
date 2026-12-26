@@ -14,7 +14,7 @@ Offline study app: files in, notes, quizzes and flashcards out. Full plan: `docs
 
 ## Commands
 
-`pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`
+`pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e` (set `CHANNEL=msedge` on Windows to use installed Edge)
 
 TypeScript stays below 6.1 until typescript-eslint supports newer versions.
 
@@ -24,5 +24,5 @@ TypeScript stays below 6.1 until typescript-eslint supports newer versions.
 - Never make one catch-all commit. Check `git status` and `git diff`, then group changes into small logical commits.
 - Conventional Commits with concise, natural descriptions.
 - No Co-Authored-By trailers, emojis, AI attributions or mentions of Claude in commits or PRs.
-- Before merging, run lint, typecheck, test and build. Fix failures on the task branch.
+- Before merging, run lint, typecheck, test, build and test:e2e. Fix failures on the task branch.
 - Then switch to `main`, pull, merge the branch, delete it locally, and push `main`.

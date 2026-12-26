@@ -1,0 +1,16 @@
+import { defineConfig } from '@playwright/test'
+
+// Set SITE_URL to test the published site. CHANNEL=msedge uses an installed browser.
+const site = process.env.SITE_URL
+
+export default defineConfig({
+  testDir: 'e2e',
+  use: {
+    baseURL: site ?? 'http://localhost:4174/claynotes/',
+    channel: process.env.CHANNEL,
+    viewport: { width: 820, height: 1180 },
+  },
+  webServer: site
+    ? undefined
+    : { command: 'pnpm build && pnpm preview --port 4174 --strictPort', url: 'http://localhost:4174/claynotes/' },
+})
