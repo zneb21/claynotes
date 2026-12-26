@@ -78,7 +78,7 @@
 .A .shelf{grid-template-columns:repeat(3,1fr)}.A .shelf h2{grid-column:1/-1;max-width:none}
 .A .doc{grid-template-columns:1fr}.A .slide svg{max-height:210px}
 }
-@media(max-width:600px){.A .shelf,.A .choices{grid-template-columns:1fr}.A .say h1{font-size:44px}.A .ask{grid-template-columns:1fr 100px}.A .ask h1{font-size:32px}.A nav button{min-width:54px}.A nav{padding:8px;gap:2px}.A nav .plus{min-width:60px;height:60px}.A [data-feedback]{flex-direction:column;align-items:start}.A .choice{min-height:80px}.A .page{padding:24px}.A .scr{padding-inline:18px}.A .beads{gap:2px}}
+@media(max-width:600px){.A .shelf,.A .choices{grid-template-columns:1fr}.A .say h1{font-size:44px}.A .ask{grid-template-columns:1fr 100px}.A .ask h1{font-size:32px}.A nav button{min-width:50px;font-size:12.5px;padding-inline:2px}.A nav{padding:8px 12px;gap:0;width:calc(100vw - 20px);justify-content:space-between}.A nav .plus{min-width:60px;height:60px}.A [data-feedback]{flex-direction:column;align-items:start}.A .choice{min-height:80px}.A .page{padding:24px}.A .scr{padding-inline:18px}.A .beads{gap:2px}}
 
 .A .dab{overflow:visible}
 @media(min-width:901px){.A .quiz{align-content:center;padding-top:20px;gap:26px}.A .quiz .choice{min-height:128px;font-size:24px}}

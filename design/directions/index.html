@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Claynotes design directions</title>
-<meta name="claude:search" content="Four visual directions for Claynotes, an offline iPad study app. Switch between Handmade, Glazed, Strata and Paper and clay looks and see the Today, Document and Quiz screens of each. Clay mockups with working quiz answers and sample biology content.">
+<meta name="claude:search" content="The two themes of Claynotes, an offline iPad study app. Switch between Handmade and Paper and clay and see the Today, Document and Quiz screens of each. Clay mockups with working quiz answers and sample biology content.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@500;600;700&family=Kalam:wght@400;700&family=Familjen+Grotesk:wght@500;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:wdth,wght@75..100,700..800&family=DM+Sans:wght@500;600;700&family=Kalam:wght@400;700&family=Familjen+Grotesk:wght@500;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@600;700;800&display=swap">
 <style>*{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{color:#2e2a3b;background:#f7ffe0;display:grid;grid-template-rows:auto minmax(0,1fr);-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -21,6 +21,11 @@ svg{display:block;max-width:100%}
 .defs{position:absolute;width:0;height:0}
 .num{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.look{border:0;border-radius:28px;padding:26px 28px 24px;width:min(720px,calc(100vw - 32px));background:#fffef6;color:#2e2a3b;font:600 18px/1.3 system-ui,sans-serif}
+.look::backdrop{background:#2e2a3b99}.look h2{font-size:26px;margin-bottom:16px}.look div{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.look [data-dir-to]{text-align:center;padding-bottom:4px}.look img{width:100%;height:auto;border-radius:16px;margin-bottom:10px;outline:2px solid #d9dcc6}
+.look [aria-pressed=true]{font-weight:800}.look [aria-pressed=true] img{outline:4px solid #9c3d5c;outline-offset:3px}
+.look .done{display:block;margin:18px 0 0 auto;min-height:48px;padding:0 26px;border-radius:16px;background:#9c3d5c;color:#fff;font-weight:700}
 
 .A{--ink:#2e2a3b;--deep:#9c3d5c;background:#9ed3dc;font:700 17px/1.5 Nunito,system-ui,sans-serif;color:var(--ink)}
 .A h1,.A h2,.A .big{font-family:'Bagel Fat One',Nunito,sans-serif;font-weight:400;line-height:1.04;text-wrap:balance}
@@ -102,239 +107,96 @@ svg{display:block;max-width:100%}
 .A .shelf{grid-template-columns:repeat(3,1fr)}.A .shelf h2{grid-column:1/-1;max-width:none}
 .A .doc{grid-template-columns:1fr}.A .slide svg{max-height:210px}
 }
-@media(max-width:600px){.A .shelf,.A .choices{grid-template-columns:1fr}.A .say h1{font-size:44px}.A .ask{grid-template-columns:1fr 100px}.A .ask h1{font-size:32px}.A nav button{min-width:54px}.A nav{padding:8px;gap:2px}.A nav .plus{min-width:60px;height:60px}.A [data-feedback]{flex-direction:column;align-items:start}.A .choice{min-height:80px}.A .page{padding:24px}.A .scr{padding-inline:18px}.A .beads{gap:2px}}
+@media(max-width:600px){.A .shelf,.A .choices{grid-template-columns:1fr}.A .say h1{font-size:44px}.A .ask{grid-template-columns:1fr 100px}.A .ask h1{font-size:32px}.A nav button{min-width:50px;font-size:12.5px;padding-inline:2px}.A nav{padding:8px 12px;gap:0;width:calc(100vw - 20px);justify-content:space-between}.A nav .plus{min-width:60px;height:60px}.A [data-feedback]{flex-direction:column;align-items:start}.A .choice{min-height:80px}.A .page{padding:24px}.A .scr{padding-inline:18px}.A .beads{gap:2px}}
 
 .A .dab{overflow:visible}
 @media(min-width:901px){.A .quiz{align-content:center;padding-top:20px;gap:26px}.A .quiz .choice{min-height:128px;font-size:24px}}
 @media(max-width:900px){.A .bar .go{order:2}.A .bar .seg{order:3;flex:1 1 100%!important}.A .seg button{flex:1;text-align:center}}
 @media(min-width:901px){.A .quiz{gap:20px;padding-bottom:124px}.A .quiz .choice{min-height:120px}}
 
-.B{--ink:#2e2a3b;--deep:#9c3d5c;font:700 17px/1.5 'M PLUS Rounded 1c',system-ui,sans-serif;color:var(--ink);background:#f7ffe0 radial-gradient(#d3ebd6 2.2px,#0000 2.8px) 0 0/26px 26px;padding-left:124px}
-.B h1,.B h2{font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
-.B .gl{position:relative;background:var(--c,#fff);border-radius:var(--r,34px);box-shadow:inset 0 -12px 16px -6px color-mix(in srgb,var(--c,#fff) 60%,#7a3b63),inset 0 5px 5px #fffc,inset 0 0 0 1.5px #fff8,0 12px 20px -6px #7a3b6359}
-.B .shine::after{content:'';position:absolute;left:22px;top:9px;width:min(38%,110px);height:9px;border-radius:9px;background:#fffb;pointer-events:none}
-.B button{transition:translate .16s cubic-bezier(.2,.9,.3,1),box-shadow .16s}
-.B button.gl:active,.B .choice:active{translate:0 6px;box-shadow:inset 0 5px 10px #7a3b6366,0 2px 4px #7a3b6340}
-.B .go{--c:var(--deep);background:var(--c);color:#fff;font-weight:800;font-size:20px;min-height:62px;padding:0 32px;border-radius:32px;position:relative;box-shadow:inset 0 -10px 14px -5px #5c1c39,inset 0 4px 5px #ffffff80,0 12px 18px -6px #7a3b6380}
-.B nav.gl{position:fixed;left:16px;top:72px;bottom:16px;width:94px;z-index:9;--c:#ae4768;--r:47px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 9px}
-.B nav button{width:76px;min-height:72px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:14px;font-weight:800;line-height:1.1;border-radius:28px;color:#fff}
-.B nav button:not(.plus){text-shadow:0 1px 2px #6d1f3d}
-.B nav svg{width:28px;height:28px}
-.B nav [aria-current]{background:#fff;color:var(--deep);text-shadow:none!important;box-shadow:inset 0 -7px 9px -4px #e6a4b8,0 6px 10px #6d1f3d59}
-.B nav .plus{--c:#f7ffe0;--r:50%;min-height:76px;color:var(--deep)}.B nav .plus svg{width:34px;height:34px}
-.B .scr{min-height:100%;padding:30px 32px 30px 20px;display:grid;gap:24px}
-.B .today{grid-template-rows:auto 1fr auto}
-.B .top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.B .top h1{font-size:46px}.B .top p{font-size:19px}
-.B .shelf{align-self:end;display:grid;grid-template-columns:1.5fr 1.08fr .9fr;gap:0 18px;align-items:end;padding:0 26px 0;position:relative}
-.B .shelf::after{content:'';position:absolute;inset:auto 0 70px;height:34px;border-radius:17px;background:#9ed3dc;box-shadow:inset 0 -9px 11px -4px #4f8f9c,inset 0 4px 4px #fffc,0 18px 22px -8px #2e2a3b45}
-.B .bowl{position:relative;z-index:1;display:grid;justify-items:center;text-align:center}
-.B .bowl svg{width:100%;height:auto;overflow:visible}
-.B .bowl span{height:86px;padding-top:26px;font-size:20px;font-weight:800;line-height:1.2}.B .bowl small{display:block;font-size:16px;font-weight:700}
-.B .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.B .tile{padding:24px 28px 26px;display:flex;align-items:center;gap:20px;width:100%}
-.B .tile b{font-size:21px;line-height:1.2;display:block}
-.B .dots{display:grid;grid-template-columns:repeat(6,17px);gap:6px;flex:none}
-.B .dots i{height:17px;border-radius:50%;background:#fff;box-shadow:inset 0 3px 4px #7a3b6366}.B .dots i.f{background:var(--deep);box-shadow:inset 0 3px 3px #ffffff73}
-.B .doc{grid-template:auto 1fr/minmax(0,1.25fr) minmax(0,.9fr)}
-.B .doc .top{grid-column:1/-1}.B .doc h1{font-size:34px}
-.B .page{padding:32px 36px;align-self:start}
-.B .page h2,.B .well h2{font-size:24px;margin-bottom:10px}
-.B .page>p{font-size:18.5px;line-height:1.65;font-weight:500;margin-bottom:26px}
-.B .pts li{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;font-size:18px;line-height:1.5;font-weight:500;padding:9px 0}
-.B .ref{--r:20px;width:62px;height:58px;text-align:center;font-weight:800;font-size:21px;line-height:1;--c:#9ed3dc}.B .ref small{font-size:13px;display:block}
-.B li:nth-child(2) .ref{--c:#fcb7c7}.B li:nth-child(3) .ref{--c:#f2d98c}
-.B .pts .more{display:none}.B[data-len=long] .pts .more{display:grid}.B[data-len=short] .opt{display:none}
-.B .well{align-self:start;background:#fcb7c7;border-radius:40px;padding:26px;box-shadow:inset 0 12px 18px #9c3d5c66,inset 0 -5px 6px #fffb}
-.B .pic{padding:18px;--r:26px;margin-bottom:14px}.B .pic svg{width:100%;height:auto}
-.B .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:16px}.B .thumbs button{height:56px;--r:18px;text-align:center;font-weight:800;font-size:18px}.B .thumbs .on{--c:var(--deep);color:#fff}
-.B .seg{display:flex;padding:6px;border-radius:30px;background:#cfe9e4;box-shadow:inset 0 6px 9px #3f7d8a73}
-.B .seg button{min-height:46px;padding:0 17px;border-radius:23px}
-.B .seg [aria-pressed=true]{background:#fff;box-shadow:inset 0 -6px 8px -3px #9ed3dc,0 4px 8px #3f7d8a59}
-.B .quiz{grid-template-rows:auto auto 1fr auto;gap:20px}
-.B .meter{display:flex;align-items:center;gap:18px;font-size:18px;white-space:nowrap}
-.B .tube{flex:1;height:34px;border-radius:17px;background:#fff;box-shadow:inset 0 7px 9px #7a3b6350,inset 0 -3px 3px #fff;padding:6px}
-.B .tube i{display:block;height:100%;width:calc(var(--done)/12*100%);border-radius:11px;background:#ca6180;box-shadow:inset 0 -5px 6px -2px var(--deep),inset 0 3px 3px #fffa;transition:width .5s cubic-bezier(.2,.9,.3,1)}
-.B .ask{--c:#9ed3dc;--r:44px;padding:34px 40px 38px;display:flex;align-items:center;gap:30px}
-.B .ask h1{font-size:40px;flex:1}.B .ask svg{width:150px;flex:none;margin:-60px 0 -32px;overflow:visible;align-self:end}
-.B .choices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.B .choice{--c:#fff;position:relative;background:var(--c);min-height:118px;border-radius:38px;padding:16px 28px;font-size:23px;font-weight:800;line-height:1.25;display:flex;align-items:center;gap:20px;box-shadow:inset 0 -14px 16px -6px color-mix(in srgb,var(--c) 62%,#7a3b63),inset 0 6px 5px #fffd,0 14px 20px -6px #7a3b6359}
-.B .choice i{font-style:normal;width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-content:center;background:#fcb7c7;box-shadow:inset 0 6px 8px #9c3d5c66,inset 0 -3px 3px #fffb}
-.B .choice.yes{--c:#a5dfae}.B .choice.yes i{background:#2f6b45;color:#fff}.B .choice.no{--c:#f0a3b5}.B .choice.no i{background:var(--deep);color:#fff}
-.B .choice:disabled{cursor:default}.B .quiz:not([data-state=ask]) .choice:not(.yes,.no){opacity:.62}
-.B [data-feedback]{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#f7ffe0;border-radius:24px}
-.B [data-feedback] strong{font-size:23px;font-weight:800}.B [data-feedback] .go{flex:none}
-@media(max-width:900px){.B{padding:0 0 118px}.B nav.gl{inset:auto 16px 16px;width:auto;flex-direction:row;padding:9px 16px}.B .scr{padding:28px}.B .today{align-content:space-between}.B .doc{grid-template-columns:1fr}.B .page{grid-row:2}.B .pic svg{max-height:220px}.B .choice{min-height:150px}}
-@media(max-width:600px){.B .choices,.B .two{grid-template-columns:1fr}.B .scr{padding:20px 16px}.B .choice{min-height:80px}.B nav.gl{padding:6px;inset:auto 8px 8px}.B nav button{width:62px}.B .top h1{font-size:34px}.B .shelf{padding:0;gap:6px}.B .bowl span{font-size:15px}.B .bowl small{font-size:14px}.B .ask{padding:24px}.B .ask h1{font-size:27px}.B .ask svg{width:80px}.B [data-feedback]{flex-direction:column;align-items:start}.B .page{padding:24px}.B .dots{grid-template-columns:repeat(4,17px)}}
-
-.B .top>*{position:relative}
-@media(min-width:901px){.B .shelf{padding:0 10px}.B .today{gap:14px}}
-@media(max-width:900px){.B .doc .go{order:2}.B .doc .seg{order:3;flex:1 1 100%}.B .seg button{flex:1;text-align:center}
-.B .shelf{grid-template-columns:1.2fr 1fr;gap:4px 0;padding:0;align-self:center}.B .shelf::after{display:none}
-.B .bowl::after{content:'';position:absolute;z-index:-1;inset:auto 0 70px;height:32px;background:#9ed3dc;box-shadow:inset 0 -9px 11px -4px #4f8f9c,inset 0 4px 4px #fffc,0 16px 18px -8px #2e2a3b45;border-radius:16px}
-.B .bowl:first-child{grid-column:1/-1}.B .bowl svg{width:80%}.B .bowl:first-child svg{width:56%}.B .bowl:nth-child(2)::after{border-radius:16px 0 0 16px}.B .bowl:nth-child(3)::after{border-radius:0 16px 16px 0}.B .bowl:nth-child(3) svg{width:78%}}
-@media(max-width:900px) and (min-width:601px){.B .bowl:first-child svg{width:45%}.B .bowl:nth-child(2) svg{width:66%}.B .bowl:nth-child(3) svg{width:60%}.B .today{gap:12px}}
-
-.C{--ink:#2e2a3b;--deep:#9c3d5c;--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C90 4 170 2 270 14S460 36 580 22 760 0 860 8s110 16 140 10V41H0z'/%3E%3C/svg%3E");--w2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 40' preserveAspectRatio='none'%3E%3Cpath d='M0 10C120 26 220 32 340 20S560 0 660 10 860 34 1000 16V41H0z'/%3E%3C/svg%3E");background:#9ed3dc;font:500 18px/1.5 'Familjen Grotesk',system-ui,sans-serif;color:var(--ink)}
-.C h1{font-weight:700;font-size:54px;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
-.C h2{font-weight:700;font-size:25px;line-height:1.15;letter-spacing:-.02em}
-.C .scr{min-height:100%;display:flex;flex-direction:column;padding-bottom:92px}
-.C .sky{display:flex;align-items:center;justify-content:space-between;gap:20px 26px;padding:40px 48px 62px;flex-wrap:wrap}
-.C .sky p{font-size:19px}.C .sky h1+p{margin-top:10px}
-.C .go{background:var(--ink);color:#fff;font-weight:700;font-size:20px;min-height:62px;padding:0 32px;border-radius:14px 18px 12px 20px;box-shadow:inset 0 3px 2px #ffffff40,inset 0 -5px 6px #0006,0 8px 14px #1c425040;transition:translate .16s cubic-bezier(.2,.9,.3,1)}
-.C .go:active{translate:0 4px}
-.C .stack{flex:1;display:flex;flex-direction:column}
-.C .layer,.C .choice{position:relative;background:var(--c);flex:var(--g,1) 1 0;min-height:74px;width:100%;padding:8px 48px 30px;display:flex;align-items:center;gap:30px;font-size:18px;line-height:1.35;filter:drop-shadow(0 -5px 5px #2e2a3b38);transition:translate .3s cubic-bezier(.2,.9,.3,1),flex-grow .45s cubic-bezier(.2,.9,.3,1)}
-.C .layer::before,.C .choice::before,.C .layer::after,.C .choice::after,.C .ground::before,.C .bed::before{content:'';position:absolute;inset:-29px 0 auto;height:30px;background:var(--c);-webkit-mask:var(--w) 0 0/100% 100%;mask:var(--w) 0 0/100% 100%;pointer-events:none}
-.C .layer::after,.C .choice::after{background:#fff;opacity:.75;-webkit-mask:var(--w) 0 0/100% 30px no-repeat,var(--w) 0 6px/100% 30px no-repeat;mask:var(--w) 0 0/100% 30px no-repeat,var(--w) 0 6px/100% 30px no-repeat;-webkit-mask-composite:xor;mask-composite:exclude}
-.C .layer:nth-child(2n)::before,.C .choice:nth-child(2n)::before{-webkit-mask-image:var(--w2);mask-image:var(--w2)}
-.C .layer:nth-child(2n)::after,.C .choice:nth-child(2n)::after{-webkit-mask-image:var(--w2),var(--w2);mask-image:var(--w2),var(--w2)}
-.C .layer b{font-size:62px;line-height:1;letter-spacing:-.05em;min-width:88px}
-.C .layer strong{display:block;font-size:26px;line-height:1.15;letter-spacing:-.02em}
-.C .layer:active{translate:12px 0}
-.C .later{flex-grow:3;color:#fff;background:var(--deep);--c:var(--deep)!important}.C .later b{font-size:42px}
-.C .bed{position:fixed;inset:auto 0 0;height:92px;z-index:9;background:var(--c);--c:var(--ink);color:#fff;display:flex;justify-content:center;gap:34px;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
-.C .bed::before{inset:-21px 0 auto;height:22px;-webkit-mask-image:var(--w2);mask-image:var(--w2)}
-.C .bed button{position:relative;min-width:84px;min-height:62px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:15px;font-weight:700;line-height:1.1;border-radius:14px}
-.C .bed svg{width:26px;height:26px}
-.C .bed [aria-current]{color:var(--ink);background:#f7ffe0}
-.C .bed .plus{background:#ca6180;min-width:66px;border-radius:16px 20px 14px 22px;box-shadow:inset 0 3px 2px #fff8,inset 0 -5px 6px #6d1f3d}.C .bed .plus svg{width:32px;height:32px}
-.C .doc h1{font-size:40px}.C .doc .sky{padding:26px 48px 50px}
-.C .bk{width:52px;height:52px;display:grid;place-content:center;margin:0 -8px 0 -12px}
-.C .seg{display:flex;gap:4px}.C .seg button{min-height:48px;padding:0 15px;border-radius:12px;font-weight:700}
-.C .seg [aria-pressed=true]{background:#f7ffe0;box-shadow:0 3px 7px #1c425040}
-.C .ground{flex:1;position:relative;--c:#f7ffe0;background:var(--c);display:grid;grid-template-columns:172px minmax(0,1fr) minmax(0,310px);gap:44px;padding:14px 48px 56px}
-.C .core{display:flex;flex-direction:column;margin-top:-34px;position:relative;z-index:1;border-radius:86px/24px;overflow:hidden;box-shadow:0 14px 20px #2e2a3b40;align-self:stretch;min-height:440px}
-.C .core::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#2e2a3b40,#fff7 26%,#fff0 50%,#2e2a3b4d)}
-.C .core button{background:var(--c);flex:1 1 0;padding:12px 16px;text-align:center;font-size:15px;line-height:1.25;border-radius:0 0 86px 86px/0 0 16px 16px;box-shadow:0 5px 5px #2e2a3b38;margin-bottom:-14px;padding-bottom:22px;position:relative}
-.C .core button:nth-child(1){z-index:4}.C .core button:nth-child(2){z-index:3}.C .core button:nth-child(3){z-index:2;min-height:74px;color:var(--ink)}
-.C .core button:last-child{margin:0}.C .core b{display:block;font-size:18px;line-height:1.15}
-.C .core .on b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
-.C .lead{font-size:22px;line-height:1.45;margin:10px 0 34px}
-.C .pts li{padding:16px 0;border-top:2px solid #2e2a3b26;display:flex;gap:20px;justify-content:space-between;align-items:center;line-height:1.45}
-.C .opt+.pts{margin-top:12px}
-.C .cite{flex:none;min-height:44px;font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-.C .pts .more{display:none}.C[data-len=long] .pts .more{display:flex}.C[data-len=short] .opt{display:none}
-.C figure{margin:0}.C figure svg{width:100%;height:auto;background:#fff;border-radius:12px 20px 14px 18px;padding:18px;box-shadow:0 10px 18px #2e2a3b33}
-.C figcaption{font-size:16px;margin-top:14px}.C figcaption b{display:block;font-size:19px}
-.C .quiz .sky{padding:26px 48px 56px}.C .quiz h1{font-size:50px;margin-top:6px;max-width:17em}
-.C .segs{display:flex;gap:5px;margin-bottom:22px}.C .segs i{flex:1;height:14px;border-radius:5px;background:#f7ffe08c;box-shadow:inset 0 2px 3px #1c425059;transition:background .3s}.C .segs i.on{background:var(--deep);box-shadow:inset 0 2px 2px #fff6}
-.C .choice{--c:#fcb7c7;font-size:27px;font-weight:700;letter-spacing:-.015em;padding-bottom:26px}
-.C .choice:nth-child(2){--c:#f7ffe0}.C .choice:nth-child(3){--c:#f2d98c}.C .choice:nth-child(4){--c:#e08fa6}
-.C .choice i{font-style:normal;width:48px;height:48px;flex:none;display:grid;place-content:center;border-radius:13px 16px 12px 17px;background:var(--ink);color:#fff;font-size:22px}
-.C .choice:active:enabled{translate:14px 0}.C .choice:disabled{cursor:default}
-.C .choice.yes{--c:#a5d9ab!important;flex-grow:1.9}.C .choice.yes i{background:#2f6b45}
-.C .choice.no{translate:34px 0;--c:var(--deep)!important;color:#fff}.C .choice.no i{background:#fff;color:var(--deep)}
-.C .quiz:not([data-state=ask]) .choice:not(.yes,.no) span{opacity:.66}.C .quiz .scr{overflow:clip}
-.C .quiz{overflow:clip}
-.C [data-feedback]:not(:empty){position:relative;z-index:2;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:26px;padding:22px 48px 34px}
-.C [data-feedback] strong{font-size:24px;letter-spacing:-.02em}.C [data-feedback] .go{background:#f7ffe0;color:var(--ink);flex:none}
-@media(max-width:900px){.C .sky,.C .doc .sky,.C .quiz .sky{padding-inline:32px}.C .layer,.C .choice{padding-inline:32px}.C .ground{grid-template-columns:150px minmax(0,1fr);gap:32px;padding-inline:32px}.C .core{grid-row:1/3}.C figure{grid-column:2}.C [data-feedback]:not(:empty){padding-inline:32px}}
-@media(max-width:600px){.C h1,.C .quiz h1{font-size:34px}.C .sky,.C .doc .sky,.C .quiz .sky{padding:22px 18px 46px}.C .layer,.C .choice{padding-inline:18px;gap:16px}.C .choice{font-size:20px}.C .bed{gap:2px}.C .bed button{min-width:60px}.C .ground{grid-template-columns:1fr;padding-inline:18px}.C .core{grid-row:auto}.C figure{grid-column:1}.C .pts li{flex-direction:column;align-items:start;gap:0}.C [data-feedback]:not(:empty){flex-direction:column;align-items:start;padding-inline:18px}}
-
-.C .sky{position:relative}.C .cdab{position:absolute;overflow:visible;width:150px;right:290px;bottom:-34px}
-.C .quiz .cdab{right:64px}
-.C .stack{position:relative;z-index:1}
-.C .layer,.C .choice{background:linear-gradient(180deg,#fff5,#fff0 26px,#fff0 62%,#5b1f3a2e) var(--c)}
-.C .layer::before,.C .choice::before{background:linear-gradient(#fff5,#fff5) var(--c)}
-.C .later{background:linear-gradient(180deg,#fff3,#fff0 26px,#fff0 60%,#2e2a3b59) var(--deep)}.C .later::before{background:linear-gradient(#fff3,#fff3) var(--deep)}
-.C .choice.no{color:#fff}
-.C .fos{position:absolute;right:48px;top:50%;translate:0 -58%;height:min(112%,270px);width:auto;overflow:visible;pointer-events:none}
-.C .core::after{z-index:5}
-.C .core::before{content:'';position:absolute;z-index:6;left:0;right:0;top:0;height:46px;border-radius:50%;background:#f8e6ae;box-shadow:inset 0 -3px 5px #a87a1c59}
-.C .core button:first-child{padding-top:56px;min-height:134px}
-.C figure svg{box-shadow:inset 0 -9px 10px -5px #2e2a3b30,0 10px 18px #2e2a3b33}
-@media(max-width:900px){.C .doc .go{order:2}.C .doc .seg{order:3;flex:1 1 100%;margin-bottom:6px}.C .seg button{flex:1;text-align:center}.C .cdab{right:250px;width:100px}.C .quiz .cdab{right:32px;width:120px}.C .quiz .sky h1{padding-right:120px}.C .fos{right:20px;height:min(90%,210px)}.C .doc .sky{padding-top:22px}}
-@media(max-width:600px){.C .fos,.C .cdab{display:none}.C .quiz .sky h1{padding-right:0}}
-.C .cdab{bottom:-8px}
-.C .core::after{background:linear-gradient(90deg,#2e2a3b33,#fff5 14%,#fff0 34%,#fff0 70%,#2e2a3b40)}
-.C .core button:nth-child(3){--c:#e08fa6!important}
-.C .quiz:not([data-state=ask]) .choice:not(.yes,.no) span{opacity:.8}
-@media(max-width:900px){.C .cdab{bottom:4px}.C .layer:first-child .fos{top:auto;bottom:22px;translate:none;height:56%}.C .layer:first-child{align-items:flex-start;padding-top:36px}}
-@media(max-width:600px){.C .layer:first-child{padding-top:14px}}
-@media(max-width:900px){.C .today .cdab{width:76px;bottom:14px;right:232px}}
-@media(max-width:600px){.C .layer,.C .choice{flex-basis:auto;min-height:92px}.C .later{min-height:104px}}
-
-.D{--ink:#2e2a3b;--soft:#5b5766;--teal:#2b6272;--rose:#9c3d5c;background:#fafbf2 radial-gradient(#d5d8c8 1.1px,#0000 1.5px) 0 0/25px 25px;font:500 17px/1.45 'DM Sans',system-ui,sans-serif;color:var(--ink);padding-left:116px}
-.D h1,.D h2,.D .t{font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.018em;text-wrap:balance}
-.D .hand{font:400 20px/1.35 'Kalam',cursive;color:var(--rose)}
-.D .clay{--c:#fffffa;--e:#c9ccb6;--s:#7b7c6640;background:var(--c);border-radius:var(--r,38px);box-shadow:inset -9px -12px 20px -4px var(--e),inset 9px 10px 16px -3px #ffffffd9,0 3px 5px var(--s),0 20px 30px -8px var(--s);position:relative}
-.D .sky{--c:#9ed3dc;--e:#5a9fae;--s:#3a7f8f59}.D .pink{--c:#fcb7c7;--e:#d3738d;--s:#b0506c4d}.D .cream{--c:#eef7c9;--e:#b9c988;--s:#8898574d}.D .gold{--c:#f7dd97;--e:#cda143;--s:#a37b2a4d}.D .lil{--c:#dcd7f3;--e:#a298d1;--s:#756bab4d}.D .dk{--c:#3d384e;--e:#16131f;--s:#2e2a3b66;color:#fff;box-shadow:inset -8px -10px 16px -4px var(--e),inset 7px 8px 13px -4px #ffffff66,0 3px 5px var(--s),0 16px 24px -8px var(--s)}
-.D button.clay{transition:scale .18s cubic-bezier(.2,.9,.3,1),box-shadow .18s}
-.D button.clay:active:enabled{scale:.96 .93;box-shadow:inset 7px 9px 16px -3px var(--e),inset -4px -5px 10px -3px #fff9,0 2px 4px var(--s)}
-.D .go{--r:26px;font-weight:700;font-size:19px;min-height:62px;padding:0 28px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.D svg.o{overflow:visible;display:block}
-.D nav{position:fixed;left:0;top:56px;bottom:0;width:100px;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:11px}
-.D nav button{width:84px;height:88px;--r:0 30px 30px 0;display:grid;justify-items:center;align-content:center;gap:4px;font-size:14px;font-weight:700;line-height:1.1;padding-left:2px}
-.D nav svg{width:27px;height:27px}
-.D nav [aria-current]{width:100px;--c:#9ed3dc;--e:#5a9fae;--s:#3a7f8f59}
-.D nav .plus{height:94px;width:92px}.D nav .plus svg{width:34px;height:34px}
-.D .scr{min-height:100%;max-width:1240px;margin-inline:auto;padding:32px 34px 36px 14px}
-.D .today{display:flex;flex-direction:column;gap:14px;padding-bottom:0;overflow:clip}
-.D .top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
-.D .top h1{font-size:50px;max-width:11em;margin-top:4px}
-.D .exam{--r:26px;padding:0 0 13px;width:176px;text-align:center;rotate:3deg;flex:none;overflow:hidden}
-.D .exam i{display:block;font:700 15px/1 'DM Sans';background:#9c3d5c;color:#fff;padding:12px 0 10px;box-shadow:inset 0 -6px 8px -3px #5c1c39,inset 0 5px 6px -2px #fff6}
-.D .exam b{font:700 54px/1 'Bricolage Grotesque','DM Sans';display:block;margin-top:8px}.D .exam span{font-size:15px;font-weight:600}
-.D .trail{flex:1;position:relative;display:grid;grid-template-columns:1.32fr 1fr 1fr .82fr;gap:10px;align-items:center}
-.D .way{position:absolute;inset:0;width:100%;height:100%;z-index:0}.D .way.v{display:none}
-.D .stop{position:relative;z-index:1;display:grid;justify-items:center;text-align:center}
-.D .stop .o{height:158px;width:auto}
-.D .stop .t{font-size:23px;margin-top:14px}.D .stop p{font-size:16px;color:var(--soft);margin-top:3px;max-width:13em}
-.D .now{--r:46px;padding:26px 24px 26px;justify-self:stretch}.D .now p{color:var(--ink);margin-bottom:16px}.D .now .t{font-size:27px}
-.D .s2{align-self:end;padding-bottom:4px}.D .s3{align-self:start;padding-top:0}.D .end{align-self:center}.D .end .o{height:168px}
-.D .drawer{position:relative;margin:6px -34px 0 -14px;padding:0 34px 0 28px}
-.D .folders{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:-34px}
-.D .folder{--r:10px 32px 26px 26px;height:142px;margin-top:22px;padding:20px 22px;text-align:left;display:block}
-.D .folder::before{content:'';position:absolute;left:0;top:-20px;width:46%;height:36px;background:var(--c);border-radius:20px 22px 0 0;box-shadow:inset 8px 8px 11px -4px #ffffffd9,inset -6px 0 9px -4px var(--e);-webkit-mask:linear-gradient(#000 74%,#0000);mask:linear-gradient(#000 74%,#0000)}
-.D .folder .t{font-size:21px;display:block}.D .folder small{font-size:15px;font-weight:600}
-.D .front{--r:34px 34px 0 0;margin:0 -34px 0 -28px;padding:20px 34px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;z-index:2}
-.D .front .t{font-size:21px}.D .front .go{--c:#fcb7c7;--e:#d3738d;--s:#0006;color:var(--ink);min-height:52px;font-size:17px;gap:9px}.D .front svg{width:20px;height:20px}
-.D .bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}.D .bar h1{font-size:38px}.D .bar>div:nth-child(2){flex:1 1 240px}
-.D .round{--r:50%;width:58px;height:58px;display:grid;place-content:center}
-.D .seg{display:flex;padding:7px;border-radius:32px;background:#e3ebd2;box-shadow:inset 6px 7px 12px -3px #a9b48b,inset -5px -5px 9px -3px #fff}.D .seg button{min-height:46px;padding:0 16px;border-radius:24px;font-weight:700}
-.D .seg [aria-pressed=true]{background:#9ed3dc;box-shadow:inset -5px -6px 9px -3px #5a9fae,inset 5px 5px 8px -3px #fffc,0 4px 8px #3a7f8f59}
-.D .spread{--r:46px;display:grid;grid-template-columns:1fr 1.2fr}
-.D .spread::before{content:'';position:absolute;left:calc(100%/2.2 - 34px);top:3px;bottom:5px;width:68px;background:linear-gradient(90deg,#0000,#a9ac9566 46%,#8b8e7a80 50%,#fff9 56%,#0000);pointer-events:none}
-.D .left{padding:34px 48px 32px 34px}.D .right{padding:34px 38px 32px 54px}
-.D .spread h2{font-size:26px;margin-bottom:9px}.D .right h2+p{font-size:19px;line-height:1.55}.D .right h2.opt{margin-top:28px}
-.D .pic{--r:34px;padding:20px;margin-bottom:20px}.D .pic svg{width:100%;height:auto}
-.D .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin-top:20px}.D .thumbs button{--r:19px;height:58px;text-align:center;font-weight:700;font-size:18px}
-.D .pts li{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:11px 0;font-size:18px;line-height:1.42}
-.D .cite{--r:20px;flex:none;min-height:48px;padding:0 16px;font-weight:700;font-size:15px}
-.D li:nth-child(2) .cite{--c:#fcb7c7;--e:#d3738d;--s:#b0506c4d}.D li:nth-child(3) .cite{--c:#f7dd97;--e:#cda143;--s:#a37b2a4d}
+.D{--ink:#2e2a3b;--soft:#5b5766;--rose:#9c3d5c;--line:#d9dcc6;background:#fafbf2 radial-gradient(#e2e5d6 1.1px,#0000 1.5px) 0 0/25px 25px;font:500 17px/1.45 'DM Sans',system-ui,sans-serif;color:var(--ink);padding-left:96px}
+.D h1,.D h2,.D .t{font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-weight:800;font-stretch:78%;line-height:1;letter-spacing:-.012em;text-wrap:balance}
+.D .hand{font:400 21px/1.3 'Kalam',cursive}
+.D img{display:block;max-width:none}
+.D .go{border:0 solid;border-image:url(img/btn.webp) 150 fill/47px/20px;min-height:64px;padding:0 32px;color:#fff;font-weight:700;font-size:19px;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:scale .16s cubic-bezier(.2,.9,.3,1)}
+.D .go:active,.D .choice:active:enabled{scale:.97 .94}
+.D nav{position:fixed;left:0;top:56px;bottom:0;width:96px;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fafbf2;border-right:1.5px solid var(--line)}
+.D nav button{width:92px;height:88px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:14px;font-weight:600}
+.D nav i{width:54px;height:50px;display:grid;place-content:center;position:relative}
+.D nav svg{width:27px;height:27px;position:relative}
+.D nav [aria-current] i::before,.D nav .plus i::before{content:'';position:absolute;inset:-11px -9px;background:url(img/knob.webp) center/100% 100%}
+.D nav [aria-current]{font-weight:700}
+.D nav .plus{margin-top:auto;margin-bottom:14px}.D nav [data-go=today]{margin-top:auto}
+.D .hero{position:relative;aspect-ratio:2360/1060;background:#8ecbd4;overflow:hidden}
+.D .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.D .say{position:absolute;left:40px;top:0;bottom:0;width:47%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.D .say h1{font-size:clamp(56px,6.6vw,104px);line-height:.92;margin:8px 0 14px}
+.D .say p:not(.hand){font-size:19px;max-width:23em;margin-bottom:30px;font-weight:600}
+.D .say .go{margin-left:4px}
+.D .subs{padding:26px 34px 30px 40px}
+.D .head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:12px}
+.D .head h2{font-size:27px}
+.D .txt{font-weight:700;color:var(--rose);min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.D .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.D .tiles button{display:block;font-weight:500;color:var(--soft);font-size:15px}
+.D .tiles span{display:block;overflow:hidden;border-radius:20px;aspect-ratio:720/460;margin-bottom:9px}
+.D .tiles img{width:100%;height:100%;object-fit:cover;transition:scale .35s cubic-bezier(.2,.9,.3,1)}
+.D .tiles button:hover img{scale:1.05}.D .tiles button:active span{scale:.98}
+.D .tiles b{display:block;font-size:19px;color:var(--ink);line-height:1.2}
+.D .doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);min-height:100%}
+.D .src{background:#8ecbd4;display:flex;flex-direction:column}
+.D .cell{container-type:inline-size;position:relative;aspect-ratio:4/3;margin-top:auto}
+.D .pos{position:relative;height:100%}
+.D .cell img{width:100%;height:100%;-webkit-mask:linear-gradient(#0000,#000 22%,#000 80%,#0000);mask:linear-gradient(#0000,#000 22%,#000 80%,#0000)}
+.D .tag{position:absolute;font-weight:700;font-size:16px;line-height:1;white-space:nowrap;translate:-50% 0}
+.D .tag::after{content:'';position:absolute;left:50%;top:calc(100% + 5px);width:2px;height:var(--h);background:var(--ink)}
+.D .tag.up::after{top:auto;bottom:calc(100% + 5px)}
+.D .cap{padding:0 34px;margin-top:14px}.D .cap h2{font-size:29px;margin-bottom:6px}
+.D .thumbs{display:flex;gap:4px;padding:18px 26px 26px;margin-bottom:auto}
+.D .thumbs button{width:52px;height:52px;font-weight:700;font-size:18px;text-align:center;position:relative;border-radius:50%}
+.D .thumbs [aria-current]{background:url(img/knob-w.webp) center/76px}
+.D .notes{padding:26px 40px 34px 40px;display:flex;flex-direction:column}
+.D .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px -12px}
+.D .round{width:48px;height:48px;display:grid;place-content:center}
+.D .notes h1{font-size:50px;margin:2px 0 14px}.D .notes .hand{color:var(--rose)}
+.D .seg{display:flex;gap:22px;border-bottom:1.5px solid var(--line);margin-bottom:22px}
+.D .seg button{min-height:46px;font-weight:600;color:var(--soft);position:relative}
+.D .seg [aria-pressed=true]{color:var(--ink);font-weight:700}
+.D .seg [aria-pressed=true]::after{content:'';position:absolute;left:-3px;right:-3px;bottom:-5px;height:8px;border-radius:4px 5px 3px 5px;background:#ca6180}
+.D .lead{font-size:21px;line-height:1.5}
+.D .notes h2{font-size:25px;margin:26px 0 4px}
+.D .pts li{display:flex;gap:20px;align-items:baseline;justify-content:space-between;padding:11px 0;font-size:18px;line-height:1.45;border-bottom:1.5px solid var(--line)}
+.D .pts li:last-child{border:0}.D .pts .txt{flex:none;font-size:16px}
 .D .pts .more{display:none}.D[data-len=long] .pts .more{display:flex}.D[data-len=short] .opt{display:none}
-.D .quiz{display:flex;flex-direction:column;gap:22px;max-width:1040px}
-.D .beans{display:flex;gap:9px}.D .beans i{flex:1;height:26px;border-radius:13px;background:#e6ead6;box-shadow:inset 4px 5px 8px -2px #b1b79a,inset -3px -3px 5px -2px #fff;transition:background .3s}
-.D .beans i.on{background:#fcb7c7;box-shadow:inset -4px -5px 7px -2px #d3738d,inset 4px 4px 6px -2px #fffc,0 4px 7px #b0506c40}
-.D .ask{--r:46px;padding:36px 236px 40px 42px;min-height:206px;display:flex;flex-direction:column;justify-content:center;margin-top:18px}
-.D .ask h1{font-size:42px;margin-top:4px}.D .ask .o{position:absolute;right:42px;bottom:26px;height:186px;width:auto}
-.D .choices{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px 22px;max-height:330px}
-.D .choice{--c:#fffffa;--e:#c9ccb6;--s:#7b7c6640;background:var(--c);border-radius:40px;min-height:116px;padding:16px 26px;font-size:22px;font-weight:700;line-height:1.22;display:flex;align-items:center;gap:18px;box-shadow:inset -9px -12px 20px -4px var(--e),inset 9px 10px 16px -3px #ffffffd9,0 3px 5px var(--s),0 18px 26px -8px var(--s);transition:scale .18s cubic-bezier(.2,.9,.3,1)}
-.D .choice:active:enabled{scale:.96 .93}
-.D .choice i{font:700 23px/1 'Bricolage Grotesque','DM Sans';width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-content:center;background:var(--b,#9ed3dc);box-shadow:inset -5px -6px 9px -2px var(--d,#5a9fae),inset 5px 5px 8px -2px #fffc,0 4px 7px #2e2a3b2e}
-.D .choice:nth-child(2) i{--b:#fcb7c7;--d:#d3738d}.D .choice:nth-child(3) i{--b:#f7dd97;--d:#cda143}.D .choice:nth-child(4) i{--b:#dcd7f3;--d:#a298d1}
-.D .choice.yes{--c:#b9e4bb;--e:#6fae80;--s:#4f8c604d}.D .choice.yes i{--b:#2f6b45;--d:#16402a;color:#fff}.D .choice.no{--c:#fcb7c7;--e:#d3738d;--s:#b0506c4d}.D .choice.no i{--b:#9c3d5c;--d:#5c1c39;color:#fff}
-.D .choice:disabled{cursor:default}.D .quiz:not([data-state=ask]) .choice:not(.yes,.no){opacity:.62}
-.D [data-feedback]{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}.D [data-feedback] strong{font:700 24px/1.2 'Bricolage Grotesque','DM Sans'}
-.D [data-feedback] .go{color:#fff;background:#3d384e;border-radius:26px;box-shadow:inset -8px -10px 16px -4px #16131f,inset 7px 8px 13px -4px #fff6,0 16px 24px -8px #2e2a3b66}
-.D .joy,.D [data-state=right] .calm{display:none}.D [data-state=right] .joy{display:block}
-.D [data-state=right] .ask .o{animation:hop .5s cubic-bezier(.2,.9,.3,1)}
-@media(max-width:900px){.D{padding-left:98px}.D nav{width:88px}.D nav button{width:74px;font-size:13px}.D nav [aria-current]{width:88px}.D nav .plus{width:80px}.D .scr{padding:28px 24px 32px 8px}.D .top h1{font-size:44px}
-.D .trail{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:18px 20px;align-content:space-evenly}.D .way{display:none}.D .way.v{display:block}
-.D .now{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:26px;justify-items:start;text-align:left;width:88%}.D .now .o{grid-row:1/4;height:172px;align-self:center}.D .now .t{align-self:end}
-.D .s2{grid-column:2;grid-row:2;padding:0}.D .s3{grid-column:1;grid-row:2;grid-row:3}.D .end{grid-column:2;grid-row:3;align-self:end}
-.D .drawer{margin:6px -24px 0 -8px;padding:0 20px 0 16px}.D .folders{gap:12px}.D .folder{padding:18px 15px}.D .folder .t{font-size:18px}.D .front{margin:0 -20px 0 -16px;padding-inline:24px}
-.D .spread{grid-template-columns:1fr}.D .spread::before{display:none}.D .left{padding:26px 28px 6px;display:grid;grid-template-columns:1.15fr 1fr;gap:0 22px;align-items:center}.D .pic{margin:0}.D .thumbs{grid-column:1/-1}.D .right{padding:26px 30px 30px}
-.D .bar .go{order:2}.D .bar .seg{order:3;flex:1 1 100%}.D .seg button{flex:1;text-align:center}
-.D .ask{padding:36px 190px 38px 34px;min-height:240px}.D .ask h1{font-size:38px}.D .ask .o{right:26px;height:170px}.D .choices{max-height:440px}.D .choice{min-height:150px;padding:16px 20px}}
-@media(max-width:600px){.D{padding:0 0 92px}.D nav{inset:auto 0 0;width:auto;flex-direction:row;gap:5px;padding:0 6px;align-items:end}.D nav button,.D nav .plus,.D nav [aria-current]{flex:1;width:auto;height:68px;--r:24px 24px 0 0;font-size:12.500px}.D nav [aria-current]{height:78px}.D .scr{padding:22px 16px 26px}.D .top h1{font-size:32px}.D .exam{width:112px}.D .exam b{font-size:36px}.D .exam span{font-size:13px}.D .now{grid-template-columns:1fr;justify-items:center;text-align:center;width:100%}.D .now .o{grid-row:auto;height:130px}.D .stop .o{height:116px}.D .stop .t{font-size:19px}.D .folders{grid-template-columns:1fr 1fr}.D .drawer{margin-inline:-16px}.D .front{flex-direction:column;align-items:start;gap:12px}.D .left{grid-template-columns:1fr}.D .pic{margin-bottom:14px}.D .pts li{flex-direction:column;align-items:start;gap:7px}.D .left,.D .right{padding-inline:20px}.D .bar h1{font-size:29px}.D .beans{gap:4px}.D .beans i{height:20px}.D .ask{padding:26px 24px 120px}.D .ask h1{font-size:30px}.D .ask .o{height:110px}.D .choices{grid-template-columns:1fr;max-height:none}.D .choice{min-height:84px;font-size:19px}.D [data-feedback]{flex-direction:column;align-items:start}}
-.D .stop p{text-wrap:balance}
-@media(max-width:900px) and (min-width:601px){.D .now{padding-block:18px}.D .now .o{height:150px}.D .stop:not(.now) .o{height:138px}.D .end .o{height:156px}.D .trail{gap:10px 20px}.D .quiz{justify-content:center}.D .choices{max-height:470px}.D .drawer{margin-top:0}.D .folder{height:132px}}
-@media(max-width:900px){.D .today{padding-bottom:0}}
-@media(max-width:600px){.D .ask{padding-bottom:150px}}
+.D .quiz{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);min-height:100%}
+.D .stage{position:relative;background:#f0a3b2;overflow:hidden}
+.D .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.D .w{display:none!important}.D .joy,.D [data-state=right] .calm{visibility:hidden}.D [data-state=right] .joy{visibility:visible;animation:hop .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes hop{40%{translate:0 -14px}}
+.D .paper{padding:34px 40px 26px 44px;display:flex;flex-direction:column}
+.D .beads{display:flex;gap:6px;margin:0 0 26px -5px}
+.D .beads i{width:30px;height:30px;position:relative}
+.D .beads i::before{content:'';position:absolute;inset:9px;border-radius:50%;background:#cfd3bb}
+.D .beads i.on::before{inset:-4px;border-radius:0;background:url(img/bead.webp) center/100% 100%}
+.D .paper .hand{color:var(--rose)}.D .paper h1{font-size:clamp(38px,4.1vw,60px);margin:4px 0 26px;min-height:2em}
+.D .choices{display:grid;gap:20px}
+.D .choice{border:0 solid;border-image:url(img/slab.webp) 165 fill/56px/22px;min-height:82px;padding:8px 26px;font-size:21px;font-weight:700;display:flex;align-items:center;gap:18px;line-height:1.2;transition:scale .16s cubic-bezier(.2,.9,.3,1)}
+.D .choice i{font:800 24px/1 'Bricolage Grotesque','DM Sans';width:28px;flex:none;color:var(--rose);display:grid;place-content:center}
+.D .choice.yes{border-image-source:url(img/slab-yes.webp)}.D .choice.no{border-image-source:url(img/slab-no.webp)}.D .choice.yes i,.D .choice.no i{color:var(--ink)}
+.D .choice:disabled{cursor:default}.D .quiz:not([data-state=ask]) .choice:not(.yes,.no){opacity:.55}
+.D [data-feedback]{min-height:96px;margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:16px}
+.D [data-feedback] strong{font:800 24px/1.15 'Bricolage Grotesque','DM Sans';font-stretch:85%}
+@media(max-width:900px){
+.D .hero{aspect-ratio:1500/1660}.D .say{width:auto;right:36px;left:36px;justify-content:flex-start;padding-top:34px}.D .say h1{font-size:76px}.D .say p:not(.hand){margin-bottom:8px}.D .say .go{align-self:flex-end}
+.D .subs{padding:22px 28px 26px 32px}.D .tiles{gap:14px}.D .tiles b{font-size:17px}
+.D .l{display:none!important}.D .w{display:block!important}
+.D .doc{grid-template-columns:1fr;grid-template-rows:auto 1fr}.D .src{display:block}.D .cap{padding-left:36px}.D .cell{aspect-ratio:4/2.35;overflow:hidden}.D .cell .pos{position:absolute;inset:auto 0;top:50%;translate:0 -52%;aspect-ratio:4/3;width:100%}.D .thumbs{padding:10px 28px 18px}
+.D .quiz{grid-template-columns:1fr;grid-template-rows:auto 1fr}.D .stage{aspect-ratio:1500/720}.D .paper h1{font-size:46px}}
+@media(max-width:600px){.D{padding:0 0 84px}.D nav{inset:auto 0 0;width:auto;height:84px;flex-direction:row;gap:0;border:0;border-top:1.5px solid var(--line)}.D nav button{flex:1;width:auto;font-size:12.5px}.D nav .plus,.D nav [data-go=today]{margin:0}
+.D .hero{aspect-ratio:auto;display:flex;flex-direction:column;overflow:visible;background:none}.D .hero img{position:static;height:auto;aspect-ratio:1/.8;object-position:50% 100%}.D .say{position:static;padding:20px 20px 0}.D .say h1{font-size:54px}.D .say .go{align-self:flex-start;margin-top:12px}
+.D .subs{padding:24px 20px}.D .tiles{grid-template-columns:1fr 1fr}.D .tag{font-size:13px}.D .cap,.D .notes,.D .paper{padding-inline:20px}.D .thumbs{padding-inline:12px}.D .notes h1{font-size:40px}.D .seg{gap:20px}.D .paper h1{font-size:34px}.D .beads{gap:0;justify-content:space-between}.D .beads i{width:26px;height:26px}.D [data-feedback]{flex-direction:column;align-items:flex-start}}
 </style></head><body>
-<header class="picker"><div role="group" aria-label="Look"><button data-dir-to="a">A. Handmade</button><button data-dir-to="b">B. Glazed</button><button data-dir-to="c">C. Strata</button><button data-dir-to="d">D. Paper and clay</button></div>
+<header class="picker"><div role="group" aria-label="Theme"><button data-dir-to="a">Handmade</button><button data-dir-to="d">Paper and clay</button></div>
 <div role="group" aria-label="Screen"><button data-go="today">Today</button><button data-go="document">Document</button><button data-go="quiz">Quiz</button></div></header>
 <main style="min-height:0"><div class="dir A" data-dir="a" data-len="std">
 <section class="scr today" data-screen="today">
@@ -368,40 +230,18 @@ svg{display:block;max-width:100%}
 <div class="beads" role="img" aria-label="Quiz progress, 12 questions"><i data-piece="0"></i><i data-piece="1"></i><i data-piece="2"></i><i data-piece="3"></i><i data-piece="4"></i><i data-piece="5"></i><i data-piece="6"></i><i data-piece="7"></i><i data-piece="8"></i><i data-piece="9"></i><i data-piece="10"></i><i data-piece="11"></i></div>
 <div class="ask"><div><p>Question <span data-n>7</span> of 12</p><h1 data-q></h1></div><svg class="dab" viewBox="0 0 210 190" aria-hidden="true"><path filter="url(#clay)" d="M26 184C8 118 22 34 96 28c80-6 104 66 92 156z" fill="#9ed3dc"/><g class="calm"><ellipse cx="82" cy="98" rx="8" ry="11" fill="#2e2a3b"/><ellipse cx="136" cy="98" rx="8" ry="11" fill="#2e2a3b"/><path d="M102 122h16" stroke="#2e2a3b" stroke-width="6" stroke-linecap="round"/></g><g class="joy" fill="none" stroke="#2e2a3b" stroke-width="6" stroke-linecap="round"><path d="M72 100q10-14 20 0M126 100q10-14 20 0"/><path d="M90 118q19 26 38 0z" fill="#9c3d5c"/></g><ellipse cx="62" cy="120" rx="12" ry="7" fill="#ca6180" opacity=".45"/><ellipse cx="156" cy="120" rx="12" ry="7" fill="#ca6180" opacity=".45"/></svg></div>
 <div class="choices" data-choices></div><div data-feedback aria-live="polite"></div></section>
-<nav class="slab" aria-label="Main"><button data-go="today"><svg><use href="#i-today"/></svg>Today</button><button data-go="document"><svg><use href="#i-lib"/></svg>Library</button><button class="slab plus" data-soon aria-label="Add a file"><svg><use href="#i-add"/></svg></button><button data-go="quiz"><svg><use href="#i-quiz"/></svg>Quiz</button><button data-soon><svg><use href="#i-prog"/></svg>Progress</button></nav>
+<nav class="slab" aria-label="Main"><button data-go="today"><svg><use href="#i-today"/></svg>Today</button><button data-go="document"><svg><use href="#i-lib"/></svg>Library</button><button class="slab plus" data-soon aria-label="Add a file"><svg><use href="#i-add"/></svg></button><button data-go="quiz"><svg><use href="#i-quiz"/></svg>Quiz</button><button data-soon><svg><use href="#i-prog"/></svg>Progress</button><button data-look><svg><use href="#i-look"/></svg>Theme</button></nav>
 </div>
 
-<div class="dir B" data-dir="b" data-len="std" hidden>
-<section class="scr today" data-screen="today"><div class="top"><div><h1>Empty the bowls</h1><p>24 cards today, about 8 minutes</p></div><button class="go shine" data-go="quiz">Start with Biology</button></div>
-<div class="shelf"><button class="bowl" data-go="quiz"><svg viewBox="0 0 300 250" aria-hidden="true"><defs><linearGradient id="bwfcb7c7" x1="0" x2="1"><stop offset="0" stop-color="#fcb7c7"/><stop offset=".55" stop-color="#fcb7c7"/><stop offset="1" stop-color="#d9809a"/></linearGradient><linearGradient id="gzfcb7c7" x2="0" y2="1"><stop stop-color="#9c3d5c"/><stop offset="1" stop-color="#ca6180"/></linearGradient><clipPath id="cpfcb7c7"><path d="M-20-120H320V58A132 26 0 0 1 18 58H-20z"/></clipPath></defs><g transform="translate(0 60)"><path d="M10 48C10 130 70 182 150 182S290 130 290 48z" fill="url(#bwfcb7c7)"/><path d="M34 112c22 42 62 64 116 64s94-22 116-64c-14 48-56 72-116 72S48 160 34 112z" fill="#d9809a" opacity=".55"/><ellipse cx="150" cy="48" rx="142" ry="33" fill="#fff"/><ellipse cx="150" cy="49" rx="128" ry="25" fill="#d9809a"/><ellipse cx="150" cy="54" rx="120" ry="20" fill="url(#gzfcb7c7)"/><g><path d="M86 62C78 8 92-54 150-54S222 8 214 62A120 20 0 0 1 86 62z" fill="#9ed3dc"/><path d="M196-24c22 30 22 60 18 86q-12 3-24 4c12-28 18-60 10-93z" fill="#6fb3bf"/><path d="M106-6c4-20 16-32 30-35" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="128" cy="12" rx="6.500" ry="9" fill="#2e2a3b"/><ellipse cx="170" cy="12" rx="6.500" ry="9" fill="#2e2a3b"/><circle cx="130" cy="8" r="2.500" fill="#fff"/><circle cx="172" cy="8" r="2.500" fill="#fff"/><path d="M138 27q11 11 22 0" fill="none" stroke="#2e2a3b" stroke-width="4.500" stroke-linecap="round"/><ellipse cx="112" cy="29" rx="9" ry="5.500" fill="#fcb7c7"/><ellipse cx="186" cy="29" rx="9" ry="5.500" fill="#fcb7c7"/><path d="M76 66q74 18 148 0" fill="none" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/></g><path d="M34 84c5 32 20 54 42 68" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".8"/><circle cx="96" cy="164" r="6" fill="#fff" opacity=".8"/><text x="160" y="146" text-anchor="middle" font-family="M PLUS Rounded 1c" font-weight="800" font-size="66" fill="#2e2a3b">14</text></g></svg><span>Biology<small>14 cards</small></span></button><button class="bowl" data-go="quiz"><svg viewBox="0 0 300 190" aria-hidden="true"><defs><linearGradient id="bwf2d98c" x1="0" x2="1"><stop offset="0" stop-color="#f2d98c"/><stop offset=".55" stop-color="#f2d98c"/><stop offset="1" stop-color="#d0a94a"/></linearGradient><linearGradient id="gzf2d98c" x2="0" y2="1"><stop stop-color="#c9a040"/><stop offset="1" stop-color="#f7ecc0"/></linearGradient><clipPath id="cpf2d98c"><path d="M-20-120H320V58A132 26 0 0 1 18 58H-20z"/></clipPath></defs><g transform="translate(0 0)"><path d="M10 48C10 130 70 182 150 182S290 130 290 48z" fill="url(#bwf2d98c)"/><path d="M34 112c22 42 62 64 116 64s94-22 116-64c-14 48-56 72-116 72S48 160 34 112z" fill="#d0a94a" opacity=".55"/><ellipse cx="150" cy="48" rx="142" ry="33" fill="#fff"/><ellipse cx="150" cy="49" rx="128" ry="25" fill="#d0a94a"/><ellipse cx="150" cy="54" rx="120" ry="20" fill="url(#gzf2d98c)"/><path d="M34 84c5 32 20 54 42 68" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".8"/><circle cx="96" cy="164" r="6" fill="#fff" opacity=".8"/><text x="160" y="146" text-anchor="middle" font-family="M PLUS Rounded 1c" font-weight="800" font-size="66" fill="#2e2a3b">6</text></g></svg><span>Economics<small>6 cards</small></span></button><button class="bowl" data-go="quiz"><svg viewBox="0 0 300 190" aria-hidden="true"><defs><linearGradient id="bwc9b8e8" x1="0" x2="1"><stop offset="0" stop-color="#c9b8e8"/><stop offset=".55" stop-color="#c9b8e8"/><stop offset="1" stop-color="#9a83c9"/></linearGradient><linearGradient id="gzc9b8e8" x2="0" y2="1"><stop stop-color="#8468b8"/><stop offset="1" stop-color="#e6dcf8"/></linearGradient><clipPath id="cpc9b8e8"><path d="M-20-120H320V58A132 26 0 0 1 18 58H-20z"/></clipPath></defs><g transform="translate(0 0)"><path d="M10 48C10 130 70 182 150 182S290 130 290 48z" fill="url(#bwc9b8e8)"/><path d="M34 112c22 42 62 64 116 64s94-22 116-64c-14 48-56 72-116 72S48 160 34 112z" fill="#9a83c9" opacity=".55"/><ellipse cx="150" cy="48" rx="142" ry="33" fill="#fff"/><ellipse cx="150" cy="49" rx="128" ry="25" fill="#9a83c9"/><ellipse cx="150" cy="54" rx="120" ry="20" fill="url(#gzc9b8e8)"/><path d="M34 84c5 32 20 54 42 68" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".8"/><circle cx="96" cy="164" r="6" fill="#fff" opacity=".8"/><text x="160" y="146" text-anchor="middle" font-family="M PLUS Rounded 1c" font-weight="800" font-size="66" fill="#2e2a3b">4</text></g></svg><span>Computer Science<small>4 cards</small></span></button></div>
-<div class="two"><button class="gl shine tile" style="--c:#fcb7c7" data-go="document"><span class="dots" role="img" aria-label="7 of 12 right"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></span><span><b>Calvin cycle needs work</b>7 of your last 12 were right</span></button><button class="gl shine tile" style="--c:#9ed3dc" data-go="document"><svg width="52" height="52" style="flex:none" viewBox="0 0 52 52"><rect x="8" y="3" width="38" height="46" rx="9" fill="#5c9fac"/><rect x="5" y="3" width="36" height="44" rx="9" fill="#fff"/><path d="M13 16h20M13 24h20M13 32h12" stroke="#ca6180" stroke-width="4" stroke-linecap="round"/></svg><span><b>Photosynthesis lecture</b>Continue at slide 6 of 14</span></button></div></section>
-<section class="scr doc" data-screen="document" hidden><div class="top"><button class="gl" data-go="today" aria-label="Back to Today" style="width:58px;height:58px;display:grid;place-content:center;--r:50%"><svg width="28" height="28"><use href="#i-back"/></svg></button><div style="flex:1 1 220px"><h1>Photosynthesis lecture</h1><p style="font-size:17px">Biology, 14 slides</p></div><div class="seg" role="group" aria-label="Notes length"><button data-len="short">Short</button><button data-len="std" aria-pressed="true">Standard</button><button data-len="long">Detailed</button></div><button class="go shine" data-go="quiz">Quiz me</button></div>
-<article class="gl page"><h2>In short</h2><p>Plants turn light into stored chemical energy. It happens in two stages: one catches the light, the other builds sugar.</p><h2 class="opt">What to remember</h2><ul class="pts opt"><li class=""><button class="gl ref" data-soon><small>Slide</small>6</button>Light reactions run in the thylakoid membranes. They split water and release oxygen.</li><li class=""><button class="gl ref" data-soon><small>Slide</small>9</button>The Calvin cycle runs in the stroma. It builds sugar from carbon dioxide.</li><li class=""><button class="gl ref" data-soon><small>Slide</small>11</button>Closed stomata save water but slow photosynthesis.</li><li class="more"><button class="gl ref" data-soon><small>Slide</small>8</button>ATP and NADPH carry energy from the first stage to the second.</li></ul></article>
-<div class="well"><div class="gl pic"><svg viewBox="0 0 400 230" role="img" aria-label="Diagram of a chloroplast with stacked thylakoids"><use href="#chloro"/></svg></div><h2>Inside a chloroplast</h2><p>Slide 6. Thylakoid stacks sit inside the stroma.</p><div class="thumbs"><button class="gl" data-soon aria-label="Slide 4">4</button><button class="gl" data-soon aria-label="Slide 5">5</button><button class="gl on" data-soon aria-label="Slide 6">6</button><button class="gl" data-soon aria-label="Slide 7">7</button><button class="gl" data-soon aria-label="Slide 8">8</button></div></div></section>
-<section class="scr quiz" data-screen="quiz" hidden><div class="meter"><span>Question <span data-n>7</span> of 12</span><div class="tube"><i></i></div><span>Biology</span></div>
-<div class="gl ask"><h1 data-q></h1><svg viewBox="80 -62 142 134" aria-hidden="true"><g><path d="M86 62C78 8 92-54 150-54S222 8 214 62A120 20 0 0 1 86 62z" fill="#fcb7c7"/><path d="M196-24c22 30 22 60 18 86q-12 3-24 4c12-28 18-60 10-93z" fill="#e08aa3"/><path d="M106-6c4-20 16-32 30-35" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><ellipse cx="128" cy="12" rx="6.500" ry="9" fill="#2e2a3b"/><ellipse cx="170" cy="12" rx="6.500" ry="9" fill="#2e2a3b"/><circle cx="130" cy="8" r="2.500" fill="#fff"/><circle cx="172" cy="8" r="2.500" fill="#fff"/><path d="M138 27q11 11 22 0" fill="none" stroke="#2e2a3b" stroke-width="4.500" stroke-linecap="round"/><ellipse cx="112" cy="29" rx="9" ry="5.500" fill="#ca6180"/><ellipse cx="186" cy="29" rx="9" ry="5.500" fill="#ca6180"/></g></svg></div><div class="choices" data-choices></div><div data-feedback aria-live="polite"></div></section>
-<nav class="gl" aria-label="Main"><button data-go="today"><svg><use href="#i-today"/></svg>Today</button><button data-go="document"><svg><use href="#i-lib"/></svg>Library</button><button class="gl plus" data-soon aria-label="Add a file"><svg><use href="#i-add"/></svg></button><button data-go="quiz"><svg><use href="#i-quiz"/></svg>Quiz</button><button data-soon><svg><use href="#i-prog"/></svg>Progress</button></nav></div>
-<div class="dir C" data-dir="c" data-len="std" hidden>
-<section class="scr today" data-screen="today"><div class="sky"><div><h1>24 cards to dig through</h1><p>About 8 minutes. Thicker layers hold more cards.</p></div><svg class="cdab" viewBox="0 0 170 150" aria-hidden="true"><path d="M10 160C-2 90 18 18 84 16s88 70 76 144z" fill="#f7ffe0"/><path d="M128 34c30 28 38 78 32 126h-34c14-40 18-86 2-126z" fill="#d5e3b4"/><ellipse cx="60" cy="74" rx="7" ry="10" fill="#2e2a3b"/><ellipse cx="106" cy="74" rx="7" ry="10" fill="#2e2a3b"/><circle cx="62" cy="70" r="2.500" fill="#fff"/><circle cx="108" cy="70" r="2.500" fill="#fff"/><path d="M73 92q10 10 20 0" fill="none" stroke="#2e2a3b" stroke-width="5" stroke-linecap="round"/><path d="M84 18C78 2 64-4 50 0c2 14 14 22 34 18zM86 18c2-18 18-28 36-24-2 18-16 28-36 24z" fill="#6fae83"/></svg><button class="go" data-go="quiz">Start digging</button></div>
-<div class="stack"><button class="layer " style="--c:#fcb7c7;--g:14;" data-go="quiz"><b class="num">14</b><span><strong>Biology</strong>5 are from the Calvin cycle, your weakest topic</span><svg class="fos" viewBox="0 0 520 250" aria-hidden="true"><g filter="url(#clays)"><path transform="translate(40 150) rotate(-68)" d="M0 0C25 -17.0 80 -17.0 100.0 0 80 17.0 25 17.0 0 0z" fill="#ca6180"/><path transform="translate(46 150) rotate(62)" d="M0 0C25 -17.0 80 -17.0 100.0 0 80 17.0 25 17.0 0 0z" fill="#ca6180"/><path transform="translate(90 134) rotate(-65)" d="M0 0C23 -16.04375 74 -16.04375 92.25 0 74 16.04375 23 16.04375 0 0z" fill="#ca6180"/><path transform="translate(96 134) rotate(57)" d="M0 0C23 -16.04375 74 -16.04375 92.25 0 74 16.04375 23 16.04375 0 0z" fill="#ca6180"/><path transform="translate(140 119) rotate(-62)" d="M0 0C21 -15.087499999999999 68 -15.087499999999999 84.5 0 68 15.087499999999999 21 15.087499999999999 0 0z" fill="#ca6180"/><path transform="translate(146 119) rotate(52)" d="M0 0C21 -15.087499999999999 68 -15.087499999999999 84.5 0 68 15.087499999999999 21 15.087499999999999 0 0z" fill="#ca6180"/><path transform="translate(190 106) rotate(-60)" d="M0 0C19 -14.131250000000001 61 -14.131250000000001 76.75 0 61 14.131250000000001 19 14.131250000000001 0 0z" fill="#ca6180"/><path transform="translate(196 106) rotate(47)" d="M0 0C19 -14.131250000000001 61 -14.131250000000001 76.75 0 61 14.131250000000001 19 14.131250000000001 0 0z" fill="#ca6180"/><path transform="translate(240 97) rotate(-57)" d="M0 0C17 -13.175 55 -13.175 69.0 0 55 13.175 17 13.175 0 0z" fill="#ca6180"/><path transform="translate(246 97) rotate(42)" d="M0 0C17 -13.175 55 -13.175 69.0 0 55 13.175 17 13.175 0 0z" fill="#ca6180"/><path transform="translate(290 91) rotate(-54)" d="M0 0C15 -12.21875 49 -12.21875 61.25000000000001 0 49 12.21875 15 12.21875 0 0z" fill="#ca6180"/><path transform="translate(296 91) rotate(37)" d="M0 0C15 -12.21875 49 -12.21875 61.25000000000001 0 49 12.21875 15 12.21875 0 0z" fill="#ca6180"/><path transform="translate(340 90) rotate(-52)" d="M0 0C13 -11.2625 43 -11.2625 53.5 0 43 11.2625 13 11.2625 0 0z" fill="#ca6180"/><path transform="translate(346 90) rotate(32)" d="M0 0C13 -11.2625 43 -11.2625 53.5 0 43 11.2625 13 11.2625 0 0z" fill="#ca6180"/><path transform="translate(390 94) rotate(-49)" d="M0 0C11 -10.306249999999999 37 -10.306249999999999 45.75 0 37 10.306249999999999 11 10.306249999999999 0 0z" fill="#ca6180"/><path transform="translate(396 94) rotate(27)" d="M0 0C11 -10.306249999999999 37 -10.306249999999999 45.75 0 37 10.306249999999999 11 10.306249999999999 0 0z" fill="#ca6180"/><path transform="translate(440 101) rotate(-46)" d="M0 0C10 -9.350000000000001 30 -9.350000000000001 38.0 0 30 9.350000000000001 10 9.350000000000001 0 0z" fill="#ca6180"/><path transform="translate(446 101) rotate(22)" d="M0 0C10 -9.350000000000001 30 -9.350000000000001 38.0 0 30 9.350000000000001 10 9.350000000000001 0 0z" fill="#ca6180"/><path transform="translate(436 102) rotate(-2)" d="M0 0C14 -11 43 -11 54 0 43 11 14 11 0 0z" fill="#ca6180"/><path d="M8 160C130 90 280 74 444 102" fill="none" stroke="#9c3d5c" stroke-width="11" stroke-linecap="round"/></g></svg></button><button class="layer " style="--c:#f7ffe0;--g:6;" data-go="quiz"><b class="num">6</b><span><strong>Economics</strong>Supply and demand</span><svg class="fos" viewBox="0 0 520 130" aria-hidden="true"><g transform="translate(300 72) rotate(-12)"><g filter="url(#clays)"><ellipse rx="46" ry="40" fill="#d9a93c"/></g><g filter="url(#clays)"><ellipse rx="33" ry="28" fill="#f2cf6e"/></g><path d="M0 -16V16M-10 0H10" stroke="#a87a1c" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(392 58) rotate(10)"><g filter="url(#clays)"><ellipse rx="52" ry="45" fill="#d9a93c"/></g><g filter="url(#clays)"><ellipse rx="37" ry="31" fill="#f2cf6e"/></g><path d="M0 -18V18M-11 0H11" stroke="#a87a1c" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(474 80) rotate(-22)"><g filter="url(#clays)"><ellipse rx="38" ry="33" fill="#d9a93c"/></g><g filter="url(#clays)"><ellipse rx="27" ry="23" fill="#f2cf6e"/></g><path d="M0 -13V13M-8 0H8" stroke="#a87a1c" stroke-width="7" stroke-linecap="round"/></g></svg></button><button class="layer " style="--c:#f2d98c;--g:4;" data-go="quiz"><b class="num">4</b><span><strong>Computer Science</strong>Processes and threads</span><svg class="fos" viewBox="0 0 520 130" aria-hidden="true"><g transform="rotate(-7 400 65)"><g filter="url(#clays)" fill="#c08f2a"><rect x="330" y="14" width="13" height="102" rx="6"/><rect x="358" y="14" width="13" height="102" rx="6"/><rect x="386" y="14" width="13" height="102" rx="6"/><rect x="414" y="14" width="13" height="102" rx="6"/><rect x="442" y="14" width="13" height="102" rx="6"/></g><g filter="url(#clays)"><rect x="312" y="30" width="162" height="70" rx="17" fill="#8fc3a0"/></g><g filter="url(#clays)"><rect x="350" y="46" width="86" height="38" rx="11" fill="#5b9a74"/></g></g></svg></button><button class="layer later" style="--c:#ca6180;--g:11;" data-go="quiz"><b class="num">11</b><span><strong>Tomorrow</strong>Already scheduled, nothing to do yet</span></button></div></section>
-<section class="scr doc" data-screen="document" hidden><div class="sky"><button class="bk" data-go="today" aria-label="Back to Today"><svg width="30" height="30"><use href="#i-back"/></svg></button><div style="flex:1 1 260px"><h1>Photosynthesis lecture</h1><p>Biology, 14 slides</p></div><div class="seg" role="group" aria-label="Notes length"><button data-len="short">Short</button><button data-len="std" aria-pressed="true">Standard</button><button data-len="long">Detailed</button></div><button class="go" data-go="quiz">Quiz me</button></div>
-<div class="ground"><div class="core" role="group" aria-label="Sections"><button style="--c:#f2d98c;flex-grow:3"  data-soon><b>Overview</b>Slides 1–3</button><button style="--c:#fcb7c7;flex-grow:5" class=on data-soon><b>Light reactions</b>Slides 4–8</button><button style="--c:#ca6180;flex-grow:2"  data-soon><b>Calvin cycle</b>Slides 9–10</button><button style="--c:#8fc3a0;flex-grow:4"  data-soon><b>Stomata</b>Slides 11–14</button></div><article><h2>In short</h2><p class="lead">Plants turn light into stored chemical energy. It happens in two stages: one catches the light, the other builds sugar.</p><h2 class="opt">What to remember</h2><ul class="pts opt"><li class=""><p>Light reactions run in the thylakoid membranes. They split water and release oxygen.</p><button class="cite" data-soon>Slide 6</button></li><li class=""><p>The Calvin cycle runs in the stroma. It builds sugar from carbon dioxide.</p><button class="cite" data-soon>Slide 9</button></li><li class=""><p>Closed stomata save water but slow photosynthesis.</p><button class="cite" data-soon>Slide 11</button></li><li class="more"><p>ATP and NADPH carry energy from the first stage to the second.</p><button class="cite" data-soon>Slide 8</button></li></ul></article>
-<figure><svg viewBox="0 0 400 230" role="img" aria-label="Diagram of a chloroplast with stacked thylakoids"><use href="#chloro"/></svg><figcaption><b>Inside a chloroplast</b>Slide 6. Thylakoid stacks sit inside the stroma.</figcaption></figure></div></section>
-<section class="scr quiz" data-screen="quiz" hidden><div class="sky"><div style="flex:1"><div class="segs" role="img" aria-label="Quiz progress, 12 questions"><i data-piece="0"></i><i data-piece="1"></i><i data-piece="2"></i><i data-piece="3"></i><i data-piece="4"></i><i data-piece="5"></i><i data-piece="6"></i><i data-piece="7"></i><i data-piece="8"></i><i data-piece="9"></i><i data-piece="10"></i><i data-piece="11"></i></div><p>Question <span data-n>7</span> of 12</p><h1 data-q></h1></div><svg class="cdab" viewBox="0 0 170 150" aria-hidden="true"><path d="M10 160C-2 90 18 18 84 16s88 70 76 144z" fill="#fcb7c7"/><path d="M128 34c30 28 38 78 32 126h-34c14-40 18-86 2-126z" fill="#e795ab"/><ellipse cx="60" cy="74" rx="7" ry="10" fill="#2e2a3b"/><ellipse cx="106" cy="74" rx="7" ry="10" fill="#2e2a3b"/><circle cx="62" cy="70" r="2.500" fill="#fff"/><circle cx="108" cy="70" r="2.500" fill="#fff"/><path d="M73 92q10 10 20 0" fill="none" stroke="#2e2a3b" stroke-width="5" stroke-linecap="round"/><path d="M84 18C78 2 64-4 50 0c2 14 14 22 34 18zM86 18c2-18 18-28 36-24-2 18-16 28-36 24z" fill="#6fae83"/></svg></div><div class="stack" data-choices></div><div data-feedback aria-live="polite"></div></section>
-<nav class="bed" aria-label="Main"><button data-go="today"><svg><use href="#i-today"/></svg>Today</button><button data-go="document"><svg><use href="#i-lib"/></svg>Library</button><button class="plus" data-soon aria-label="Add a file"><svg><use href="#i-add"/></svg></button><button data-go="quiz"><svg><use href="#i-quiz"/></svg>Quiz</button><button data-soon><svg><use href="#i-prog"/></svg>Progress</button></nav></div>
 <div class="dir D" data-dir="d" data-len="std" hidden>
-<nav aria-label="Main"><button class="clay" data-go="today"><svg aria-hidden="true"><use href="#d-home"/></svg>Today</button><button class="clay" data-go="document"><svg aria-hidden="true"><use href="#d-book"/></svg>Library</button><button class="clay" data-go="quiz"><svg aria-hidden="true"><use href="#i-quiz"/></svg>Quiz</button><button class="clay" data-soon><svg aria-hidden="true"><use href="#d-cards"/></svg>Cards</button><button class="clay" data-soon><svg aria-hidden="true"><use href="#i-prog"/></svg>Progress</button><button class="clay dk plus" data-soon aria-label="Add a file"><svg aria-hidden="true"><use href="#i-add"/></svg></button></nav>
-<section class="scr today" data-screen="today"><div class="top"><div><p class="hand">About 25 minutes today</p><h1>Three stops, then you’re free</h1></div><div class="clay exam"><i>Biology midterm</i><b>9</b><span>days to go</span></div></div>
-<div class="trail"><svg class="way h" viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true"><path d="M250 235C330 285 380 215 450 195S610 62 700 78 860 190 930 195" fill="none" stroke="#d3d7bf" stroke-width="20" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M250 235C330 285 380 215 450 195S610 62 700 78 860 190 930 195" fill="none" stroke="#fffffa" stroke-width="13" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M250 235C330 285 380 215 450 195S610 62 700 78 860 190 930 195" fill="none" stroke="#ca6180" stroke-width="4" stroke-dasharray="2 15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><svg class="way v" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M300 120C700 170 860 300 730 420S260 520 250 700 520 900 760 860" fill="none" stroke="#d3d7bf" stroke-width="20" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M300 120C700 170 860 300 730 420S260 520 250 700 520 900 760 860" fill="none" stroke="#fffffa" stroke-width="13" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M300 120C700 170 860 300 730 420S260 520 250 700 520 900 760 860" fill="none" stroke="#ca6180" stroke-width="4" stroke-dasharray="2 15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-<button class="clay sky stop now" data-go="quiz"><svg class="o" viewBox="0 0 220 180" aria-hidden="true"><g filter="url(#clayo)" transform="rotate(-15 70 100)"><rect x="22" y="44" width="92" height="120" rx="22" fill="#fcb7c7"/></g><g filter="url(#clayo)" transform="rotate(-3 105 95)"><rect x="60" y="34" width="94" height="124" rx="22" fill="#f7dd97"/></g><g transform="rotate(10 145 95)"><rect filter="url(#clayo)" x="100" y="24" width="100" height="132" rx="24" fill="#fffffa"/><path filter="url(#clayo)" d="M150 116c-30-8-30-48 2-68 28 24 26 60-2 68z" fill="#8cc79a"/><path d="M150 132V74M150 98l12-12M150 108l-11-11" fill="none" stroke="#2e2a3b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g></svg><span class="t">Review 24 cards</span><p>8 minutes, mostly Biology</p><span class="clay dk go">Start here</span></button>
-<button class="stop s2" data-go="document"><svg class="o" viewBox="0 0 220 180" aria-hidden="true"><path filter="url(#clayo)" d="M110 52C80 32 46 32 20 40q-10 3-10 14v88q0 12 12 10c30-6 60-4 88 14 28-18 58-20 88-14q12 2 12-10V54q0-11-10-14c-26-8-60-8-90 12z" fill="#ca6180"/><path filter="url(#clayo)" d="M107 46C82 28 54 26 32 32q-8 2-8 11v82q0 9 9 8c26-4 52 0 74 15z" fill="#fffffa"/><path filter="url(#clayo)" d="M113 46c25-18 53-20 75-14q8 2 8 11v82q0 9-9 8c-26-4-52 0-74 15z" fill="#fffffa"/><path d="M42 60q24-3 46 7M42 82q24-3 46 7M42 104q20-3 34 4" fill="none" stroke="#2e2a3b" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path filter="url(#clayo)" d="M150 112c-20-12-16-40 8-52 16 20 12 44-8 52z" fill="#8cc79a"/></svg><span class="t">Reread the Calvin cycle</span><p>10 minutes, your weakest topic</p></button>
-<button class="stop s3" data-go="quiz"><svg class="o" viewBox="0 0 180 190" aria-hidden="true"><g transform="rotate(5 90 95)"><rect filter="url(#clayo)" x="24" y="24" width="132" height="154" rx="28" fill="#ca6180"/><rect filter="url(#clayo)" x="37" y="40" width="106" height="126" rx="18" fill="#fffffa"/><rect filter="url(#clayo)" x="58" y="10" width="64" height="34" rx="16" fill="#9ed3dc"/><g fill="none" stroke="#2e2a3b" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.500"><path d="M52 72l7 7 12-15M52 104l7 7 12-15M54 132l14 14M68 132l-14 14M88 73h38M88 105h38M88 139h24"/></g></g></svg><span class="t">Quiz yourself</span><p>7 minutes, 12 questions</p></button>
-<div class="stop end"><svg class="o" viewBox="0 0 244 190" aria-hidden="true"><g><rect filter="url(#clayo)" x="172" y="22" width="11" height="154" rx="5.500" fill="#cda143"/><path filter="url(#clayo)" d="M182 28c22-12 34 10 56 0v46c-22 10-34-12-56 0z" fill="#ca6180"/></g><path filter="url(#clayo)" d="M30 172C14 100 36 34 95 34s81 66 65 138q-2 10-12 10H42q-10 0-12-10z" fill="#fcb7c7"/><path filter="url(#clayo)" d="M146 124c14-4 22-14 26-28 4-13 22-9 20 5-3 24-18 40-42 46z" fill="#fcb7c7"/><path filter="url(#clayo)" d="M95 38C93 18 78 8 58 9c2 20 16 30 37 29zM97 38c2-20 16-28 36-25-4 18-17 27-36 25z" fill="#8cc79a"/><ellipse cx="58" cy="116" rx="10" ry="6" fill="#ca6180" opacity=".45"/><ellipse cx="132" cy="116" rx="10" ry="6" fill="#ca6180" opacity=".45"/><g class="calm"><ellipse cx="76" cy="98" rx="7" ry="9" fill="#2e2a3b"/><ellipse cx="114" cy="98" rx="7" ry="9" fill="#2e2a3b"/><circle cx="78" cy="94" r="2.500" fill="#fff"/><circle cx="116" cy="94" r="2.500" fill="#fff"/><path d="M86 115q9 9 18 0" fill="none" stroke="#2e2a3b" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g></svg></div></div>
-<div class="drawer"><div class="folders"><button class="clay folder sky" data-go="document"><span class="t">Biology</span><small>9 files</small></button><button class="clay folder gold" data-go="document"><span class="t">Economics</span><small>6 files</small></button><button class="clay folder lil" data-go="document"><span class="t">Computer Science</span><small>6 files</small></button><button class="clay folder cream" data-go="document"><span class="t">Unsorted</span><small>2 to sort</small></button></div><div class="clay dk front"><span class="t">Your subjects</span><button class="clay go" data-soon><svg aria-hidden="true"><use href="#i-add"/></svg>Add files</button></div></div></section>
-<section class="scr doc" data-screen="document" hidden><div class="bar"><button class="clay round" data-go="today" aria-label="Back to Today"><svg width="28" height="28"><use href="#i-back"/></svg></button><div><p class="hand">Biology, 14 slides</p><h1>Photosynthesis lecture</h1></div><div class="seg" role="group" aria-label="Notes length"><button data-len="short">Short</button><button data-len="std" aria-pressed="true">Standard</button><button data-len="long">Detailed</button></div><button class="clay dk go" data-go="quiz">Quiz me</button></div>
-<article class="clay spread"><div class="left"><div class="clay sky pic"><svg viewBox="0 0 400 230" role="img" aria-label="Diagram of a chloroplast with stacked thylakoids"><use href="#chloro" filter="url(#clayo)"/></svg></div><div><h2>Inside a chloroplast</h2><p>Slide 6. Thylakoid stacks sit inside the stroma.</p></div><div class="thumbs"><button class="clay " data-soon aria-label="Slide 4">4</button><button class="clay " data-soon aria-label="Slide 5">5</button><button class="clay dk" data-soon aria-label="Slide 6">6</button><button class="clay " data-soon aria-label="Slide 7">7</button><button class="clay " data-soon aria-label="Slide 8">8</button></div></div><div class="right"><h2>In short</h2><p>Plants turn light into stored chemical energy. It happens in two stages: one catches the light, the other builds sugar.</p><h2 class="opt">What to remember</h2><ul class="pts opt"><li class="">Light reactions run in the thylakoid membranes. They split water and release oxygen.<button class="clay sky cite" data-soon>Slide 6</button></li><li class="">The Calvin cycle runs in the stroma. It builds sugar from carbon dioxide.<button class="clay sky cite" data-soon>Slide 9</button></li><li class="">Closed stomata save water but slow photosynthesis.<button class="clay sky cite" data-soon>Slide 11</button></li><li class="more">ATP and NADPH carry energy from the first stage to the second.<button class="clay sky cite" data-soon>Slide 8</button></li></ul></div></article></section>
-<section class="scr quiz" data-screen="quiz" hidden><div class="beans" role="img" aria-label="Quiz progress, 12 questions"><i data-piece="0"></i><i data-piece="1"></i><i data-piece="2"></i><i data-piece="3"></i><i data-piece="4"></i><i data-piece="5"></i><i data-piece="6"></i><i data-piece="7"></i><i data-piece="8"></i><i data-piece="9"></i><i data-piece="10"></i><i data-piece="11"></i></div><div class="clay sky ask"><p class="hand" style="color:var(--ink)">Question <span data-n>7</span> of 12</p><h1 data-q></h1><svg class="o" viewBox="0 0 200 190" aria-hidden="true"><path filter="url(#clayo)" d="M30 172C14 100 36 34 95 34s81 66 65 138q-2 10-12 10H42q-10 0-12-10z" fill="#fcb7c7"/><path filter="url(#clayo)" d="M146 124c14-4 22-14 26-28 4-13 22-9 20 5-3 24-18 40-42 46z" fill="#fcb7c7"/><path filter="url(#clayo)" d="M95 38C93 18 78 8 58 9c2 20 16 30 37 29zM97 38c2-20 16-28 36-25-4 18-17 27-36 25z" fill="#8cc79a"/><ellipse cx="58" cy="116" rx="10" ry="6" fill="#ca6180" opacity=".45"/><ellipse cx="132" cy="116" rx="10" ry="6" fill="#ca6180" opacity=".45"/><g class="calm"><ellipse cx="76" cy="98" rx="7" ry="9" fill="#2e2a3b"/><ellipse cx="114" cy="98" rx="7" ry="9" fill="#2e2a3b"/><circle cx="78" cy="94" r="2.500" fill="#fff"/><circle cx="116" cy="94" r="2.500" fill="#fff"/><path d="M86 115q9 9 18 0" fill="none" stroke="#2e2a3b" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g><g class="joy"><path d="M66 100q9-13 18 0M106 100q9-13 18 0" fill="none" stroke="#2e2a3b" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.500"/><path d="M82 112q13 22 26 0z" fill="#9c3d5c"/></g></svg></div><div class="choices" data-choices></div><div data-feedback aria-live="polite"></div></section></div></main>
+<nav aria-label="Main"><button data-go="today"><i><svg aria-hidden="true"><use href="#d-home"/></svg></i>Today</button><button data-go="document"><i><svg aria-hidden="true"><use href="#d-book"/></svg></i>Library</button><button data-go="quiz"><i><svg aria-hidden="true"><use href="#i-quiz"/></svg></i>Quiz</button><button data-soon><i><svg aria-hidden="true"><use href="#i-prog"/></svg></i>Progress</button><button data-look><i><svg aria-hidden="true"><use href="#i-look"/></svg></i>Theme</button><button class="plus" data-soon><i><svg aria-hidden="true"><use href="#i-add"/></svg></i>Add</button></nav>
+<section class="today" data-screen="today"><div class="hero"><picture><source media="(max-width:900px)" srcset="img/hero-tall.webp"><img src="img/hero-wide.webp" alt="A clay tarsier hugging a giant pencil beside a tall stack of flashcards"></picture><div class="say"><p class="hand">Biology midterm in 9 days</p><h1>24 cards to&nbsp;go</h1><p>About 8 minutes. Most are on the Calvin cycle, your weakest topic.</p><button class="go" data-go="quiz">Start reviewing</button></div></div>
+<div class="subs"><div class="head"><h2>Your subjects</h2><button class="txt" data-soon>New subject</button></div><div class="tiles"><button data-go="document"><span><img src="img/biology.webp" alt="" width="720" height="460"></span><b>Biology</b>9 files, 18 cards due</button><button data-go="document"><span><img src="img/economics.webp" alt="" width="720" height="460"></span><b>Economics</b>6 files, 4 cards due</button><button data-go="document"><span><img src="img/computing.webp" alt="" width="720" height="460"></span><b>Computer Science</b>6 files, 2 cards due</button><button data-go="document"><span><img src="img/unsorted.webp" alt="" width="720" height="460"></span><b>Unsorted</b>2 files to sort</button></div></div></section>
+<section class="doc" data-screen="document" hidden><div class="src"><div class="cell"><div class="pos"><img src="img/chloroplast.webp" alt="Clay model of a chloroplast, a green dish holding stacks of round discs"><span class="tag" style="left:58%;top:7%;--h:16.500cqw">Thylakoid stack</span><span class="tag up" style="left:36.500%;top:92%;--h:24cqw">Stroma</span></div></div><div class="cap"><h2>Inside a chloroplast</h2><p>Slide 6 of 14. The light reactions happen in the stacks.</p></div><div class="thumbs"><button data-soon aria-label="Slide 4">4</button><button data-soon aria-label="Slide 5">5</button><button data-soon aria-label="Slide 6" aria-current=true>6</button><button data-soon aria-label="Slide 7">7</button><button data-soon aria-label="Slide 8">8</button><button data-soon aria-label="Slide 9">9</button></div></div>
+<article class="notes"><div class="bar"><button class="round" data-go="today" aria-label="Back to Today"><svg width="28" height="28"><use href="#i-back"/></svg></button><button class="go" data-go="quiz">Quiz me</button></div><p class="hand">Biology</p><h1>Photosynthesis</h1><div class="seg" role="group" aria-label="Notes length"><button data-len="short">Short</button><button data-len="std" aria-pressed="true">Standard</button><button data-len="long">Detailed</button></div><p class="lead">Plants turn light into stored chemical energy. It happens in two stages: one catches the light, the other builds sugar.</p><h2 class="opt">What to remember</h2><ul class="pts opt"><li class=""><span>Light reactions run in the thylakoid membranes. They split water and release oxygen.</span><button class="txt" data-soon>Slide 6</button></li><li class=""><span>The Calvin cycle runs in the stroma. It builds sugar from carbon dioxide.</span><button class="txt" data-soon>Slide 9</button></li><li class=""><span>Closed stomata save water but slow photosynthesis.</span><button class="txt" data-soon>Slide 11</button></li><li class="more"><span>ATP and NADPH carry energy from the first stage to the second.</span><button class="txt" data-soon>Slide 8</button></li></ul></article></section>
+<section class="quiz" data-screen="quiz" hidden><div class="stage"><img class="calm l" src="img/ask.webp" alt=""><img class="calm w" src="img/ask-wide.webp" alt=""><img class="joy l" src="img/yay.webp" alt=""><img class="joy w" src="img/yay-wide.webp" alt=""></div><div class="paper"><div class="beads" role="img" aria-label="Quiz progress, 12 questions"><i data-piece="0"></i><i data-piece="1"></i><i data-piece="2"></i><i data-piece="3"></i><i data-piece="4"></i><i data-piece="5"></i><i data-piece="6"></i><i data-piece="7"></i><i data-piece="8"></i><i data-piece="9"></i><i data-piece="10"></i><i data-piece="11"></i></div><p class="hand">Question <span data-n>7</span> of 12</p><h1 data-q></h1><div class="choices" data-choices></div><div data-feedback aria-live="polite"></div></div></section></div></main>
 <p class="toast" role="status" hidden>Not part of this preview</p>
+<dialog class="look" aria-labelledby="lk"><h2 id="lk">Theme</h2><div><button data-dir-to="a"><img src="img/theme-a.webp" alt="" width="590" height="410">Handmade</button><button data-dir-to="d"><img src="img/theme-d.webp" alt="" width="590" height="410">Paper and clay</button></div><button class="done">Done</button></dialog>
 <svg class="defs" aria-hidden="true"><defs>
 <filter id="clay" x="-20%" y="-30%" width="140%" height="185%" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency=".011 .014" numOctaves="1" seed="4" result="w"/>
@@ -429,7 +269,7 @@ svg{display:block;max-width:100%}
 <feComposite in="o" in2="SourceAlpha" operator="in" result="body"/>
 <feDropShadow in="SourceAlpha" dx="1" dy="4" stdDeviation="3" flood-color="#2e2a3b" flood-opacity=".28" result="sh"/>
 <feMerge><feMergeNode in="sh"/><feMergeNode in="body"/></feMerge></filter>
-<symbol id="i-today" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></g></symbol>
+<symbol id="i-look" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.800 0 2.300-1.300 1.600-2.500-.8-1.400.1-3 1.800-3H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><path d="M7.500 12h.01M9.500 7.800h.01M14.500 7.800h.01"/></g></symbol><symbol id="i-today" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></g></symbol>
 <symbol id="i-lib" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14M9 5v14M13.5 6l4.5 13M4 19h5"/></g></symbol>
 <symbol id="i-quiz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l2 2 3.5-4M4 16l2 2 3.5-4M13 7h7M13 16h7"/></g></symbol>
 <symbol id="i-prog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4 0 4-7 8-7s4-5 8-6M15.5 4.500H20V9"/></g></symbol>
@@ -456,10 +296,12 @@ const Q=[
 {q:'Where do the light-dependent reactions happen?',a:['In the stroma','In the thylakoid membranes','In the cell wall','In the stomata'],c:1,s:'Slide 6',e:'The light-dependent reactions happen in the thylakoid membranes, where water is split and oxygen is released.'},
 {q:'What does a plant save when its stomata close?',a:['Light','Sugar','Water','Oxygen'],c:2,s:'Slide 11',e:'Stomata usually close when the plant is short of water, which saves moisture but slows photosynthesis.'}]
 let dir='d',screen='today',timer
+const look=document.querySelector('.look')
+try{dir=localStorage.getItem('claynotes-theme')||dir}catch{/* storage can be blocked */}
 function show(){
  $$('.dir').forEach(d=>{d.hidden=d.dataset.dir!==dir;d.scrollTop=0})
  $$('[data-screen]').forEach(s=>s.hidden=s.dataset.screen!==screen)
- $$('.picker [data-dir-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dirTo===dir))
+ $$('[data-dir-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dirTo===dir))
  $$('.picker [data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===screen))
  $$('.dir [data-go]').forEach(b=>b.dataset.go===screen&&b.closest('nav')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
  try{history.replaceState(0,'','#'+dir+'-'+screen)}catch{/* the preview still works without it */}
@@ -489,12 +331,14 @@ function quiz(root,n){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
- if(b.dataset.dirTo){dir=b.dataset.dirTo;show()}
+ if(b.dataset.dirTo){dir=b.dataset.dirTo;try{localStorage.setItem('claynotes-theme',dir)}catch{/* storage can be blocked */}show()}
+ else if('look'in b.dataset)look.showModal()
+ else if(b.className==='done')look.close()
  else if(b.dataset.go){screen=b.dataset.go;show()}
  else if(b.dataset.len){$$('[data-len]',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',x===b));const p=b.closest('.dir');p.dataset.len=b.dataset.len}
  else if('soon'in b.dataset){const t=document.querySelector('.toast');t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,1800)}
 })
-const m=location.hash.match(/^#([abcd])-(today|document|quiz)$/);if(m){dir=m[1];screen=m[2]}
+const m=location.hash.match(/^#([ad])-(today|document|quiz)$/);if(m){dir=m[1];screen=m[2]}
 $$('.quiz').forEach(r=>quiz(r,0));show()
 }
 </script></body></html>
