@@ -15,6 +15,9 @@ A study app that turns your files into notes, quizzes and flashcards. Everything
 - **Sorts by subject:** make subjects yourself, upload straight into one, or let the app choose. It makes a new subject when none fits, and any file can be moved later.
 - **Subjects that look like yours:** any colour, 117 clay icons, or your own picture.
 - **Plans for exams:** topics are spread over the days before the date, and you can add the plan to your calendar.
+- **Picture cards:** cover the labels on a diagram, map or page of your file, and each one becomes a flashcard.
+- **More ways to practise:** a matching game, a topic map for each subject, and scratch paper for a Pencil, finger or mouse.
+- **Works with Anki:** save a subject's text cards as a file Anki can import.
 - **Cheers you on** with short messages, a streak for right answers in a row, and the days you studied.
 - **Keeps your mistakes** until you get them right on three different days.
 - **Also:** search, read aloud, a focus timer and backups.
