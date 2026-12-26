@@ -55,7 +55,7 @@ export function Library() {
       {subjects && files ? <SubjectGrid subjects={subjects} files={files} due={due ?? []} moving={moving && subjects.length > 1} add={() => setNaming(true)} /> : <GridLoading />}
       {unsorted.length > 0 && (
         <div className="panel">
-          <Head icon="puzzle-piece" title="Unsorted" />
+          <Head icon="folder-simple" title="Unsorted" />
           <FileList files={unsorted} />
         </div>
       )}

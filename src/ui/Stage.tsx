@@ -4,7 +4,7 @@ import { Mascot, Piece, type Pose } from './Mascot'
 
 type StageProps = { title: string; kick?: string; text?: ReactNode; pose: Pose; tone?: string; children?: ReactNode }
 
-/** The top of a screen: what it is, what to do, and the theme's character standing on it. */
+/** The top of a screen: what it is, what to do, and the otter standing on it. */
 export function Stage({ title, kick, text, pose, tone = 'sky', children }: StageProps) {
   const surface = useSurface(tone)
   return (

@@ -178,53 +178,6 @@ def group(p, rot=0, s=1):
     return root
 
 
-def grip(cx, cy, z, r, a0, a1, m):
-    """Three padded fingers wrapped round a post."""
-    for k in range(3):
-        zz = z + (k - 1) * .125
-        pts = [(cx + r * math.cos(a), cy + r * math.sin(a), zz) for a in [a0 + (a1 - a0) * i / 4 for i in range(5)]]
-        clay([tube(pts, .055, .05), ball(pts[-1], .085)], m, .018, .015, 3)
-
-
-def eye(x, z, y, look, shut):
-    if shut:
-        clay(tube([(x - .24, y - .27, z - .03), (x - .12, y - .34, z + .11), (x + .03, y - .36, z + .13), (x + .22, y - .3, z)], .045), mat(INK), .016, 0, 2)
-        return
-    c, d = Vector((x, y, z)), Vector(look).normalized()
-    clay(ball(c, .37), mat(WHITE, .35, .3), .025, .01, 3)
-    q = d.to_track_quat('Z', 'Y').to_euler()
-    for h, rad, dist, thick in ((GOLD, .29, .29, .1), (INK, .195, .355, .075)):
-        clay(ball(c + d * dist, (rad, rad, thick), q), mat(h, .25, .2), .016, 0, 3)
-    clay(ball(c + d * .42 + Vector((-.09, -.02, .1)), .055), mat(WHITE, .3, 0), .012, 0, 1)
-
-
-def tarsier(look=(-.25, -1, .05), shut=False, cling=True):
-    fur, face = mat(ROSE), mat(PINK)
-    clay([ball((.1, .05, 1.15), (.56, .5, .74)), ball((.36, -.02, .72), (.42, .46, .42)), ball((-.12, -.05, .72), (.38, .42, .4)), ball((.05, .02, 1.6), (.4, .38, .4))], fur, .035, .07, 10)
-    clay(ball((-.02, -.33, 1.12), (.33, .2, .47)), face, .025, .05, 6)
-    H = Vector((.05, -.12, 2.28))
-    clay([ball(H, (.8, .6, .58)), ball(H + Vector((0, -.05, .2)), (.62, .5, .5))], fur, .035, .06, 9)
-    for s in (-1, 1):
-        clay(ball(H + Vector((s * .82, .1, .42)), (.34, .12, .47), (0, s * .55, s * -.15)), fur, .025, .04, 5)
-        clay(ball(H + Vector((s * .84, -.02, .42)), (.21, .07, .33), (0, s * .55, s * -.15)), face, .02, .03, 4)
-        eye(H.x + s * .36, H.z + .07, H.y - .37, look, shut)
-    clay(ball(H + Vector((0, -.56, -.2)), (.27, .18, .17)), face, .02, .03, 5)
-    clay(ball(H + Vector((0, -.75, -.11)), (.075, .05, .05)), mat(DEEP), .012, 0, 2)
-    m = [(-.13, -.735, -.23), (-.05, -.755, -.27), (.05, -.755, -.27), (.13, -.735, -.23)] if not shut else [(-.17, -.71, -.19), (-.07, -.75, -.29), (.07, -.75, -.29), (.17, -.71, -.19)]
-    clay(tube([H + Vector(p) for p in m], .022), mat(INK), .01, 0, 1)
-    clay(tube([(.42, .3, .62), (.85, .4, .35), (1.15, .3, .14), (1.5, .05, .1), (1.6, -.4, .1), (1.25, -.62, .1), (1, -.42, .12)], .1, .06), fur, .025, .03, 5)
-    clay(ball((1, -.42, .14), (.15, .15, .13)), mat(DEEP), .02, .03, 3)
-    if cling:
-        px, py = -.72, -.3
-        clay(tube([(-.2, -.1, 1.62), (-.42, -.42, 1.7), (px + .1, py - .3, 1.72)], .15, .11), fur, .025, .04, 5)
-        clay(tube([(.42, -.12, 1.5), (.3, -.6, 1.26), (-.2, -.74, 1.18), (px + .16, py - .32, 1.2)], .16, .11), fur, .025, .04, 5)
-        clay(tube([(.35, -.3, .7), (.0, -.72, .62), (px + .12, py - .3, .52)], .19, .12), fur, .025, .04, 5)
-        for z in (1.72, 1.2, .52):
-            grip(px, py, z, .33, -.75, -2.55, face)
-        pencil((px, py, 0), 4.05)
-    return root
-
-
 def pencil(p, h, r=.27):
     x, y, z = p
     clay(cyl((x, y, z + (h - .75) / 2), r, h - .75, 6, .05), mat(GOLD), .03, .035, 3)
@@ -401,37 +354,6 @@ def shot(f):
 
 
 # Every picture is cut out, so it can stand on a clay card and poke over its edge
-@shot
-def hero():
-    group((1.5, 1.5, 0), -.3, .92)
-    pile()
-    group((0, 0, 0), .06, 1.06)
-    mound((-.72, -.3, .06), (.75, .6, .22), CREAM)
-    tarsier((-.55, -1, -.02))
-    lights()
-    shoot('hero', 1080, 1080, (.75, -16, 3.6), (.75, 0, 2.12), 112, alpha=True)
-
-
-@shot
-def results():
-    group((0, 0, 0), .1)
-    mound((-.72, -.3, .06), (.75, .6, .22), CREAM)
-    tarsier(shut=True)
-    lights()
-    shoot('results', 900, 1000, (.25, -16, 3.4), (.25, 0, 2.1), 118, alpha=True)
-
-
-@shot
-def faces():
-    """Small portraits that only appear after a question is answered."""
-    for name, h, mood in (('face-yes', 'C6DDBB', {'shut': True}), ('face-no', 'E9D6A6', {'look': (.7, -1, .1)})):
-        fresh()
-        stage(h)
-        tarsier(cling=False, **mood)
-        lights()
-        shoot(name, 360, 360, (.05, -12, 2.5), (.05, 0, 2.3), 135)
-
-
 @shot
 def things():
     for name, f, z, lens in (('biology', plant, 1.45, 70), ('economics', lambda: coins((0, 0, 0)), .72, 118), ('computing', lambda: computer((0, 0, 0)), .95, 92), ('unsorted', loose, .3, 165)):

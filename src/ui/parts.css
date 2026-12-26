@@ -6,8 +6,10 @@
 .app .round{border-radius:50%;background:var(--pill);color:var(--rose);box-shadow:var(--soft-clay)}
 .app .round svg{width:22px;height:22px}
 .app .go:has(svg){gap:10px}
-/* the 3D pieces used as icons */
-.app .bit{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #2e2a3b40)}
+/* the 3D pieces used as icons: white clay, tinted with one colour a theme */
+.app .bit{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 1.5px #2e2a3b4d)}
+.app .bit::before{content:'';display:block;height:100%;background:var(--bit) center/contain no-repeat,var(--tint);background-blend-mode:multiply;mask:var(--bit) center/contain no-repeat;-webkit-mask:var(--bit) center/contain no-repeat}
+.app{--tint:#c96f86}[data-theme=handmade] .app{--tint:#dd7393}[data-theme=otter] .app{--tint:#b9805f}.app .ink{--tint:#f4e9d6}.app .bit.gold{--tint:#f3bb45}
 .app .head{display:flex;align-items:center;gap:14px;margin-bottom:14px}.app .head h2{flex:1}
 .app .coin{width:54px;height:54px;flex:none;padding:7px;border-radius:20px 20px 20px 10px;background:var(--cover);box-shadow:var(--soft-clay);rotate:-4deg}
 .app .mascot{height:auto;user-select:none;pointer-events:none;filter:drop-shadow(0 9px 7px #2e2a3b33)}
@@ -37,7 +39,7 @@
 .app .week .now{color:#fff}.app .week .now i{outline:2.5px solid #ffe3a3;outline-offset:2px}
 .app .saved{display:inline-flex;align-items:center;gap:6px;font-size:15.5px;margin:0 14px 0 0;min-height:46px;vertical-align:middle}.app .saved b{color:#fff}.app .saved svg{width:21px;height:21px;color:#b8e0b5}
 .app .todo{display:grid;grid-template-columns:44px 1fr auto}.app .todo .bit{width:44px;height:44px}
-.app .nothing{display:flex;align-items:center;gap:16px}.app .nothing .mascot{width:112px;flex:none}.app .nothing .txt{margin-top:12px}.app .nothing .lead{margin:0}
+.app .nothing{display:flex;align-items:center;gap:16px}.app .nothing>div{min-width:0;flex:1}.app .nothing .txt{white-space:normal;text-align:center}.app .nothing .mascot{width:112px;flex:none}.app .nothing .txt{margin-top:12px}.app .nothing .lead{margin:0}
 /* subjects */
 .app .subjects em,.app .scope em{font-style:normal;font-weight:800;font-size:14px;line-height:1;padding:8px 12px;border-radius:14px;background:#fffdf4;color:#2e2a3b;box-shadow:var(--soft-clay)}
 .app .subjects em{position:absolute;right:11px;bottom:12px;padding:7px 10px;font-size:13.5px}
@@ -54,7 +56,7 @@
 /* files */
 .app .files{display:grid;gap:12px;margin-top:12px}
 .app .files li,.app .files li:first-child{border:0;padding:4px 14px 4px 10px;border-radius:24px;background:var(--row);box-shadow:var(--soft-clay)}
-.app .kind{width:58px;height:58px;padding:6px;border-radius:20px;box-shadow:var(--soft-clay)}
+.app .kind{place-content:stretch;width:58px;height:58px;padding:6px;border-radius:20px;box-shadow:var(--soft-clay)}
 /* choosing what to study */
 .app .search{border:0;border-radius:26px;background:var(--well);box-shadow:var(--dent)}
 .app .picker{display:grid;gap:18px}.app .picker .search{margin:0}
@@ -219,3 +221,6 @@
 .app .week i{max-width:32px}}
 .app .review .feedback{justify-content:center}.app .results h2:not(:first-child){margin-bottom:12px}.app .results .topics+h2{margin-top:22px}
 [data-theme=handmade] .hero .say>p:not(.kick){max-width:12.5em}@media(max-width:600px){[data-theme=handmade] .hero .say>p:not(.kick){max-width:none}}
+/* the desk scene is taller than the others */
+[data-theme=clay] .board .hero .art{width:46%;right:16px}[data-theme=clay] .board .hero .say p:not(.kick){max-width:15.5em}
+@media(max-width:900px) and (min-width:601px){[data-theme=clay] .board .hero .art{width:auto;height:84%;right:14px}[data-theme=clay] .board .hero .say{width:40%}}

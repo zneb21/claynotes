@@ -91,7 +91,7 @@ export function Quiz() {
         }}
       >
         <div className="panel">
-          <Head icon="books" title="What to cover" />
+          <Head icon="book-open" title="What to cover" />
           <ScopePicker subjects={subjects} files={files} unit="question" count={(s) => ({ total: tally.get(s) ?? 0 })} choose={{ value: title ? scope : '', set: cover }} />
           {topicList.length > 1 && (
             <fieldset className="topic-pick">

@@ -71,11 +71,11 @@ export function ScopePicker({ subjects, files, count, unit, choose, open }: Prop
         <input type="search" value={query} placeholder="Find a subject or file" aria-label="Find a subject or file" autoComplete="off" onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()} />
       </label>
       <div className="scopes" role={choose && 'group'} aria-label={choose && 'What to cover'}>
-        {!words.length && <Tile name="Everything" scope="" tone="sky" piece="backpack" counts={count('')} {...tile} />}
+        {!words.length && <Tile name="Everything" scope="" tone="sky" piece="books" counts={count('')} {...tile} />}
         {tiles.map((s) => (
           <Tile key={s.id} name={s.name} scope={`subject:${s.id}`} subject={s} tone="" counts={count(`subject:${s.id}`)} {...tile} />
         ))}
-        {loose && <Tile name="Unsorted" scope="subject:" tone="sand" piece="puzzle-piece" counts={count('subject:')} {...tile} />}
+        {loose && <Tile name="Unsorted" scope="subject:" tone="sand" piece="folder-simple" counts={count('subject:')} {...tile} />}
       </div>
       {shownFiles.length > 0 && (
         <>

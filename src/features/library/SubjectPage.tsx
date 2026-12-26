@@ -85,7 +85,7 @@ export function SubjectPage({ id }: { id: string }) {
         }}
       >
         <div className="panel-top">
-          <Head icon="books" title="Files" />
+          <Head icon="folder-simple" title="Files" />
           <button className="go" onClick={() => input.current?.click()}>
             Add files
           </button>
@@ -107,7 +107,7 @@ export function SubjectPage({ id }: { id: string }) {
       </div>
       <Exams subjectId={id} />
       <div className="panel">
-        <Head icon="star" title="Flashcards" />
+        <Head icon="cards" title="Flashcards" />
         <CardList cards={cards} categoryId={id} study={`cards/subject:${id}`} />
       </div>
       {editing && <SubjectDialog subject={subject} close={() => setEditing(false)} deleted={() => go('library')} />}

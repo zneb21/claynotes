@@ -1,13 +1,11 @@
 import type { Category } from '../data/db'
-import { heroUrl } from './Mascot'
+import { poseUrl } from './Mascot'
 import { pieceUrl } from './pictures'
 import { useTheme, type Theme } from '../app/theme'
 import clayCoins from './art/coins.webp'
 import clayComputer from './art/computer.webp'
-import hero from './art/hero.webp'
 import clayPapers from './art/papers.webp'
 import clayPlant from './art/plant.webp'
-import otterHero from './otter/otter-hero.webp'
 import kelp from './otter/otter-kelp.webp'
 
 const clay = { coins: clayCoins, computer: clayComputer, papers: clayPapers, plant: clayPlant }
@@ -39,9 +37,10 @@ export function SubjectArt({ subject: { picture, photo } }: { subject: Pick<Cate
   )
 }
 
-const heroes: Record<Theme, [string | undefined, number, number]> = { clay: [hero, 820, 980], handmade: [heroUrl, 1109, 847], otter: [otterHero, 964, 956] }
+/** The same otter in a scene for each theme: at its desk, with a friend, or in the pond. */
+const heroes: Record<Theme, [string, number, number]> = { clay: ['otter-desk', 876, 860], handmade: ['otter-pair', 1176, 584], otter: ['otter-hero', 844, 756] }
 
 export function HeroArt() {
-  const [src, width, height] = heroes[useTheme()]
-  return <img className="art" src={src} alt="" width={width} height={height} />
+  const [name, width, height] = heroes[useTheme()]
+  return <img className="art" src={poseUrl(name)} alt="" width={width} height={height} />
 }
