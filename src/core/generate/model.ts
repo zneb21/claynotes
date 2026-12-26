@@ -150,8 +150,8 @@ export async function writeTopic(ask: Ask, topic: TopicParts, rules: Draft, onCh
     onChunk(i, chunks.length)
     const passage = parts.map((p) => p.text).join('\n\n')
     if (passage.length < 200) continue
-    const wantNotes = clamp(passage.length / 500, 2, 5)
-    const wantQuestions = clamp(passage.length / 450, 2, 5)
+    const wantNotes = clamp(passage.length / 350, 3, 6)
+    const wantQuestions = clamp(passage.length / 250, 3, 6)
     const user = `Passage:\n${passage}`
     notes.push(...acceptNotes(field(readJson(await ask(notesPrompt(wantNotes), user, object({ notes: list(noteShape, wantNotes) }))), 'notes'), parts, topic.name))
     let good: DraftItem[] = []
