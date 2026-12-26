@@ -142,6 +142,18 @@ White on your rose is about 3.8:1, below the 4.5:1 needed for normal text, which
 - **Accessibility:** right and wrong use an icon and text, never color alone.
 - **Screens:** Today, Library, Category, Document (source beside notes), Quiz setup, Quiz, Results, Flashcards, Progress, Settings (models, storage, backup).
 
+### Design quality bar
+
+The design must be top tier: distinctive, polished and never bland or generic. The Phase 0 device test page is a throwaway tool and is not the app's design.
+
+- **Direction first:** Phase 1 starts with three clearly different visual directions for the Today, Document and Quiz screens. One is chosen before any app screen is built.
+- **Own identity:** a drawn mascot with several moods, custom illustrations and icons, and a chosen typeface pair bundled for offline use. No stock icon grids, default fonts or repeated identical card rows.
+- **Layout with a point of view:** each screen has one clear focus and a composition that suits its job, designed for iPad landscape and portrait instead of a stretched phone or web page.
+- **Every state is designed:** empty, loading, generating, partial, error, offline, success, first use, very long text and hundreds of items.
+- **Touch and motion:** clay presses, card flips and swipes, answer feedback and a results reveal, all interruptible and fast, with a reduced-motion version.
+- **Words count:** button labels, errors and empty screens are short, warm and specific.
+- **Reviewed every phase:** real screenshots at iPad size are critiqued for hierarchy, spacing, type, color, contrast and consistency, then fixed before the phase closes.
+
 ## Phases
 
 Each phase ends with a check that must pass before the next.
@@ -149,7 +161,7 @@ Each phase ends with a check that must pass before the next.
 | # | Work | Done when |
 |---|---|---|
 | **0. Prove the risky parts** | Throwaway test page: load models on the laptop and both iPads, generate 20 questions from a real file, transcribe 10 minutes of video, reopen in airplane mode | We have measured results and fixed the model per device. The M2 result decides the design. A failure on the A16 alone doesn't block anything |
-| **1. Foundation** | Repo, `CLAUDE.md`, CI, clay components, navigation, database, install and offline support | Installs on the M2 and opens in airplane mode, with a quick check on the A16 |
+| **1. Foundation** | Choose a visual direction, then repo, `CLAUDE.md`, CI, clay components, navigation, database, install and offline support | The chosen direction meets the design quality bar on the M2, and the app installs and opens in airplane mode, with a quick check on the A16 |
 | **2. Library** | Upload PDF, DOCX, PPTX and text; create and manage categories, upload into them, move files by hand; basic keyword auto-detect; **backup and restore** | All sorting methods work, and a backup restores perfectly on another device |
 | **3. Core study loop** | Rules engine, notes, quiz, scoring, results, flashcards with FSRS, Today | A full study session works with no AI model |
 | **4. Offline AI** | Model manager, local generation, checks, paste-in, smarter auto-detect | At least 80% of 50 sampled questions are judged usable, on the laptop and on the M2 |

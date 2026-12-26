@@ -7,6 +7,7 @@ Offline study app: files in, notes, quizzes and flashcards out. Full plan: `docs
 - Works offline after first setup. No API keys, servers, analytics or runtime CDN requests. The only network use is the user-started model download.
 - iPad Air M2 is the main target. The A16 iPad is a tester and never limits the M2 version.
 - Every feature must work with no AI model, through the rules engine.
+- Design must be top tier, never bland or generic. Every UI change meets the "Design quality bar" in `docs/plan.md`, including empty, loading, error and offline states.
 - A category chosen by the user is never changed by auto-detect.
 - Browser data is tied to the origin and to the `/claynotes/` path. Do not rename the repo or change database names without a migration.
 - Never commit study files, transcripts or backups. Test fixtures use original content only.
