@@ -1,7 +1,7 @@
 import { planExam, daysUntil, type StudyDay } from '../core/plan/plan'
 import { dayOf, topicKey } from '../core/grade/progress'
 import { listCategories } from './categories'
-import { db, fresh, type Exam } from './db'
+import { db, ofFiles, fresh, type Exam } from './db'
 import { listDocuments } from './documents'
 import { getProgress } from './study'
 
@@ -29,7 +29,7 @@ export async function listExamPlans(progress?: Awaited<ReturnType<typeof getProg
     if (!subject || daysLeft < 0) continue
     const own = files.filter((f) => f.categoryId === subject.id && f.status === 'ready').map((f) => f.id)
     // In the order they are taught, so an exam nobody has studied for yet starts at the beginning.
-    const questions = (await db.questions.where('documentId').anyOf(own).toArray())
+    const questions = (await ofFiles(db.questions, own))
       .filter((q) => !q.deletedAt)
       .sort((a, b) => own.indexOf(a.documentId) - own.indexOf(b.documentId) || a.part - b.part)
     const pairs = new Map(questions.map((q) => [topicKey(q.documentId, q.topic), q.topic]))

@@ -42,10 +42,8 @@ export function Quiz() {
     )
 
   const [kind, id] = scope.split(':')
-  const inScope = questions.filter((q) => {
-    const file = files.find((f) => f.id === q.documentId)
-    return kind === 'file' ? q.documentId === id : kind === 'subject' ? file?.categoryId === id : true
-  })
+  const home = new Map(files.map((f) => [f.id, f.categoryId]))
+  const inScope = kind === 'file' || kind === 'subject' ? questions.filter((q) => (kind === 'file' ? q.documentId : home.get(q.documentId)) === id) : questions
   const title = kind === 'file' ? files.find((f) => f.id === id)?.name : kind === 'subject' ? (id ? subjects.find((s) => s.id === id)?.name : files.some((f) => !f.categoryId) ? 'Unsorted' : undefined) : undefined
   const topicList = kind === 'file' ? [...new Set(inScope.map((q) => q.topic))] : []
   const want = { types, difficulty, topics }
@@ -56,7 +54,6 @@ export function Quiz() {
 
   // Counted once for every tile, because a library can hold thousands of questions.
   const tally = new Map<string, number>()
-  const home = new Map(files.map((f) => [f.id, f.categoryId]))
   for (const q of questions) for (const s of ['', `subject:${home.get(q.documentId) ?? ''}`, `file:${q.documentId}`]) tally.set(s, (tally.get(s) ?? 0) + 1)
   const cover = (next: string) => {
     setScope(next)

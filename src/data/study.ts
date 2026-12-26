@@ -4,13 +4,13 @@ import { dayOf, GOAL_DAYS, progressByTopic, topicKey } from '../core/grade/progr
 import { confidence, findMistakes, type Mistake } from '../core/grade/mistakes'
 import { isCorrect } from '../core/grade/grade'
 import { dueCards, nextReview, type RatingValue } from '../core/schedule/schedule'
-import { db, fresh, type Answer, type Attempt, type Card, type Cover, type Note, type Question, type Source } from './db'
+import { db, fresh, ofFiles, type Answer, type Attempt, type Card, type Cover, type Note, type Question, type Source } from './db'
 import { listDocuments } from './documents'
 
 const alive = <T extends { deletedAt: number }>(rows: T[]) => rows.filter((r) => !r.deletedAt)
 
 export const listNotes = async (documentId: string) => alive(await db.notes.where('documentId').equals(documentId).toArray()).sort((a, b) => a.order - b.order)
-export const listQuestions = async (documentIds: string[]) => alive(await db.questions.where('documentId').anyOf(documentIds).toArray())
+export const listQuestions = async (documentIds: string[]) => alive(await ofFiles(db.questions, documentIds))
 
 /**
  * Saves what an engine wrote. Anything you edited stays, and so does the history of
@@ -88,11 +88,8 @@ export const addPictureCards = (about: { title: string; documentId: string; cate
 export async function getTopicMap(categoryId: string) {
   const files = (await listDocuments()).filter((d) => d.categoryId === categoryId).reverse()
   const ids = files.map((d) => d.id)
-  const [parts, answers, questions] = await Promise.all([
-    db.parts.where('documentId').anyOf(ids).toArray(),
-    db.answers.where('documentId').anyOf(ids).toArray(),
-    db.questions.where('documentId').anyOf(ids).filter((q) => !q.deletedAt && !q.reported).toArray(),
-  ])
+  const [parts, answers, stored] = await Promise.all([ofFiles(db.parts, ids), ofFiles(db.answers, ids), ofFiles(db.questions, ids)])
+  const questions = alive(stored).filter((q) => !q.reported)
   const progress = progressByTopic(answers)
   const asked = Map.groupBy(questions, (q) => topicKey(q.documentId, q.topic))
   return files.map((file) => {
@@ -220,12 +217,12 @@ export async function getSubjectFacts(categoryId: string) {
   const files = (await listDocuments()).filter((d) => d.categoryId === categoryId)
   const ids = files.map((d) => d.id)
   const [notes, questions, parts, cards, due, answers] = await Promise.all([
-    db.notes.where('documentId').anyOf(ids).filter((n) => !n.deletedAt).count(),
-    db.questions.where('documentId').anyOf(ids).filter((q) => !q.deletedAt && !q.reported).count(),
-    db.parts.where('documentId').anyOf(ids).toArray(),
+    ofFiles(db.notes, ids),
+    ofFiles(db.questions, ids),
+    ofFiles(db.parts, ids),
     listCards({ categoryId }),
     listDue({ categoryId }),
-    db.answers.where('documentId').anyOf(ids).toArray(),
+    ofFiles(db.answers, ids),
   ])
   const topics = new Set(parts.filter((p) => !p.deletedAt && p.topic).map((p) => topicKey(p.documentId, p.topic)))
   const progress = progressByTopic(answers)
@@ -233,8 +230,8 @@ export async function getSubjectFacts(categoryId: string) {
     files: files.length,
     pages: files.reduce((n, d) => n + d.partCount, 0),
     last: Math.max(0, ...files.map((d) => d.createdAt)),
-    notes,
-    questions,
+    notes: alive(notes).length,
+    questions: alive(questions).filter((q) => !q.reported).length,
     cards: cards.length,
     due: due.length,
     answered: answers.length,

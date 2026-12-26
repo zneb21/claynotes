@@ -132,6 +132,9 @@ export type Original = { id: string; blob: Blob }
 /** Safari refuses files in its database in some modes, such as private browsing, so the plain bytes are kept there. */
 export type StoredOriginal = Original | { id: string; bytes: ArrayBuffer; type: string; name: string }
 
+/** Everything that belongs to these files. Asking file by file lets the database hand over whole lists at once, which is many times faster than `anyOf`. */
+export const ofFiles = async <T extends { documentId: string }>(table: EntityTable<T & { id: string }, 'id'>, ids: string[]): Promise<T[]> => (await Promise.all(ids.map((id) => table.where('documentId').equals(id).toArray()))).flat()
+
 export const recordTables = ['categories', 'documents', 'parts', 'notes', 'questions', 'cards', 'reviews', 'attempts', 'answers', 'exams', 'pictures'] as const
 export type RecordTable = (typeof recordTables)[number]
 
