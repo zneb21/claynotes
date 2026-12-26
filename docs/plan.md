@@ -37,7 +37,8 @@ Your answers set these rules:
 1. **Make your own:** create, rename, recolor, reorder, merge or delete categories at any time, even while empty.
 2. **Upload straight into one:** open a category and add files there. They stay there, and auto-detect is skipped.
 3. **Sort by hand:** drag a file onto a category, use "Move to…", or select several files and move them together.
-4. **Auto-detect:** files uploaded from the main Library are matched to your existing categories, or a new name is suggested. You can accept, change or undo it. Low confidence goes to "Unsorted" instead of guessing.
+4. **Auto-detect:** files uploaded from the plus button go to the subject that fits, or a new subject is made when you do not have it yet. You can undo it, or move the file at any time. Unclear files go to "Unsorted" instead of guessing.
+5. **Make it yours:** any colour, one of 117 clay icons, or your own picture.
 
 - Each file has one category. Its notes, quizzes and flashcards move with it.
 - Auto-detect never moves a file you placed yourself, and it learns from your corrections. It can be switched off in Settings.
