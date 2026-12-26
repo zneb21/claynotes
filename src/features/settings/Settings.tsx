@@ -58,7 +58,7 @@ export function Settings() {
           <input type="checkbox" role="switch" checked={sorting} onChange={(e) => autoSort.set(e.target.checked)} />
           Sort new files into subjects for me
         </label>
-        <p className="hint">Files you place yourself always stay where you put them.</p>
+        <p className="hint">A new subject is made when none fits. Files you place yourself always stay where you put them.</p>
       </div>
       <div className="panel">
         <h2>Offline and storage</h2>

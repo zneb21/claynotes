@@ -50,6 +50,7 @@ export function AddDialog({ to, close }: { to: string; close: () => void }) {
           ))}
         </select>
       </label>
+      {auto && !target && <p className="hint">Goes to the subject that fits, or a new one is made for it. You can move it any time.</p>}
       {view === 'files' ? (
         <>
           <button

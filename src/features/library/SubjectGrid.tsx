@@ -1,51 +1,56 @@
 import { useState, type DragEvent } from 'react'
-import { addFiles } from '../../app/intake'
-import { toast } from '../../app/toast'
 import { moveCategory } from '../../data/categories'
 import type { Category, Doc } from '../../data/db'
 import { Icon } from '../../ui/Icon'
 import { SubjectArt } from '../../ui/Art'
+import { useSurface } from '../../ui/color'
+import { addTo } from './addTo'
 import { DRAG_TYPE } from './FileList'
 import { plural } from './labels'
 import { moveTo } from './MoveDialog'
 
-export function SubjectGrid({ subjects, files, moving = false }: { subjects: Category[]; files: Doc[]; moving?: boolean }) {
-  const [over, setOver] = useState('')
-  const count = (id: string) => files.filter((f) => f.categoryId === id).length
+function Tile({ subject, files }: { subject: Category; files: Doc[] }) {
+  const [over, setOver] = useState(false)
+  const surface = useSurface(subject.color)
+  const count = files.filter((f) => f.categoryId === subject.id).length
 
-  async function drop(e: DragEvent, subject: Category) {
+  async function drop(e: DragEvent) {
     e.preventDefault()
-    setOver('')
+    setOver(false)
     const moved = e.dataTransfer.getData(DRAG_TYPE)
     if (moved) {
       const ids = JSON.parse(moved) as string[]
       return moveTo(files.filter((f) => ids.includes(f.id)), subject.id, subject.name)
     }
-    const dropped = [...e.dataTransfer.files]
-    if (!dropped.length) return
-    const { added, problems } = await addFiles(dropped, subject.id)
-    toast(problems[0] ?? `Added ${plural(added.length, 'file')} to ${subject.name}`)
+    await addTo(subject, [...e.dataTransfer.files])
   }
 
+  return (
+    <a
+      href={`#/library/${subject.id}`}
+      className={surface.className}
+      style={surface.style}
+      data-over={over || undefined}
+      onDragOver={(e) => {
+        e.preventDefault()
+        setOver(true)
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => void drop(e)}
+    >
+      <SubjectArt subject={subject} />
+      <b>{subject.name}</b>
+      <span>{count ? plural(count, 'file') : 'No files yet'}</span>
+    </a>
+  )
+}
+
+export function SubjectGrid({ subjects, files, moving = false }: { subjects: Category[]; files: Doc[]; moving?: boolean }) {
   return (
     <ul className="subjects">
       {subjects.map((s, i) => (
         <li key={s.id}>
-          <a
-            href={`#/library/${s.id}`}
-            className={s.color}
-            data-over={over === s.id || undefined}
-            onDragOver={(e) => {
-              e.preventDefault()
-              setOver(s.id)
-            }}
-            onDragLeave={() => setOver('')}
-            onDrop={(e) => void drop(e, s)}
-          >
-            <SubjectArt picture={s.picture} />
-            <b>{s.name}</b>
-            <span>{count(s.id) ? plural(count(s.id), 'file') : 'No files yet'}</span>
-          </a>
+          <Tile subject={s} files={files} />
           {moving && (
             <div className="move">
               <button disabled={i === 0} aria-label={`Move ${s.name} earlier`} onClick={() => void moveCategory(s.id, -1)}>

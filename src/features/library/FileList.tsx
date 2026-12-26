@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { reading, retry } from '../../app/intake'
 import { toast } from '../../app/toast'
-import { addCategory, listCategories } from '../../data/categories'
-import { colors, pictures, type Doc } from '../../data/db'
+import { subjectNamed } from '../../app/autoSubject'
+import type { Doc } from '../../data/db'
 import { moveDocuments } from '../../data/documents'
 import { Icon } from '../../ui/Icon'
 import { FileDialog, removeFiles } from './FileDialog'
@@ -12,10 +12,7 @@ import { MoveDialog } from './MoveDialog'
 export const DRAG_TYPE = 'application/x-claynotes-files'
 
 async function acceptSuggestion(name: string, files: Doc[]) {
-  const subjects = await listCategories()
-  const existing = subjects.find((s) => s.name.toLowerCase() === name.toLowerCase())
-  const n = subjects.length
-  const id = existing?.id ?? (await addCategory({ name, color: colors[n % colors.length]!, picture: pictures[n % pictures.length]! }))
+  const { id } = await subjectNamed(name)
   const undo = await moveDocuments(files.map((f) => f.id), id)
   toast(`Moved ${plural(files.length, 'file')} to ${name}`, undo)
 }
@@ -31,14 +28,19 @@ function State({ file }: { file: Doc }) {
       </span>
     )
   if (file.status === 'failed') return <span className="bad">{file.error}</span>
-  return <span>{summary(file)}</span>
+  return (
+    <span>
+      {summary(file)}
+      {file.categoryId && file.placedBy === 'auto' && ' · Sorted for you'}
+    </span>
+  )
 }
 
 export function FileList({ files }: { files: Doc[] }) {
   const [picking, setPicking] = useState(false)
   const [picked, setPicked] = useState<string[]>([])
   const [open, setOpen] = useState<Doc>()
-  const [moving, setMoving] = useState(false)
+  const [moving, setMoving] = useState<Doc[]>()
   const chosen = files.filter((f) => picked.includes(f.id))
   const done = () => {
     setPicking(false)
@@ -55,7 +57,7 @@ export function FileList({ files }: { files: Doc[] }) {
             <button className="txt" onClick={() => setPicked(files.map((f) => f.id))}>
               Select all
             </button>
-            <button className="txt" disabled={!chosen.length} onClick={() => setMoving(true)}>
+            <button className="txt" disabled={!chosen.length} onClick={() => setMoving(chosen)}>
               Move
             </button>
             <button
@@ -115,6 +117,11 @@ export function FileList({ files }: { files: Doc[] }) {
                 Try again
               </button>
             )}
+            {!picking && f.status !== 'failed' && (
+              <button className="txt" aria-label={`Move ${f.name}`} onClick={() => setMoving([f])}>
+                Move
+              </button>
+            )}
             <button className="round" aria-label={`Options for ${f.name}`} onClick={() => setOpen(f)}>
               <Icon name="more" />
             </button>
@@ -122,7 +129,7 @@ export function FileList({ files }: { files: Doc[] }) {
         ))}
       </ul>
       {open && <FileDialog file={open} close={() => setOpen(undefined)} />}
-      {moving && <MoveDialog files={chosen} close={() => setMoving(false)} moved={done} />}
+      {moving && <MoveDialog files={moving} close={() => setMoving(undefined)} moved={done} />}
     </>
   )
 }

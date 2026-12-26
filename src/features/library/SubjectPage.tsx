@@ -1,24 +1,30 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useState } from 'react'
-import { adding } from '../../app/adding'
+import { useRef, useState } from 'react'
 import { go } from '../../app/route'
 import { getCategory } from '../../data/categories'
 import { listCards } from '../../data/study'
 import { listDocuments } from '../../data/documents'
+import { accepted } from '../../core/ingest/types'
+import { useSurface } from '../../ui/color'
 import { SubjectArt } from '../../ui/Art'
 import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
 import { CardList } from '../cards/CardList'
 import { quizScope } from '../../app/quizStart'
+import { addTo } from './addTo'
 import { Exams } from './Exams'
 import { FileList } from './FileList'
 import { SubjectDialog } from './SubjectDialog'
+import { SubjectFacts } from './SubjectFacts'
 
 export function SubjectPage({ id }: { id: string }) {
   const subject = useLiveQuery(() => getCategory(id), [id])
   const files = useLiveQuery(async () => (await listDocuments()).filter((d) => d.categoryId === id), [id])
   const cards = useLiveQuery(() => listCards({ categoryId: id }), [id])
   const [editing, setEditing] = useState(false)
+  const [over, setOver] = useState(false)
+  const input = useRef<HTMLInputElement>(null)
+  const surface = useSurface(subject?.color ?? 'sky')
   if (subject === undefined) return <section className="page" role="status" aria-label="Loading subject" />
   if (!subject)
     return (
@@ -34,20 +40,47 @@ export function SubjectPage({ id }: { id: string }) {
         <Icon name="back" />
         Library
       </a>
-      <header className={`banner ${subject.color}`}>
+      <header className={`banner ${surface.className}`} style={surface.style}>
         <h1>{subject.name}</h1>
-        <SubjectArt picture={subject.picture} />
+        <SubjectArt subject={subject} />
         <button className="go alt" onClick={() => setEditing(true)}>
           Edit
         </button>
       </header>
-      <div className="panel">
+      <SubjectFacts subject={subject} />
+      <div
+        className="panel drop-here"
+        data-over={over || undefined}
+        onDragOver={(e) => {
+          if (!e.dataTransfer.types.includes('Files')) return
+          e.preventDefault()
+          setOver(true)
+        }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => {
+          e.preventDefault()
+          setOver(false)
+          void addTo(subject, [...e.dataTransfer.files])
+        }}
+      >
         <div className="panel-top">
           <h2>Files</h2>
-          <button className="txt" onClick={() => adding.set({ to: id })}>
+          <button className="go" onClick={() => input.current?.click()}>
             Add files
           </button>
         </div>
+        <input
+          ref={input}
+          type="file"
+          multiple
+          hidden
+          accept={accepted}
+          aria-label={`Files for ${subject.name}`}
+          onChange={(e) => {
+            void addTo(subject, [...(e.target.files ?? [])])
+            e.target.value = ''
+          }}
+        />
         {files?.length === 0 && <p className="lead">No files yet. Anything you add here stays in {subject.name}.</p>}
         {!!files?.length && <FileList files={files} />}
       </div>

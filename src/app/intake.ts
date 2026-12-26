@@ -4,10 +4,12 @@ import { kindOf, ReadError } from '../core/ingest/types'
 import { NEEDS_LISTENER } from '../ai/models'
 import { listCategories } from '../data/categories'
 import { db, type Doc } from '../data/db'
-import { addDocument, clearOldDeleted, listDocuments, listParts, placeAutomatically, savePart, saveReading, updateDocument } from '../data/documents'
+import { addDocument, clearOldDeleted, listDocuments, listParts, moveDocuments, placeAutomatically, removeCategory, savePart, saveReading, updateDocument } from '../data/documents'
 import { saveDraft } from '../data/study'
+import { subjectNamed } from './autoSubject'
 import { autoSort, speechLanguage } from './prefs'
 import { store } from './store'
+import { toast } from './toast'
 import { improveNew, startWriting } from './writer'
 
 /** How far each file has been read, from 0 to 1. Only kept while the app is open. */
@@ -50,6 +52,7 @@ export async function addFiles(files: File[], categoryId: string): Promise<Added
   return out
 }
 
+/** Puts a new file in the subject that fits, making the subject when you do not have it yet. Unclear files stay in Unsorted. */
 async function sort(doc: Doc) {
   if (doc.placedBy === 'you' || doc.categoryId || !autoSort.get()) return
   const textOf = async (id: string) => (await listParts(id)).map((p) => `${p.title}\n${p.text}`).join('\n').slice(0, 20_000)
@@ -62,7 +65,15 @@ async function sort(doc: Doc) {
     })),
   )
   const match = categorize(`${doc.name}\n${await textOf(doc.id)}`, subjects)
-  await placeAutomatically(doc.id, match.id, match.suggestion)
+  if (!match.id && !match.suggestion) return
+  const { id, made } = match.id ? { id: match.id, made: false } : await subjectNamed(match.suggestion)
+  if (!(await placeAutomatically(doc.id, id, ''))) return made ? void (await removeCategory(id, { moveTo: '' })) : undefined
+  const name = subjects.find((s) => s.id === id)?.name ?? match.suggestion
+  toast(made ? `Made ${name} for ${doc.name}` : `Put ${doc.name} in ${name}`, async () => {
+    const alone = (await listDocuments()).filter((d) => d.categoryId === id).every((d) => d.id === doc.id)
+    await moveDocuments([doc.id], '')
+    if (made && alone) await removeCategory(id, { moveTo: '' })
+  })
 }
 
 /** Writes notes, questions and cards straight away, with no AI model. */

@@ -1,11 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { toast } from '../../app/toast'
-import { listCategories } from '../../data/categories'
+import { useState } from 'react'
+import { getCategory, listCategories } from '../../data/categories'
 import type { Doc } from '../../data/db'
 import { moveDocuments } from '../../data/documents'
 import { Dialog } from '../../ui/Dialog'
 import { Icon } from '../../ui/Icon'
+import { toHex } from '../../ui/palette'
 import { plural } from './labels'
+import { SubjectDialog } from './SubjectDialog'
 
 export async function moveTo(files: Doc[], id: string, name: string) {
   const undo = await moveDocuments(files.map((f) => f.id), id)
@@ -15,7 +18,20 @@ export async function moveTo(files: Doc[], id: string, name: string) {
 export function MoveDialog({ files, close, moved }: { files: Doc[]; close: () => void; moved?: () => void }) {
   const subjects = useLiveQuery(listCategories) ?? []
   const here = files.every((f) => f.categoryId === files[0]!.categoryId) ? files[0]!.categoryId : undefined
-  const places = [...subjects.map((s) => ({ id: s.id, name: s.name, color: s.color as string })), { id: '', name: 'Unsorted', color: 'none' }]
+  const [naming, setNaming] = useState(false)
+  const places = [...subjects.map((s) => ({ id: s.id, name: s.name, color: toHex(s.color) })), { id: '', name: 'Unsorted', color: '' }]
+  if (naming)
+    return (
+      <SubjectDialog
+        close={close}
+        saved={(id) =>
+          void getCategory(id).then((s) => {
+            if (s) void moveTo(files, id, s.name)
+            moved?.()
+          })
+        }
+      />
+    )
   return (
     <Dialog title={files.length === 1 ? `Move ${files[0]!.name}` : `Move ${plural(files.length, 'file')}`} close={close}>
       <ul className="places">
@@ -29,7 +45,7 @@ export function MoveDialog({ files, close, moved }: { files: Doc[]; close: () =>
                 moved?.()
               }}
             >
-              <i className={`dot ${p.color}`} />
+              <i className={p.color ? 'dot' : 'dot none'} style={p.color ? { background: p.color } : undefined} />
               {p.name}
               {p.id === here && (
                 <span>
@@ -42,6 +58,9 @@ export function MoveDialog({ files, close, moved }: { files: Doc[]; close: () =>
         ))}
       </ul>
       <div className="actions">
+        <button className="txt" onClick={() => setNaming(true)}>
+          New subject
+        </button>
         <button className="go alt" onClick={close}>
           Cancel
         </button>
