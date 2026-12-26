@@ -19,17 +19,33 @@ export async function openPdf(blob: Blob) {
   }
 }
 
+type Pdf = Awaited<ReturnType<typeof openPdf>>
+
+async function pageItems(pdf: Pdf, n: number): Promise<TextItem[]> {
+  const page = await pdf.getPage(n)
+  const { items } = await page.getTextContent()
+  page.cleanup()
+  return items.flatMap((i) => ('str' in i ? [{ str: i.str, size: Math.hypot(i.transform[2] as number, i.transform[3] as number), x: i.transform[4] as number, y: i.transform[5] as number, width: i.width, eol: i.hasEOL, font: i.fontName }] : []))
+}
+
+/** Only the text of a PDF, with its bullets kept. A scanned page comes back empty. */
+export async function readOutline(blob: Blob) {
+  const pdf = await openPdf(blob)
+  try {
+    const pages: TextItem[][] = []
+    for (let n = 1; n <= pdf.numPages; n++) pages.push(await pageItems(pdf, n))
+    return pagesToParts(pages, true)
+  } finally {
+    await pdf.loadingTask.destroy()
+  }
+}
+
 export async function readPdf(blob: Blob, onProgress: (done: number) => void, saved: Saved): Promise<Reading> {
   const pdf = await openPdf(blob)
   try {
     const pages: TextItem[][] = []
     for (let n = 1; n <= pdf.numPages; n++) {
-      const page = await pdf.getPage(n)
-      const { items } = await page.getTextContent()
-      pages.push(
-        items.flatMap((i) => ('str' in i ? [{ str: i.str, size: Math.hypot(i.transform[2] as number, i.transform[3] as number), x: i.transform[4] as number, y: i.transform[5] as number, width: i.width, eol: i.hasEOL }] : [])),
-      )
-      page.cleanup()
+      pages.push(await pageItems(pdf, n))
       onProgress((n / pdf.numPages) * 0.1)
     }
     const parts = pagesToParts(pages)
@@ -63,7 +79,7 @@ export async function readPdf(blob: Blob, onProgress: (done: number) => void, sa
 }
 
 /** Draws one page to fit a width, sharp on high-density screens. */
-export async function drawPage(pdf: Awaited<ReturnType<typeof openPdf>>, n: number, canvas: HTMLCanvasElement, width: number) {
+export async function drawPage(pdf: Pdf, n: number, canvas: HTMLCanvasElement, width: number) {
   const page = await pdf.getPage(n)
   const scale = (width / page.getViewport({ scale: 1 }).width) * Math.min(devicePixelRatio || 1, 2)
   const viewport = page.getViewport({ scale })
