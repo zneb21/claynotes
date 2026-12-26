@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { db, type Doc } from '../../data/db'
 import { listParts } from '../../data/documents'
 import { Icon } from '../../ui/Icon'
+import { PictureCards } from '../cards/PictureCards'
 import { clock, unitName } from './labels'
 
 type Pdf = Awaited<ReturnType<typeof import('../../core/ingest/pdf').openPdf>>
@@ -120,16 +121,32 @@ function Picture({ file }: { file: Doc }) {
   return url ? <img src={url} alt={`${file.name}. Choose Text to read it.`} /> : null
 }
 
+/** The page or picture on screen, small enough to keep with its cards. Empty while it is still loading. */
+function capture(root: HTMLElement) {
+  const shown = root.querySelector<HTMLCanvasElement | HTMLImageElement>('.sheet-page canvas, .sheet-page img')
+  const [w, h] = shown instanceof HTMLCanvasElement ? [shown.width, shown.height] : [shown?.naturalWidth ?? 0, shown?.naturalHeight ?? 0]
+  if (!shown || !w || !h) return ''
+  const k = Math.min(1, 1400 / Math.max(w, h))
+  const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(w * k), height: Math.round(h * k) })
+  const pen = canvas.getContext('2d')!
+  pen.fillStyle = '#fff'
+  pen.fillRect(0, 0, canvas.width, canvas.height)
+  pen.drawImage(shown, 0, 0, canvas.width, canvas.height)
+  return canvas.toDataURL('image/jpeg', 0.88)
+}
+
 /** The original, one page, slide or section at a time. */
 export function Source({ file, n, open }: { file: Doc; n: number; open: (n: number) => void }) {
   const parts = useLiveQuery(() => listParts(file.id), [file.id])
   const [asText, setAsText] = useState(file.kind !== 'pdf' && file.kind !== 'image')
   const [noPages, setNoPages] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const [picture, setPicture] = useState('')
   const part = parts?.[n - 1]
   const text = asText || noPages
   const recording = file.kind === 'audio' || file.kind === 'video'
   return (
-    <div className="panel source">
+    <div className="panel source" ref={root}>
       <div className="pager">
         <button className="round" disabled={n <= 1} aria-label="Previous" onClick={() => open(n - 1)}>
           <Icon name="back" />
@@ -146,6 +163,12 @@ export function Source({ file, n, open }: { file: Doc; n: number; open: (n: numb
           </button>
         )}
       </div>
+      {!text && (
+        <button className="txt make-cards" onClick={() => setPicture(capture(root.current!))}>
+          Make picture cards from this {file.kind === 'pdf' ? 'page' : 'picture'}
+        </button>
+      )}
+      {picture && <PictureCards documentId={file.id} categoryId={file.categoryId} picture={picture} name={file.partCount > 1 ? `${file.name}, page ${n}` : file.name} close={() => setPicture('')} />}
       {recording && <Player file={file} seconds={part?.seconds ?? 0} />}
       {text ? (
         <article className="paper">
