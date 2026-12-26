@@ -16,8 +16,12 @@
   "dependencies": {
     "@huggingface/transformers": "4.3.2",
     "@mlc-ai/web-llm": "0.2.89",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
     "mediabunny": "1.66.8",
-    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0"
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -27,8 +31,13 @@
     "@fontsource/bagel-fat-one": "^6.0.0",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "@webgpu/types": "0.1.74",
     "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fake-indexeddb": "^6.2.9",
     "globals": "17.15.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "8.77.0",

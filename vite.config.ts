@@ -1,11 +1,13 @@
+import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
   base: '/claynotes/',
   worker: { format: 'es' },
-  build: { target: 'es2023', chunkSizeWarningLimit: 8000 },
+  build: { target: 'es2023', chunkSizeWarningLimit: 8000, rolldownOptions: { input: ['index.html', 'device-test.html'] } },
   plugins: [
+    react(),
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
@@ -14,15 +16,15 @@ export default defineConfig({
         short_name: 'Claynotes',
         description: 'Offline study notes, quizzes and flashcards',
         display: 'standalone',
-        background_color: '#F7FFE0',
-        theme_color: '#F7FFE0',
+        background_color: '#F5F3EB',
+        theme_color: '#F5F3EB',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,mjs,css,html,png,svg}'],
+        globPatterns: ['**/*.{js,mjs,css,html,png,svg,webp,woff2}'],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         // The transcription runtime is large, so it is stored on first use.
         runtimeCaching: [
