@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { toast } from '../../app/toast'
 import type { Card } from '../../data/db'
 import { addCard, deleteItem, editItem } from '../../data/study'
 import { EditDialog } from '../../ui/EditDialog'
+import { matchable, FEWEST } from '../../core/match'
 import { Icon } from '../../ui/Icon'
+import { PictureCards } from './PictureCards'
 
 export async function removeCard(card: Card) {
   toast('Deleted card', await deleteItem('cards', card.id))
@@ -52,6 +54,8 @@ const STEP = 24
 export function CardList({ cards, documentId = '', categoryId, study }: Props) {
   const [editing, setEditing] = useState<Card>()
   const [adding, setAdding] = useState(false)
+  const [covering, setCovering] = useState(false)
+  const playable = useMemo(() => matchable(cards ?? []).length >= FEWEST, [cards])
   const [shown, setShown] = useState(STEP)
   return (
     <>
@@ -61,8 +65,16 @@ export function CardList({ cards, documentId = '', categoryId, study }: Props) {
             Review these cards
           </a>
         )}
+        {playable && (
+          <a className="txt" href={`#/${study.replace('cards/', 'match/')}`}>
+            Match game
+          </a>
+        )}
         <button className="txt" onClick={() => setAdding(true)}>
           Add a card
+        </button>
+        <button className="txt" onClick={() => setCovering(true)}>
+          Picture cards
         </button>
         {!!cards?.length && <span className="hint">Tap a card to turn it.</span>}
       </div>
@@ -78,6 +90,7 @@ export function CardList({ cards, documentId = '', categoryId, study }: Props) {
         </button>
       )}
       {editing && <CardDialog card={editing} close={() => setEditing(undefined)} />}
+      {covering && <PictureCards documentId={documentId} categoryId={categoryId} close={() => setCovering(false)} />}
       {adding && (
         <EditDialog
           title="New card"

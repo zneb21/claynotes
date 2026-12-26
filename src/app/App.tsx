@@ -7,6 +7,8 @@ import { FilePage } from '../features/library/FilePage'
 import { AddDialog } from '../features/library/AddDialog'
 import { Library } from '../features/library/Library'
 import { SubjectPage } from '../features/library/SubjectPage'
+import { TopicMap } from '../features/map/TopicMap'
+import { Match } from '../features/match/Match'
 import { Mistakes } from '../features/mistakes/Mistakes'
 import { Progress } from '../features/progress/Progress'
 import { PickReview } from '../features/cards/PickReview'
@@ -36,12 +38,14 @@ const names: Record<Screen, string> = {
   search: 'Search',
   mistakes: 'Mistakes',
   guide: 'How to use Claynotes',
+  match: 'Match game',
+  map: 'Topic map',
 }
 
 const pieces: Record<(typeof screens)[number], string> = { today: 'house', library: 'book-open', quiz: 'question', progress: 'chart-bar', settings: 'gear' }
 
 /** Which sidebar item stays lit on a screen that is not in the sidebar. */
-const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'library', results: 'quiz', search: 'library', mistakes: 'today', guide: 'settings' }
+const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'library', results: 'quiz', search: 'library', mistakes: 'today', guide: 'settings', match: 'library', map: 'library' }
 
 export function App() {
   const { screen, id, part } = useRoute()
@@ -60,7 +64,7 @@ export function App() {
   }, [screen, id])
 
   return (
-    <div className="app" data-screen={id === 'run' || (screen === 'cards' && id) ? 'focus' : undefined}>
+    <div className="app" data-screen={id === 'run' || screen === 'match' || (screen === 'cards' && id) ? 'focus' : undefined}>
       <div className="sprite" dangerouslySetInnerHTML={{ __html: sprite }} />
       <nav aria-label="Main">
         {screens.map((s) => (
@@ -92,6 +96,8 @@ export function App() {
         {screen === 'file' && <FilePage key={`${id}/${part}`} id={id ?? ''} part={Number(part) || 1} asked={!!part} />}
         {screen === 'quiz' && (id === 'run' ? <QuizRun /> : <Quiz />)}
         {screen === 'cards' && (id ? <Review key={id} id={id} /> : <PickReview />)}
+        {screen === 'match' && <Match key={id} id={id ?? 'all'} />}
+        {screen === 'map' && <TopicMap key={id} id={id ?? ''} />}
         {screen === 'results' && <Results id={id ?? ''} />}
         {screen === 'search' && <Search />}
         {screen === 'mistakes' && <Mistakes />}

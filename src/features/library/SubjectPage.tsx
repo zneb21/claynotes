@@ -61,6 +61,11 @@ export function SubjectPage({ id }: { id: string }) {
                 Review cards
               </a>
             )}
+            {!!files?.length && (
+              <a className="txt" href={`#/map/${id}`}>
+                Topic map
+              </a>
+            )}
             <button className="txt" onClick={() => setEditing(true)}>
               Edit
             </button>
