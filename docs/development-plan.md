@@ -1,12 +1,12 @@
-# Reviewer app: full development plan
+# Claynotes development plan
 
 Working name: **Claynotes** (easy to change, but only before Phase 1, see "Fixed URL" under Risks).
 
 ## Context
 
-You want a personal study app, inspired by Thea, that turns PDFs, Word files, PowerPoints and videos into notes, quizzes and flashcards, sorted into categories by you or automatically. It is built first for an iPad Air M2, also used on a laptop, with an iPad A16 as a test device, and public on GitHub as a portfolio piece.
+Claynotes is a personal study app, inspired by Thea, that turns PDFs, Word files, PowerPoints and videos into notes, quizzes and flashcards, sorted into categories by hand or automatically. It is built first for an iPad Air M2, also used on a laptop, with an iPad A16 as a test device, and public on GitHub as a portfolio piece.
 
-Your answers set these rules:
+These decisions set the rules:
 
 | Decision | What it means |
 |---|---|
@@ -21,7 +21,7 @@ Your answers set these rules:
 
 ## Features
 
-### Your features, improved
+### Main features
 
 | Feature | First version | Improvement |
 |---|---|---|
@@ -124,7 +124,7 @@ docs/            architecture, decisions, screenshots
 
 ## Design system
 
-Soft clay, taking its feel from your reference: chunky rounded cards, an inner highlight with a soft lower shadow, dotted paper background, uneven card heights, small illustrations. It gets its own layout and mascot so it doesn't look like a LAB-ot copy.
+Soft clay, with chunky rounded cards, an inner highlight with a soft lower shadow, dotted paper background, uneven card heights, small illustrations. It gets its own layout and mascot so it doesn't look like a LAB-ot copy.
 
 | Token | Value | Use |
 |---|---|---|
@@ -135,7 +135,7 @@ Soft clay, taking its feel from your reference: chunky rounded cards, an inner h
 | Deep rose (added) | `#9C3D5C` | Buttons with white text, links |
 | Ink (added) | `#2E2A3B` | Body text |
 
-White on your rose is about 3.8:1, below the 4.5:1 needed for normal text, which is why deep rose is added.
+White on the rose is about 3.8:1, below the 4.5:1 needed for normal text, which is why deep rose is added.
 
 - **Components:** button, card, input, tabs, flashcard, quiz option, progress ring, dialog, toast, empty state. Pressing squashes the clay, and reduced-motion is respected.
 - **iPad:** 44 px touch targets, safe areas, portrait, landscape and Split View, keyboard shortcuts.
@@ -172,7 +172,7 @@ Each phase ends with a check that must pass before the next.
 | # | Work | Done when |
 |---|---|---|
 | **0. Prove the risky parts** | Throwaway test page: load models on the laptop and both iPads, generate 20 questions from a real file, transcribe 10 minutes of video, reopen in airplane mode | We have measured results and fixed the model per device. The M2 result decides the design. A failure on the A16 alone doesn't block anything |
-| **1. Foundation** | Choose a visual direction, then repo, `CLAUDE.md`, CI, clay components, navigation, database, install and offline support | The chosen direction meets the design quality bar on the M2, and the app installs and opens in airplane mode, with a quick check on the A16 |
+| **1. Foundation** | Choose a visual direction, then repo, development guide, CI, clay components, navigation, database, install and offline support | The chosen direction meets the design quality bar on the M2, and the app installs and opens in airplane mode, with a quick check on the A16 |
 | **2. Library** | Upload PDF, DOCX, PPTX and text; create and manage categories, upload into them, move files by hand; basic keyword auto-detect; **backup and restore** | All sorting methods work, and a backup restores perfectly on another device |
 | **3. Core study loop** | Rules engine, notes, quiz, scoring, results, flashcards with FSRS, Today | A full study session works with no AI model |
 | **4. Offline AI** | Model manager, local generation, checks, paste-in, smarter auto-detect | At least 80% of 50 sampled questions are judged usable, on the laptop and on the M2 |
@@ -206,16 +206,15 @@ The A16 is timed for information only. It has no targets to meet.
 6. **Load less:** open only the code a screen needs, draw only visible list items, and batch database writes.
 7. **Cheaper clay:** animate only movement and opacity, never the shadows, which are slow to redraw.
 
-**About "10x faster":** without knowing what your friend changed, I can't confirm it or promise the same here. Repeat work can improve by that much or more through saved results, but first-time AI generation is limited by the M2 chip. If you can get their method (a tool name, link or screenshot), it gets tested in Phase 8 and kept only if the timings improve and quality holds.
+**Limits:** repeat work can improve by 10 times or more through saved results, but first-time AI generation is limited by the M2 chip.
 
-## Git workflow (written into `CLAUDE.md`)
+## Git workflow
 
 - Never commit to `main`; use `feat/…`, `fix/…` or `chore/…` branches. The one exception is an empty first commit, because `main` has to exist before anything can branch from it.
 - Check `git status` and `git diff`, then make small logical commits in Conventional Commits style.
-- No Co-Authored-By lines, emojis, AI attributions or mentions of Claude in commits or PRs.
 - Before merging: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`. Fix failures on the branch.
 - Then: switch to `main`, pull, merge, delete the local branch, push.
-- Commits use your GitHub no-reply address, so your email isn't published.
+- Commits use a GitHub no-reply address, so no personal email is published.
 
 Example for Phase 1: `chore/project-setup`, `feat/clay-design-system`, `feat/local-database`, `feat/offline-install`.
 
@@ -226,10 +225,10 @@ Example for Phase 1: `chore/project-setup`, `feat/clay-design-system`, `feat/loc
 | The M2 can't run a good model in Safari | Phase 0 tests this first. A smaller model, the rules engine and laptop-made packs always work |
 | iPadOS clears app data | Request persistent storage, show backup age, remind weekly, and automatically back up before database upgrades |
 | Deleting the Home Screen app erases its data | Warning in Settings and onboarding, plus backups |
-| **Fixed URL** | Data is tied to the web address, so the repo name is final once you start real use |
+| **Fixed URL** | Data is tied to the web address, so the repo name is final once real use starts |
 | An update breaks something | Updates are opt-in, versions are pinned, and old databases are tested against new code |
 | Model download source disappears | Downloaded models keep working, and the rules engine needs none |
-| Copyrighted lecture files leak | Your files never enter the repo. The demo uses content written for it |
+| Copyrighted lecture files leak | Study files never enter the repo. The demo uses content written for it |
 
 ## Verification
 
@@ -239,8 +238,8 @@ Example for Phase 1: `chore/project-setup`, `feat/clay-design-system`, `feat/loc
 - **AI quality set:** 5 varied documents, scored again whenever a model or prompt changes.
 - **Real iPad Air M2 checklist, every phase** (the A16 gets a quick open-and-study check)**:** airplane mode, force close and reopen, rotate, Split View, keyboard, restore a backup. WebKit tests on Windows are not a substitute for real Safari.
 
-## First steps after approval
+## First steps
 
-1. Create the project folder with `CLAUDE.md` and this plan in `docs/`.
+1. Create the project folder with a development guide and this plan in `docs/`.
 2. Create the **public** repo `zneb21/claynotes` and turn on GitHub Pages, which also gives the iPads a link to test.
-3. Build the Phase 0 test page on `chore/device-spike`. You open it on the M2 first, then the A16, and send me the results.
+3. Build the Phase 0 test page on `chore/device-spike`. Open it on the M2 first, then the A16, and record the results.

@@ -6,7 +6,6 @@ playwright-report/
 test-results/
 *.local
 .env*
-.claude/
 # study material never belongs in the repo
 /study-files/
 *.studypack
