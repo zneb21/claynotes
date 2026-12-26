@@ -8,7 +8,8 @@ import { reportQuestion, saveAttempt } from '../../data/study'
 import { Dialog } from '../../ui/Dialog'
 import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
-import { FaceArt } from '../../ui/Art'
+import { Confetti, Mascot, Piece } from '../../ui/Mascot'
+import { isMilestone, quizCheer, streakOf } from '../../core/cheer/cheer'
 import { Choices } from './Choices'
 
 const clock = (ms: number) => {
@@ -52,6 +53,24 @@ const nextOf = (run: Run, given: Run['given']) => {
   else void finish(next)
 }
 
+/** Right or wrong for every question answered so far. */
+const resultsOf = (run: Run) => run.given.map((g, i) => isCorrect(run.questions[i]!, g.text))
+
+/** How many right answers in a row. It keeps its place when empty, so nothing jumps. */
+function Streak({ run }: { run: Run }) {
+  const streak = streakOf(resultsOf(run))
+  return (
+    <span className="streak" data-on={streak > 1 || undefined} role="status">
+      {streak > 1 && (
+        <span key={streak} className="pop">
+          <Piece name="fire" />
+          <b>{streak}</b> in a row
+        </span>
+      )}
+    </span>
+  )
+}
+
 function Practice({ run, q }: { run: Run; q: Question }) {
   const saved = run.given[run.at]
   const [draft, setDraft] = useState('')
@@ -79,7 +98,8 @@ function Practice({ run, q }: { run: Run; q: Question }) {
       ) : (
         <Choices choices={run.choices[run.at]!} picked={picked} pick={setDraft} {...(checked && { answer: q.answer })} />
       )}
-      <div className="feedback" aria-live="polite">
+      {right && isMilestone(streakOf(resultsOf(run))) && <Confetti key={run.at} />}
+      <div className={`feedback ${checked ? (right ? 'good' : 'bad') : ''}`} aria-live="polite">
         {!checked ? (
           picked.trim() ? (
             <>
@@ -101,10 +121,11 @@ function Practice({ run, q }: { run: Run; q: Question }) {
           )
         ) : (
           <>
-            <FaceArt happy={right} />
-            <div>
+            <Mascot pose={right ? 'cheer' : 'oops'} />
+            <div className="say-so">
               <strong>
-                {right ? (saved.sure ? 'That is right' : 'Right, and worth another look') : !picked ? 'Here is the answer' : saved.sure ? 'Not quite. This one comes back first' : 'Not quite'}
+                <span className="sr">{right ? 'Correct. ' : 'Not correct. '}</span>
+                {quizCheer({ answers: resultsOf(run), sure: saved.sure, skipped: !picked, seed: run.startedAt })}
               </strong>
               <Why q={q} right={right} />
             </div>
@@ -121,16 +142,19 @@ function Practice({ run, q }: { run: Run; q: Question }) {
 function Why({ q, right }: { q: Question; right: boolean }) {
   const [reporting, setReporting] = useState(false)
   return (
+    <>
     <p>
       {!right && q.type !== 'choice' && (
         <>
           <b>{q.answer}.</b>{' '}
         </>
       )}
-      {q.explanation}{' '}
+      {q.explanation}
+    </p>
+    <span className="row">
       <a className="txt" href={`#/file/${q.documentId}/${q.part}`}>
         See it in the file
-      </a>{' '}
+      </a>
       <button className="txt" onClick={() => setReporting(true)}>
         Bad question?
       </button>
@@ -153,7 +177,8 @@ function Why({ q, right }: { q: Question; right: boolean }) {
           </span>
         </Dialog>
       )}
-    </p>
+    </span>
+    </>
   )
 }
 
@@ -209,7 +234,7 @@ export function QuizRun() {
   const out = useCallback(() => run && void finish(run), [run])
   if (!run)
     return (
-      <Empty title="No quiz open" text="Start one from a file, a subject or the Quiz page.">
+      <Empty pose="read" title="No quiz open" text="Start one from a file, a subject or the Quiz page.">
         <a className="go" href="#/quiz">
           Choose a quiz
         </a>
@@ -223,11 +248,12 @@ export function QuizRun() {
           <Icon name="close" />
           Stop
         </button>
+        {run.mode === 'practice' && <Streak run={run} />}
         {run.endsAt > 0 && <Timer endsAt={run.endsAt} out={out} />}
       </div>
       <div className="ask">
         <div className="beads" role="img" aria-label={`Question ${run.at + 1} of ${run.questions.length}`}>
-          {run.questions.length <= 20 && run.questions.map((x, i) => <i key={x.id} className={i <= run.at ? 'on' : ''} />)}
+          {run.questions.length <= 20 && run.questions.map((x, i) => <i key={x.id} className={i > run.at ? '' : run.mode === 'exam' || !run.given[i] ? 'on' : isCorrect(x, run.given[i].text) ? 'on yes' : 'on no'} />)}
         </div>
         <p className="kick">
           Question {run.at + 1} of {run.questions.length}

@@ -4,8 +4,12 @@ import { percent } from '../../core/grade/grade'
 import { topicKey } from '../../core/grade/progress'
 import type { Answer, Question } from '../../data/db'
 import { countAsRight, getAttempt, getProgress, listAttempts } from '../../data/study'
-import { CheerArt } from '../../ui/Art'
+import { Icon } from '../../ui/Icon'
 import { Empty } from '../../ui/Empty'
+import { Confetti, Mascot, Piece } from '../../ui/Mascot'
+import { Head, Ring } from '../../ui/Stage'
+import { resultCheer } from '../../core/cheer/cheer'
+import { clock } from '../library/labels'
 import { TopicList } from '../progress/TopicList'
 
 function Missed({ answer: a, question: q }: { answer: Answer; question: Question }) {
@@ -13,8 +17,15 @@ function Missed({ answer: a, question: q }: { answer: Answer; question: Question
   return (
     <li>
       <b>{q.prompt}</b>
-      <span>
-        {a.skipped ? <s className="none">Skipped</s> : <s>{a.given}</s>} {q.answer}
+      <span className="versus">
+        <span className="was">
+          <Icon name="close" />
+          {a.skipped ? 'Skipped' : <s>{a.given}</s>}
+        </span>
+        <span className="is">
+          <Icon name="check" />
+          {q.answer}
+        </span>
       </span>
       <span className="missed-actions">
         <a className="txt" href={`#/file/${q.documentId}/${q.part}`}>
@@ -59,14 +70,15 @@ export function Results({ id }: { id: string }) {
   const [weak, good, fresh] = [pick('weak'), pick('good'), pick('new')]
   return (
     <section className="board results">
-      <div className="hero pinkish">
+      {score >= 70 && <Confetti n={26} />}
+      <div className="hero sand">
         <div className="say">
           <p className="kick">{attempt.title}</p>
           <h1>
             {attempt.correct} of {attempt.total}
           </h1>
           <p>
-            {score}% right{last === undefined ? '' : score > last ? `, up from ${last}% last time` : score < last ? `, down from ${last}% last time` : ', the same as last time'}.{skipped ? ` ${skipped} skipped.` : ''}
+            <b className="well">{resultCheer(score)}.</b> {score}% right{last === undefined ? '' : score > last ? `, up from ${last}% last time` : score < last ? `, down from ${last}% last time` : ', the same as last time'}.{skipped ? ` ${skipped} skipped.` : ''}
           </p>
           {missed.length ? (
             <button className="go" onClick={() => startQuiz(attempt.title, missed.map((m) => m.question))}>
@@ -78,10 +90,28 @@ export function Results({ id }: { id: string }) {
             </a>
           )}
         </div>
-        <CheerArt />
+        <Mascot pose={score >= 50 ? 'cheer' : 'read'} />
       </div>
+      <ul className="tallies">
+        <li>
+          <Ring value={score} />
+          <span>right</span>
+        </li>
+        {!!attempt.streak && (
+          <li>
+            <Piece name="fire" />
+            <b>{attempt.streak}</b>
+            <span>best streak</span>
+          </li>
+        )}
+        <li>
+          <Piece name="target" />
+          <b>{clock(attempt.seconds)}</b>
+          <span>time spent</span>
+        </li>
+      </ul>
       <div className="panel first">
-        <h2>Areas to improve</h2>
+        <Head icon="target" title="Areas to improve" />
         {weak.length ? <TopicList topics={weak} /> : <p className="lead">{fresh.length && !good.length ? 'Not enough answers yet. A topic needs 3 before it is judged.' : 'Nothing under 75% right now.'}</p>}
         {good.length > 0 && (
           <>
@@ -89,7 +119,7 @@ export function Results({ id }: { id: string }) {
             <TopicList topics={good} />
           </>
         )}
-        {fresh.length > 0 && (weak.length > 0 || good.length > 0) && (
+        {fresh.length > 0 && (
           <>
             <h2 className="sub">Not enough data yet</h2>
             <TopicList topics={fresh} />
@@ -97,7 +127,8 @@ export function Results({ id }: { id: string }) {
         )}
       </div>
       <div className="panel subs">
-        <h2>{missed.length ? 'What you missed' : 'Every answer was right'}</h2>
+        <Head icon={missed.length ? 'first-aid-kit' : 'trophy'} title={missed.length ? 'What you missed' : 'Every answer was right'} />
+        {!missed.length && <p className="lead">Try these again on another day. Getting them right on three different days makes them last.</p>}
         {missed.some((m) => m.answer.sure) && <p className="hint">The ones you felt sure about are first. They are the most worth fixing.</p>}
         <ul className="missed">
           {missed.map((m) => (
