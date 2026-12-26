@@ -1,5 +1,6 @@
 import type { Draft } from '../core/generate/types'
 import { progressByTopic } from '../core/grade/progress'
+import { confidence, findMistakes, type Mistake } from '../core/grade/mistakes'
 import { isCorrect } from '../core/grade/grade'
 import { dueCards, nextReview, type RatingValue } from '../core/schedule/schedule'
 import { db, fresh, type Answer, type Attempt, type Card, type Note, type Question, type Source } from './db'
@@ -130,4 +131,18 @@ export async function getProgress() {
   const files = new Map((await listDocuments()).map((d) => [d.id, d]))
   const answers = (await db.answers.toArray()).filter((a) => files.has(a.documentId))
   return { files, answers, topics: progressByTopic(answers) }
+}
+
+/** Questions to fix, from files you still have. */
+export async function listMistakes(): Promise<(Mistake & { question: Question })[]> {
+  const { answers } = await getProgress()
+  const found = findMistakes(answers)
+  const questions = await db.questions.bulkGet(found.map((m) => m.questionId))
+  return found.flatMap((m, i) => (questions[i] && !questions[i].reported ? [{ ...m, question: questions[i] }] : []))
+}
+
+/** Exams do not ask how sure you are, so only practice counts here. */
+export async function getConfidence() {
+  const practice = new Set((await listAttempts()).filter((a) => a.mode === 'practice').map((a) => a.id))
+  return confidence((await getProgress()).answers.filter((a) => practice.has(a.attemptId)))
 }
