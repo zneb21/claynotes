@@ -54,7 +54,7 @@ export function SortDemo() {
   return (
     <>
       <p className="tag">Try it: move the file to another subject</p>
-      <div className="paper">
+      <div className="slip">
         <KindTile kind="pdf" />
         How plants eat.pdf
       </div>
