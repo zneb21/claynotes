@@ -25,3 +25,20 @@ test('closing the app while a file is being read does not break the file', async
   await page.getByRole('link', { name: 'Leaves' }).click()
   await expect(page.getByRole('button', { name: 'What is photosynthesis?' })).toBeVisible()
 })
+
+test('a reader that fails to load gets a second try, and the file is never called damaged', async ({ page }) => {
+  await page.goto('./')
+  await addSubject(page, 'Biology')
+  await page.evaluate(() => {
+    const real = Blob.prototype.arrayBuffer
+    Blob.prototype.arrayBuffer = function () {
+      if (!localStorage.getItem('claynotes-reading') || document.documentElement.dataset.stopped) return real.call(this)
+      document.documentElement.dataset.stopped = 'yes'
+      return Promise.reject(new TypeError('Importing a module script failed.'))
+    }
+  })
+  await addFiles(page, [file('Leaves.pdf', pdf([{ title: 'Photosynthesis', text: biology }]))], 'Biology')
+  await expect(page.locator('html[data-stopped]')).toBeAttached()
+  await page.getByRole('link', { name: 'Leaves' }).click()
+  await expect(page.getByRole('button', { name: 'What is photosynthesis?' })).toBeVisible()
+})
