@@ -32,7 +32,7 @@ export function Settings() {
   return (
     <section className="page">
       <Stage pose="peek" tone="sky" title="Settings" text="Make Claynotes yours, and keep your work safe.">
-        <button className="go" onClick={startTour}>
+        <button className="go" onClick={() => startTour()}>
           Show me around
         </button>
         <a className="txt" href="#/guide">

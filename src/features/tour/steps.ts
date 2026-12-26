@@ -25,8 +25,45 @@ const at = (pattern: RegExp) => () => pattern.test(location.hash)
 const today = () => 'today'
 const lecture = (p: Place) => `file/${p.file}`
 
+const installed = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true
+// An iPad calls itself a Mac, but only the iPad can be touched.
+const apple = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+
+/** Before the tour: a hello to someone new, and where to find the tour if they would rather not. */
+export const HELLO = -1
+export const LATER = -2
+const hello: Step = { title: 'Nice to meet you!', text: 'I am your study otter. Shall I show you around? It takes about three minutes.', pose: 'wave', on: /^(#\/?(today)?)?$/, path: today, next: 'Show me around' }
+const later: Step = {
+  title: 'Any time you like',
+  text: 'Tap Show me around when you want the tour. You can always find it in Settings.',
+  pose: 'peek',
+  on: /^(#\/?(today)?)?$/,
+  path: today,
+  // Today has the button only until you have studied something.
+  get at() {
+    return has('.board .show-around') ? '.board .show-around' : '.app nav a[href="#/settings"]'
+  },
+  next: 'Got it',
+}
+export const stepAt = (n: number): Step | undefined => (n === HELLO ? hello : n === LATER ? later : steps[n])
+
 export const steps: Step[] = [
   { title: 'Hi! I will show you around', text: 'We use the real app with a sample lesson. I point, you tap. It takes about three minutes.', pose: 'wave', on: /^(#\/?(today)?)?$/, path: today, next: 'Let us go' },
+  // First, because an iPad may keep the files of the browser and of the Home Screen app apart.
+  ...(installed
+    ? []
+    : [
+        {
+          title: 'Install Claynotes first',
+          text: apple
+            ? 'In Safari, tap Share, then Add to Home Screen. Always open it from there, so your files stay in one place.'
+            : 'Choose Install or Add to Home Screen in your browser menu. Then it opens like any other app, even offline.',
+          pose: 'float' as const,
+          on: /^(#\/?(today)?)?$/,
+          path: today,
+          next: 'Next',
+        },
+      ]),
   { title: 'Tap Add', text: 'This is where your lectures, slides, photos and recordings go in.', pose: 'wave', on: /^(#\/?(today)?)?$/, path: today, at: '.app nav .plus', until: () => has('dialog[open] .drop') },
   { title: 'Your files go here', text: 'Later you choose your own. For now, I have a sample lesson ready.', pose: 'read', on: /^(#\/?(today)?)?$/, path: today, at: 'dialog[open] .drop', next: 'Use the sample' },
   { title: 'Open a file', text: 'The files were read and put in a subject. Tap the first one.', pose: 'peek', on: /^#\/library\/./, path: (p) => `library/${p.subject}`, at: '.files li:first-child>a', until: at(/^#\/file\//) },
@@ -50,4 +87,5 @@ export const steps: Step[] = [
   { title: 'Your progress', text: 'Scores, study days and finished topics grow here as you study.', pose: 'cheer', on: /^#\/progress/, path: () => 'progress', at: '.tallies', next: 'Next' },
   { title: 'One last place', text: 'Tap Settings.', pose: 'wave', on: /^#\/progress/, path: () => 'progress', at: '.app nav a[href="#/settings"]', until: at(/^#\/settings/) },
   { title: 'Choose your look', text: 'Try both if you like. Backups and this tour are on this page too.', pose: 'peek', on: /^#\/settings/, path: () => 'settings', at: '.themes', next: 'Next' },
+  { title: 'Want clearer notes?', text: 'You can download an offline AI here. It is optional, needs Wi-Fi once, and then works without internet.', pose: 'read', on: /^#\/settings/, path: () => 'settings', at: '#ai', next: 'Next' },
 ]

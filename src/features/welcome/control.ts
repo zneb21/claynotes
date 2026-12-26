@@ -1,5 +1,6 @@
 import { flushSync } from 'react-dom'
 import { store } from '../../app/store'
+import { greet } from '../tour/control'
 
 const KEY = 'claynotes-welcomed'
 
@@ -16,7 +17,10 @@ export const welcome = store(first())
 
 export function comeIn() {
   sessionStorage.setItem(KEY, 'yes')
-  const open = () => flushSync(() => welcome.set(false))
+  const open = () => flushSync(() => {
+    welcome.set(false)
+    greet()
+  })
   if ('startViewTransition' in document && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(open)
   else open()
 }

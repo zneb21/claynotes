@@ -6,10 +6,10 @@ import { store } from '../../app/store'
 import { toast } from '../../app/toast'
 import { deleteDocuments, listDocuments, removeCategory } from '../../data/documents'
 import { forgetAttempts } from '../../data/study'
-import { steps, type Place } from './steps'
+import { HELLO, LATER, stepAt, steps, type Place } from './steps'
 
 type Tour = Place & {
-  /** The step on screen. One past the last step is the goodbye. */
+  /** The step on screen. One past the last step is the goodbye, and below zero is the hello before the tour. */
   at: number
   /** Sample files added by the tour. Only these are ever taken away again. */
   added: string[]
@@ -45,15 +45,23 @@ const change = (next: Partial<Tour>) => {
   if (now) tour.set({ ...now, ...next })
 }
 
-export function startTour() {
-  tour.set({ at: 0, subject: '', file: '', added: [], startedAt: Date.now(), before: getRun() })
+const GREETED = 'claynotes-greeted'
+
+/** Says hello the first time someone comes in, and offers the tour. */
+export function greet() {
+  if (!tour.get() && !localStorage.getItem(GREETED)) startTour(HELLO)
+}
+
+export function startTour(at = 0) {
+  localStorage.setItem(GREETED, 'yes')
+  tour.set({ at, subject: '', file: '', added: [], startedAt: Date.now(), before: getRun() })
   go('today')
 }
 
 /** Opens the screen a step belongs to, after a skip or when you wandered off. */
 export function returnTo() {
   const now = tour.get()
-  const step = now && steps[now.at]
+  const step = now && stepAt(now.at)
   if (step && !step.on.test(location.hash)) go(step.path(now))
 }
 
@@ -71,6 +79,9 @@ let moving = false
 /** Moves on. `from` guards against two signals for the same step. */
 export async function nextStep(from: number, skipped = false) {
   if (moving || tour.get()?.at !== from) return
+  if (from === LATER) return endTour()
+  // The hello already said what the first step says.
+  if (from === HELLO) return change({ at: 1 })
   moving = true
   try {
     if (from === SAMPLE) await putSample()
@@ -90,7 +101,8 @@ export async function nextStep(from: number, skipped = false) {
 export function leaveTour() {
   const now = tour.get()
   adding.set(null)
-  if (now?.added.length) change({ at: steps.length })
+  if (now?.at === HELLO) change({ at: LATER })
+  else if (now?.added.length) change({ at: steps.length })
   else endTour()
 }
 

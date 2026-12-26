@@ -193,7 +193,7 @@ export function Today() {
                   </li>
                 ))}
               </ol>
-              <button className="go" onClick={startTour}>
+              <button className="go show-around" onClick={() => startTour()}>
                 Show me around
               </button>
             </>

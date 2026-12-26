@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Icon } from '../../ui/Icon'
 import { Confetti, Mascot } from '../../ui/Mascot'
-import { steps, type Step } from './steps'
+import { HELLO, stepAt, steps, type Step } from './steps'
 import { finishTour, isLast, leaveTour, nextStep, returnTo, tour } from './control'
 
 type Box = { x: number; y: number; w: number; h: number }
@@ -84,7 +84,7 @@ export function Tour() {
 
 function Guided({ at }: { at: number }) {
   const now = tour.use()!
-  const step = steps[at]
+  const step = stepAt(at)
   const { box, state, host } = useSeen(step, at)
   const layer = useRef<HTMLDivElement>(null)
   const card = useRef<HTMLDivElement>(null)
@@ -149,13 +149,13 @@ function Guided({ at }: { at: number }) {
             <h2>{say.title}</h2>
             <p>{say.text}</p>
           </div>
-          {!bye && (
+          {!bye && at !== HELLO && (
             <button className="round tour-end" aria-label="End the tour" onClick={leaveTour}>
               <Icon name="close" />
             </button>
           )}
           <div className="tour-foot">
-            {!bye && (
+            {!bye && at >= 0 && (
               <span className="tour-bar" role="img" aria-label={`Step ${at + 1} of ${steps.length}`}>
                 <i style={{ width: `${((at + 1) / steps.length) * 100}%` }} />
               </span>
@@ -184,9 +184,16 @@ function Guided({ at }: { at: number }) {
                 Go on
               </button>
             ) : step!.next ? (
-              <button className="go" onClick={() => void nextStep(at)}>
-                {step!.next}
-              </button>
+              <>
+                {at === HELLO && (
+                  <button className="tour-skip" onClick={leaveTour}>
+                    Skip for now
+                  </button>
+                )}
+                <button className="go" onClick={() => void nextStep(at)}>
+                  {step!.next}
+                </button>
+              </>
             ) : (
               <button className="tour-skip" onClick={() => void nextStep(at, true)}>
                 Skip
