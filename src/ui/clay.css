@@ -13,7 +13,7 @@
 [data-theme=clay] :is(.go,.subjects li>a):active{translate:0 3px;scale:.985 .97;box-shadow:0 1px 2px #4b433159}
 [data-theme=clay] .art{filter:drop-shadow(0 10px 8px #33313f33)}[data-theme=clay] .pic img{scale:1.45;filter:drop-shadow(0 5px 4px #33313f38)}
 [data-theme=clay] nav i::before{background:url(./art/knob.webp) center/100% 100%;filter:drop-shadow(0 3px 3px #4b43313d)}
-@media(max-width:600px){[data-theme=clay] .app nav{border-image:none;border-radius:0;background:var(--card);border-top:1.5px solid var(--line);box-shadow:none}}
+@media(max-width:600px){[data-theme=clay] .app nav{border-image-source:none;border-radius:0;background:var(--card);border-top:1.5px solid var(--line);box-shadow:none}}
 [data-theme=clay] .papers img{scale:1.08}
 [data-theme=clay] .choice{transition:translate .14s,scale .14s,box-shadow .14s}[data-theme=clay] .choice:enabled:active{translate:0 3px;scale:.985 .97;box-shadow:0 1px 2px #4b433159}
 [data-theme=clay] .choice.yes{border-image-source:url(./art/slab-yes.webp)}[data-theme=clay] .choice.no{border-image-source:url(./art/slab-no.webp)}
