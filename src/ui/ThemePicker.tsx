@@ -1,9 +1,8 @@
 import { setTheme, themes, useTheme, type Theme } from '../app/theme'
-import clay from './art/theme-clay.webp'
 import handmade from './art/theme-handmade.webp'
 import otter from './otter/theme.webp'
 
-const previews: Record<Theme, string> = { clay, handmade, otter }
+const previews: Record<Theme, string> = { otter, handmade }
 
 export function ThemePicker() {
   const theme = useTheme()

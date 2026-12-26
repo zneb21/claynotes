@@ -1,10 +1,9 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { useTheme, type Theme } from '../app/theme'
-import claySlab from './art/slab.webp'
 import otterSlab from './otter/slab.webp'
 import { isNamed, textOn } from './palette'
 
-const slabs: Partial<Record<Theme, string>> = { clay: claySlab, otter: otterSlab }
+const slabs: Partial<Record<Theme, string>> = { otter: otterSlab }
 const dyed = new Map<string, Promise<string>>()
 
 /** Dyes the plain clay slab, so any colour keeps the same edges, dents and light. */

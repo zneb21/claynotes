@@ -9,7 +9,7 @@
 /* the 3D pieces used as icons: white clay, tinted with one colour a theme */
 .app .bit{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 1.5px #2e2a3b4d)}
 .app .bit::before{content:'';display:block;height:100%;background:var(--bit) center/contain no-repeat,var(--tint);background-blend-mode:multiply;mask:var(--bit) center/contain no-repeat;-webkit-mask:var(--bit) center/contain no-repeat}
-.app{--tint:#c96f86}[data-theme=handmade] .app{--tint:#dd7393}[data-theme=otter] .app{--tint:#b9805f}.app .ink{--tint:#f4e9d6}.app .bit.gold{--tint:#f3bb45}
+.app{--tint:#b9805f}[data-theme=handmade] .app{--tint:#dd7393}.app .ink{--tint:#f4e9d6}.app .bit.gold{--tint:#f3bb45}
 .app .head{display:flex;align-items:center;gap:14px;margin-bottom:14px}.app .head h2{flex:1}
 .app .coin{width:54px;height:54px;flex:none;padding:7px;border-radius:20px 20px 20px 10px;background:var(--cover);box-shadow:var(--soft-clay);rotate:-4deg}
 .app .mascot{height:auto;user-select:none;pointer-events:none;filter:drop-shadow(0 9px 7px #2e2a3b33)}
@@ -192,7 +192,7 @@
 .app .kinds{gap:8px}.app .kinds button{padding:0 16px;border-radius:22px;background:var(--row);box-shadow:var(--soft-clay)}.app .kinds [aria-pressed=true]{background:var(--mark);box-shadow:var(--soft-clay)}
 /* settings */
 .app :is(.models,.ways) li,.app :is(.models,.ways) li:last-child{border:0;margin-top:12px;padding:14px 16px 14px 20px;border-radius:24px;background:var(--row);box-shadow:var(--soft-clay)}
-.app .themes{grid-template-columns:repeat(3,minmax(0,1fr))}.app .themes img{border-radius:24px;outline:0;box-shadow:var(--puff)}
+.app .themes{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}.app .themes img{border-radius:24px;outline:0;box-shadow:var(--puff)}
 .app .models .go{height:52px;padding:0 22px;font-size:18px}.app .places li button{border:0!important;padding:0 14px;border-radius:20px;background:var(--row);box-shadow:var(--soft-clay)}.app .places{gap:10px}
 .app .hits{display:grid;gap:10px}.app .hits li+li{border:0}.app .hits a{padding:14px 18px;border-radius:24px;background:var(--row);box-shadow:var(--soft-clay)}
 .app .newer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:8px 18px;margin-bottom:4px;border-radius:26px;background:#ffd98a;color:#4a2412;font-weight:750;box-shadow:var(--soft-clay)}
@@ -254,6 +254,3 @@
 @media(max-width:600px){.app .trail{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:6px 14px 8px}.app .trail li{flex:0 0 80px}.app .trail a{font-size:13.5px}
 .app .lesson{padding:22px 18px 20px}.app .lesson>.stage-say{padding-right:0;min-height:0}.app .lesson .stage-say :is(h1,.kick){padding-right:100px}.app .lesson .stage-say h1{min-height:74px}.app .lesson>.stage-say>.mascot{width:96px;top:-14px;bottom:auto;right:-4px}.app .lesson .stage-say>p:not(.kick){padding-right:0}.app .lesson .try{padding:16px}
 .app .bins button{padding:8px 12px;gap:10px}.app .kinds{gap:10px}}
-/* the desk scene is taller than the others */
-[data-theme=clay] .board .hero .art{width:46%;right:16px}[data-theme=clay] .board .hero .say p:not(.kick){max-width:15.5em}
-@media(max-width:900px) and (min-width:601px){[data-theme=clay] .board .hero .art{width:auto;height:84%;right:14px}[data-theme=clay] .board .hero .say{width:40%}}

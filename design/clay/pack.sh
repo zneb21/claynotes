@@ -4,13 +4,6 @@ mkdir -p "$2"
 for f in "$1"/*.png; do
   n=$(basename "$f" .png)
   case $n in
-    bead) v="scale=90:-1" ;;
-    knob-w) v="curves=r='0/0.03 0.92/0.975':g='0/0.03 0.9/0.962':b='0/0.03 0.84/0.915',scale=180:-1" ;;
-    knob) v="curves=all='0/0.02 0.85/0.9',scale=180:-1" ;;
-    slab) v="curves=r='0/0.03 0.92/0.975':g='0/0.03 0.9/0.962':b='0/0.03 0.84/0.915'" ;;
-    slab-ink) v="curves=all='0/0.03 0.2/0.25 1/1'" ;;
-    slab-*) v="curves=all='0/0.02 0.85/0.9'" ;;
-    btn) v="null" ;;
     *) v="eq=saturation=.88" ;;
   esac
   # colour filters drop transparency, so the cut-out shape is put back afterwards

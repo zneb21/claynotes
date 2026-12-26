@@ -370,33 +370,6 @@ def cell():
     shoot('chloroplast', 1300, 975, (0, -9, 10), (0, .02, .25), 82, alpha=True)
 
 
-@shot
-def slabs():
-    """Top-down pieces for buttons, cards and answers. The page adds their shadows.
-    The bottom left corner is pinched tighter than the rest."""
-    for name, h, w, d, r in (('btn', '96405C', 4, 1.3, .44), ('slab', WHITE, 4.8, 1.3, .44), ('slab-yes', 'B4D2AF', 4.8, 1.3, .44), ('slab-no', 'E9AEBA', 4.8, 1.3, .44), ('slab-sky', 'AED6DE', 4.8, 1.3, .44), ('slab-pink', 'F0C5CC', 4.8, 1.3, .44), ('slab-sand', 'E8D8B0', 4.8, 1.3, .44), ('slab-sage', 'CBDABD', 4.8, 1.3, .44), ('slab-ink', '33313F', 4.8, 1.3, .44), ('knob', 'A3D0D9', 1.3, 1.3, .44), ('knob-w', WHITE, 1.3, 1.3, .62), ('bead', 'E58FA3', 1.3, 1.3, .62)):
-        fresh()
-        o = box((0, 0, .3), (w, d, .6), .1)
-        o.modifiers.remove(o.modifiers['b'])
-        e = o.modifiers.new('corners', 'BEVEL')
-        e.width, e.segments, e.limit_method = r, 20, 'WEIGHT'
-        wt = o.data.attributes.new('bevel_weight_edge', 'FLOAT', 'EDGE')
-        for i, ed in enumerate(o.data.edges):
-            a, c = (o.data.vertices[v].co for v in ed.vertices)
-            if abs(a.z - c.z) > .1:
-                wt.data[i].value = .42 if a.x < 0 and a.y < 0 and r < .6 else 1.0
-        e2 = o.modifiers.new('rim', 'BEVEL')
-        e2.width, e2.segments, e2.limit_method, e2.angle_limit = .16, 12, 'ANGLE', 1
-        m = mat(h, .6, .3)
-        for n in m.node_tree.nodes:  # calm enough to stretch without streaks
-            if n.type == 'MAP_RANGE' and n.inputs['To Max'].default_value > 1.05:
-                n.inputs['To Min'].default_value, n.inputs['To Max'].default_value = .985, 1.015
-        clay(o, m, .016, .012, 8)
-        light((-4, 5, 7), (0, 0, 0), 3, 480, 'FFF9F0')
-        light((4, -6, 6), (0, 0, 0), 6, 230, 'EEF4FF')
-        shoot(name, (w + .2) * 160, (d + .2) * 160, (0, 0, 10), (0, .0001, 0), ortho=max(w, d) + .2, alpha=True)
-
-
 for n, f in SHOTS.items():
     if want == 'all' or n in want.split(','):
         fresh()
