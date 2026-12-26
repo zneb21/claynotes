@@ -3,7 +3,7 @@ const $$=(s,r=document)=>[...r.querySelectorAll(s)]
 const Q=[
 {q:'Where do the light-dependent reactions happen?',a:['In the stroma','In the thylakoid membranes','In the cell wall','In the stomata'],c:1,s:'Slide 6',e:'The light-dependent reactions happen in the thylakoid membranes, where water is split and oxygen is released.'},
 {q:'What does a plant save when its stomata close?',a:['Light','Sugar','Water','Oxygen'],c:2,s:'Slide 11',e:'Stomata usually close when the plant is short of water, which saves moisture but slows photosynthesis.'}]
-let dir='a',screen='today',timer
+let dir='d',screen='today',timer
 function show(){
  $$('.dir').forEach(d=>{d.hidden=d.dataset.dir!==dir;d.scrollTop=0})
  $$('[data-screen]').forEach(s=>s.hidden=s.dataset.screen!==screen)
@@ -42,6 +42,6 @@ document.addEventListener('click',e=>{
  else if(b.dataset.len){$$('[data-len]',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',x===b));const p=b.closest('.dir');p.dataset.len=b.dataset.len}
  else if('soon'in b.dataset){const t=document.querySelector('.toast');t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,1800)}
 })
-const m=location.hash.match(/^#([abc])-(today|document|quiz)$/);if(m){dir=m[1];screen=m[2]}
+const m=location.hash.match(/^#([abcd])-(today|document|quiz)$/);if(m){dir=m[1];screen=m[2]}
 $$('.quiz').forEach(r=>quiz(r,0));show()
 }
