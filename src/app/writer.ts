@@ -1,3 +1,4 @@
+import { onGpu } from '../ai/gpu'
 import { models } from '../ai/models'
 import type { Session } from '../ai/session'
 import { chooseSubject, writeOverview, writeTopic } from '../core/generate/model'
@@ -65,8 +66,10 @@ async function write(job: Job, session: Session) {
   toast(`Better notes are ready for ${doc.name}`)
 }
 
-async function run() {
-  if (stopper || !queue.get().length || !aiModel.get()) return
+const run = () => onGpu(work)
+
+async function work() {
+  if (!queue.get().length || !aiModel.get()) return
   const control = (stopper = new AbortController())
   let session: Session | undefined
   let awake: { release(): Promise<void> } | undefined
@@ -117,7 +120,7 @@ export function stopWriting(id: string) {
   setQueue(queue.get().filter((j) => j.id !== id))
   if (!active) return
   stopper?.abort()
-  setTimeout(() => void run(), 500)
+  void run()
 }
 
 /** Picks up unfinished work, unless the model is what closed the app last time. */

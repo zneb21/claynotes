@@ -22,3 +22,5 @@ export const backupLater = pref<number>('backup-later', 0)
 export const aiModel = pref<string>('ai-model', '')
 /** Rewrites notes with the model as soon as a file is added. */
 export const aiAuto = pref<boolean>('ai-auto', true)
+/** The language spoken in recordings. */
+export const speechLanguage = pref<string>('speech-language', 'en')

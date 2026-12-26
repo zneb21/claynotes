@@ -45,6 +45,12 @@ export const addDocument = ({ name, kind, hash, blob, categoryId }: NewFile) =>
 
 export const updateDocument = (id: string, changes: Partial<Doc>) => db.documents.update(id, { ...changes, updatedAt: Date.now() })
 
+/** Keeps one piece of a long file while the rest is still being read. */
+export const savePart = async (documentId: string, part: { n: number; text: string; seconds: number }) => db.parts.add({ ...fresh(), documentId, title: '', topic: '', ...part })
+
+/** Frees the space of a recording. Its transcript, notes and scores stay. */
+export const removeOriginal = (id: string) => db.originals.delete(id)
+
 /** Replaces the text of a file. Running it twice leaves one copy. */
 export const saveReading = (documentId: string, { unit, parts }: Reading) =>
   db.transaction('rw', db.documents, db.parts, async () => {

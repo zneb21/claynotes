@@ -18,9 +18,15 @@ export async function office<T>(task: OfficeJob['task'], blob: Blob, n?: number)
   }
 }
 
-export async function readFile(kind: Kind, blob: Blob, onProgress: (done: number) => void): Promise<Reading> {
-  if (kind === 'pdf') return (await import('./pdf')).readPdf(blob, onProgress)
+/** Work kept from an earlier try, so a long file carries on instead of starting over. */
+export type SavedPart = { n: number; text: string; seconds: number }
+export type Saved = { get(n: number): SavedPart | undefined; all(): SavedPart[]; set(part: SavedPart): Promise<unknown> }
+const nothingSaved: Saved = { get: () => undefined, all: () => [], set: async () => undefined }
+
+export async function readFile(kind: Kind, blob: Blob, onProgress: (done: number) => void, saved: Saved = nothingSaved, language = 'en'): Promise<Reading> {
+  if (kind === 'pdf') return (await import('./pdf')).readPdf(blob, onProgress, saved)
   if (kind === 'docx' || kind === 'pptx') return office(kind, blob)
   if (kind === 'text') return { unit: 'section', parts: readText(await blob.text()) }
-  throw new ReadError('Pictures, audio and video are not supported yet.')
+  if (kind === 'image') return (await import('./ocr')).readImage(blob)
+  return (await import('./recording')).readRecording(blob, language, onProgress, saved)
 }

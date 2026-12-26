@@ -1,3 +1,8 @@
+/** Turns speech into text. Works in many languages, including English and Filipino. */
+export const WHISPER = 'onnx-community/whisper-base'
+export const WHISPER_BYTES = 0.2e9
+export const NEEDS_LISTENER = 'Recordings need the listening model. Download it once in Settings, then this file is read by itself.'
+
 export type Model = { id: string; name: string; bytes: number; about: string }
 
 export const models: Model[] = [

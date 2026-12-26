@@ -1,4 +1,4 @@
-import { audioSegments } from './audio'
+import { audioSegments } from '../core/ingest/audio'
 
 export interface WhisperResult {
   loadSeconds: number
@@ -19,7 +19,7 @@ export async function runWhisper(
   maxSeconds: number,
   onProgress: (message: string, fraction: number) => void,
 ): Promise<WhisperResult> {
-  const worker = new Worker(new URL('./whisper.worker.ts', import.meta.url), { type: 'module' })
+  const worker = new Worker(new URL('../ai/whisper.worker.ts', import.meta.url), { type: 'module' })
   let nextId = 0
   const call = (audio?: Float32Array) =>
     new Promise<string>((resolve, reject) => {
@@ -42,9 +42,9 @@ export async function runWhisper(
     const start = performance.now()
     const texts: string[] = []
     let audioSeconds = 0
-    for await (const segment of audioSegments(file, maxSeconds)) {
-      audioSeconds += segment.length / 16_000
-      texts.push((await call(segment)).trim())
+    for await (const segment of audioSegments(file, 0, maxSeconds)) {
+      audioSeconds = segment.end
+      texts.push((await call(segment.samples)).trim())
       onProgress(`Transcribed ${Math.round(audioSeconds)} seconds`, 0.25 + (audioSeconds / maxSeconds) * 0.75)
     }
     return {

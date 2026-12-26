@@ -1,5 +1,6 @@
 import { ALL_FORMATS, AudioBufferSink, BlobSource, Input } from 'mediabunny'
-import { quietCut, SEGMENT_SECONDS } from '../core/ingest/quietCut'
+import { ReadError } from './types'
+import { quietCut, SEGMENT_SECONDS } from './quietCut'
 
 const TARGET_RATE = 16_000
 
@@ -15,19 +16,29 @@ async function resample(samples: Float32Array, rate: number): Promise<Float32Arr
   return (await context.startRendering()).getChannelData(0).slice()
 }
 
+export type Segment = { samples: Float32Array; start: number; end: number; total: number }
+
 /** Streams mono 16 kHz segments, so a long video is never fully held in memory. */
-export async function* audioSegments(file: Blob, maxSeconds: number): AsyncGenerator<Float32Array> {
+export async function* audioSegments(file: Blob, from = 0, to = Infinity): AsyncGenerator<Segment> {
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS })
   try {
     const track = await input.getPrimaryAudioTrack()
-    if (!track) throw new Error('This file has no audio track')
-    if (!(await track.canDecode())) throw new Error('This browser cannot decode the audio in this file')
+    if (!track) throw new ReadError('This recording has no sound to read.')
+    if (!(await track.canDecode())) throw new ReadError('This browser cannot play the sound in this file. Save it as MP4 or MP3, then add it again.')
     let pending = new Float32Array(0)
     let filled = 0
     let rate = 0
-    for await (const { buffer } of new AudioBufferSink(track).buffers(0, maxSeconds)) {
+    let at = -1
+    const total = Math.min(to, await input.computeDuration())
+    const segment = async (length: number): Promise<Segment> => {
+      const start = at
+      at += length / rate
+      return { samples: await resample(pending.slice(0, length), rate), start, end: at, total }
+    }
+    for await (const { buffer, timestamp } of new AudioBufferSink(track).buffers(from, to)) {
+      if (at < 0) at = Math.max(0, timestamp)
       if (rate !== buffer.sampleRate) {
-        if (filled) yield await resample(pending.slice(0, filled), rate)
+        if (filled) yield await segment(filled)
         rate = buffer.sampleRate
         pending = new Float32Array(rate * (SEGMENT_SECONDS + 1))
         filled = 0
@@ -46,12 +57,12 @@ export async function* audioSegments(file: Blob, maxSeconds: number): AsyncGener
       filled += buffer.length
       while (filled >= rate * SEGMENT_SECONDS) {
         const cut = quietCut(pending.subarray(0, filled), rate)
-        yield await resample(pending.slice(0, cut), rate)
+        yield await segment(cut)
         pending.copyWithin(0, cut, filled)
         filled -= cut
       }
     }
-    if (filled) yield await resample(pending.slice(0, filled), rate)
+    if (filled) yield await segment(filled)
   } finally {
     input.dispose()
   }

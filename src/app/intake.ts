@@ -1,10 +1,12 @@
 import { categorize } from '../core/categorize/categorize'
+import type { Saved } from '../core/ingest/read'
 import { kindOf, ReadError } from '../core/ingest/types'
+import { NEEDS_LISTENER } from '../ai/models'
 import { listCategories } from '../data/categories'
 import { db, type Doc } from '../data/db'
-import { addDocument, clearOldDeleted, listDocuments, listParts, placeAutomatically, saveReading, updateDocument } from '../data/documents'
+import { addDocument, clearOldDeleted, listDocuments, listParts, placeAutomatically, savePart, saveReading, updateDocument } from '../data/documents'
 import { saveDraft } from '../data/study'
-import { autoSort } from './prefs'
+import { autoSort, speechLanguage } from './prefs'
 import { store } from './store'
 import { improveNew, startWriting } from './writer'
 
@@ -22,6 +24,7 @@ async function hashOf(blob: Blob) {
 
 const friendly = (e: unknown) => {
   if (e instanceof ReadError) return e.message
+  if (e instanceof Error && e.message === NEEDS_LISTENER) return NEEDS_LISTENER
   if (e instanceof Error && /quota/i.test(e.name + e.message)) return 'This device is out of space. Delete some files, then try again.'
   return 'Something went wrong while reading this file. Try again.'
 }
@@ -68,6 +71,19 @@ async function prepare(id: string) {
   await saveDraft(id, writeWithRules(await listParts(id)), 'rules')
 }
 
+/** Pages and stretches read so far. Each saved one shows the file is getting somewhere, so it is not a crash loop. */
+async function savedParts(id: string): Promise<Saved> {
+  const parts = new Map((await listParts(id)).map((p) => [p.n, p]))
+  return {
+    get: (n) => parts.get(n),
+    all: () => [...parts.values()].sort((a, b) => a.n - b.n),
+    set: async (part) => {
+      localStorage.setItem(READING, `${id} 0`)
+      await savePart(id, part)
+    },
+  }
+}
+
 async function readOne(doc: Doc) {
   // Safari can close a page that runs out of memory. A file that did that twice is not tried a third time.
   const [lastId, tries] = (localStorage.getItem(READING) ?? '').split(' ')
@@ -82,9 +98,9 @@ async function readOne(doc: Doc) {
     const original = await db.originals.get(doc.id)
     if (!original) throw new ReadError('The original file is not on this device. Add it again.')
     const { readFile } = await import('../core/ingest/read')
-    const result = await readFile(doc.kind, original.blob, (done) => reading.set({ ...reading.get(), [doc.id]: done }))
+    const result = await readFile(doc.kind, original.blob, (done) => reading.set({ ...reading.get(), [doc.id]: done }), await savedParts(doc.id), speechLanguage.get())
     if (!result.parts.some((p) => p.text.trim() || p.title.trim()))
-      throw new ReadError(doc.kind === 'pdf' ? 'This PDF is made of pictures, so there is no text to read yet.' : 'There is no text in this file.')
+      throw new ReadError(doc.kind === 'pdf' ? 'No words could be read in this PDF. If it is a scan, try a sharper one.' : doc.kind === 'image' ? 'No words could be read in this picture. Try a sharper, straighter photo.' : doc.kind === 'audio' || doc.kind === 'video' ? 'No speech was heard in this recording.' : 'There is no text in this file.')
     await saveReading(doc.id, result)
     await prepare(doc.id)
     await sort(doc)
@@ -113,6 +129,12 @@ export async function runQueue() {
   } finally {
     running = false
   }
+}
+
+/** Reads recordings that were waiting for the listening model. */
+export async function retryRecordings() {
+  for (const d of await listDocuments()) if (d.status === 'failed' && d.error === NEEDS_LISTENER) await updateDocument(d.id, { status: 'waiting', error: '' })
+  void runQueue()
 }
 
 export async function retry(id: string) {
