@@ -24,12 +24,13 @@ test('reads PDF, Word, PowerPoint and text, and sorts them', async ({ page }) =>
 
   await page.getByRole('link', { name: 'Biology 1 file' }).click()
   await page.getByRole('link', { name: 'Leaves' }).click()
+  await page.getByRole('button', { name: 'Show original' }).click()
   await expect(page.getByText('Page 1 of 2')).toBeVisible()
-  await expect.poll(() => page.locator('canvas').evaluate((c: HTMLCanvasElement) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 0 && v < 90))).toBe(true)
+  await expect.poll(() => page.locator('canvas').evaluate((c: HTMLCanvasElement) => c.width > 0 && c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 0 && v < 90))).toBe(true)
   await page.getByRole('button', { name: 'Next' }).click()
   await page.getByRole('button', { name: 'Text' }).click()
   await expect(page.getByRole('heading', { name: 'Review' })).toBeVisible()
-  await expect(page.getByText('Chlorophyll absorbs mostly red')).toBeVisible()
+  await expect(page.locator('.paper').getByText('Chlorophyll absorbs mostly red')).toBeVisible()
 })
 
 test('a file added to a subject stays there, and moving can be undone', async ({ page }) => {
@@ -75,5 +76,6 @@ test('a backup brings everything to another device', async ({ page, browser }) =
   await other.getByRole('link', { name: 'Library' }).click()
   await other.getByRole('link', { name: 'Biology 1 file' }).click()
   await other.getByRole('link', { name: 'Leaves' }).click()
-  await expect(other.getByText('Chlorophyll absorbs mostly red')).toBeVisible()
+  await other.getByRole('button', { name: 'Show original' }).click()
+  await expect(other.locator('.paper').getByText('Chlorophyll absorbs mostly red')).toBeVisible()
 })
