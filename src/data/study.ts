@@ -126,7 +126,9 @@ export async function getAttempt(id: string) {
 
 export const listAttempts = async () => alive(await db.attempts.toArray()).sort((a, b) => b.createdAt - a.createdAt)
 
-/** Progress on every topic that still exists. */
+type Progress = Awaited<ReturnType<typeof getProgress>>
+
+/** Progress on every topic that still exists. Screens read it once and share it, because it goes through every answer. */
 export async function getProgress() {
   const files = new Map((await listDocuments()).map((d) => [d.id, d]))
   const answers = (await db.answers.toArray()).filter((a) => files.has(a.documentId))
@@ -134,17 +136,17 @@ export async function getProgress() {
 }
 
 /** Questions to fix, from files you still have. */
-export async function listMistakes(): Promise<(Mistake & { question: Question })[]> {
-  const { answers } = await getProgress()
+export async function listMistakes(progress?: Progress): Promise<(Mistake & { question: Question })[]> {
+  const { answers } = progress ?? (await getProgress())
   const found = findMistakes(answers)
   const questions = await db.questions.bulkGet(found.map((m) => m.questionId))
   return found.flatMap((m, i) => (questions[i] && !questions[i].reported ? [{ ...m, question: questions[i] }] : []))
 }
 
 /** Exams do not ask how sure you are, so only practice counts here. */
-export async function getConfidence() {
+export async function getConfidence(progress: Progress) {
   const practice = new Set((await listAttempts()).filter((a) => a.mode === 'practice').map((a) => a.id))
-  return confidence((await getProgress()).answers.filter((a) => practice.has(a.attemptId)))
+  return confidence(progress.answers.filter((a) => practice.has(a.attemptId)))
 }
 
 /** The numbers shown at the top of a subject. */

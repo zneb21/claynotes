@@ -19,9 +19,9 @@ export async function deleteExam(id: string) {
 export type ExamPlan = { exam: Exam; subject: string; daysLeft: number; plan: StudyDay[]; total: number; finished: number; today: string[]; keys: string[] }
 
 /** Upcoming exams with what is left to study for each, soonest first. */
-export async function listExamPlans(): Promise<ExamPlan[]> {
+export async function listExamPlans(progress?: Awaited<ReturnType<typeof getProgress>>): Promise<ExamPlan[]> {
   const today = dayOf(Date.now())
-  const [exams, subjects, files, { topics }] = await Promise.all([listExams(), listCategories(), listDocuments(), getProgress()])
+  const [exams, subjects, files, { topics }] = await Promise.all([listExams(), listCategories(), listDocuments(), progress ?? getProgress()])
   const out: ExamPlan[] = []
   for (const exam of exams) {
     const subject = subjects.find((s) => s.id === exam.categoryId)

@@ -9,7 +9,11 @@ import { TopicList } from './TopicList'
 const day = (t: number) => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
 
 export function Progress() {
-  const data = useLiveQuery(async () => ({ attempts: await listAttempts(), confidence: await getConfidence(), mistakes: (await listMistakes()).length, ...(await getProgress()) }))
+  const data = useLiveQuery(async () => {
+    const progress = await getProgress()
+    const [attempts, confidence, mistakes] = await Promise.all([listAttempts(), getConfidence(progress), listMistakes(progress)])
+    return { ...progress, attempts, confidence, mistakes: mistakes.length }
+  })
   if (!data) return <section className="page" role="status" aria-label="Loading progress" />
   const { attempts, topics, confidence: c, mistakes } = data
   if (!attempts.length)

@@ -22,7 +22,11 @@ export type TopicProgress = {
 
 type Row = Pick<Answer, 'documentId' | 'topic' | 'correct' | 'createdAt'>
 export const topicKey = (documentId: string, topic: string) => `${documentId}\n${topic}`
-export const dayOf = (time: number) => new Date(time).toLocaleDateString('en-CA')
+/** The local date as 2026-12-31. Built by hand because the browser's formatter is slow over thousands of answers. */
+export function dayOf(time: number) {
+  const d = new Date(time)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
 
 export function progressByTopic(answers: Row[]): Map<string, TopicProgress> {
   const groups = Map.groupBy([...answers].sort((a, b) => b.createdAt - a.createdAt), (a) => topicKey(a.documentId, a.topic))

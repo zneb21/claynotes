@@ -5,7 +5,6 @@ import { useOffline, type Offline } from '../../app/offline'
 import { trySample } from '../../app/sample'
 import { useRun } from '../../app/quizStart'
 import { listCategories } from '../../data/categories'
-import { listDocuments } from '../../data/documents'
 import { listExamPlans } from '../../data/exams'
 import { getProgress, listDue, listMistakes } from '../../data/study'
 import { HeroArt } from '../../ui/Art'
@@ -27,7 +26,12 @@ export function Today() {
   const subjects = useLiveQuery(listCategories)
   const backedUp = lastBackup.use()
   const later = backupLater.use()
-  const data = useLiveQuery(async () => ({ now: Date.now(), files: await listDocuments(), due: await listDue(), topics: [...(await getProgress()).topics.values()], mistakes: (await listMistakes()).filter((m) => !m.doneToday).length, exam: (await listExamPlans())[0] }))
+  const data = useLiveQuery(async () => {
+    const progress = await getProgress()
+    const [due, mistakes, exams] = await Promise.all([listDue(), listMistakes(progress), listExamPlans(progress)])
+    const { files, topics } = progress
+    return { now: Date.now(), files: [...files.values()], due, topics: [...topics.values()], mistakes: mistakes.filter((m) => !m.doneToday).length, exam: exams[0] }
+  })
   const run = useRun()
   const timer = useTimer()
   const exam = data?.exam
