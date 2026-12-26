@@ -2,7 +2,7 @@
 
 A study app that turns your files into notes, quizzes and flashcards. Everything runs on your own device, with no account, server or API key.
 
-**[Open the app](https://zneb21.github.io/claynotes/)** and press **Try a sample**, or open **How to use Claynotes** in Settings for a short guide you can try as you read.
+**[Open the app](https://zneb21.github.io/claynotes/)** and press **Try a sample**, or press **Show me around** and the otter walks you through the real app, waiting for each tap.
 
 ![Today screen in the Otter pond theme](docs/images/otter-today.webp)
 
