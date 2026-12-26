@@ -12,7 +12,8 @@ A study app that turns your files into notes, quizzes and flashcards. Everything
 - **Writes notes as questions**, so you recall the answer before you see it. Every note links to its page or moment in the recording.
 - **Makes quizzes** with a percentage, topics to improve, and an explanation for every answer.
 - **Schedules flashcards** with FSRS. Add, edit or delete your own.
-- **Sorts by subject:** make subjects yourself, upload straight into one, or let the app choose.
+- **Sorts by subject:** make subjects yourself, upload straight into one, or let the app choose. It makes a new subject when none fits, and any file can be moved later.
+- **Subjects that look like yours:** any colour, 117 clay icons, or your own picture.
 - **Plans for exams:** topics are spread over the days before the date, and you can add the plan to your calendar.
 - **Keeps your mistakes** until you get them right on three different days.
 - **Also:** search, read aloud, a focus timer and backups.
@@ -80,6 +81,19 @@ pnpm dev
 
 Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`
 
+## Speed
+
+Measured in Edge on a laptop with 1,000 extra cards and 2,000 answers (`node e2e/speed.mjs`). The last two columns slow the processor down 4 times. These are not iPad results.
+
+| Action | Target | Laptop | 4x slower, before | 4x slower, after |
+|---|---|---|---|---|
+| Open the app offline | 1.5 s | 0.30 s | 0.86 s | 0.74 s |
+| 30-page PDF to notes | 6 s | 0.33 s | 1.05 s | 1.08 s |
+| Show Today | 0.1 s | 0.013 s | 0.125 s | 0.097 s |
+| Show Progress | 0.1 s | 0.030 s | 0.147 s | 0.108 s |
+| Flip a card | 0.1 s | 0.017 s | 0.066 s | 0.066 s |
+| Search 1,000 cards | 0.2 s | 0.007 s | 0.026 s | 0.026 s |
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The clay icons are modelled from [Phosphor Icons](https://phosphoricons.com), also MIT.
