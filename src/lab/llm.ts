@@ -54,7 +54,7 @@ export async function runLlm(
   onProgress: (message: string, fraction: number) => void,
 ): Promise<LlmResult> {
   const fromCache = await hasModelInCache(modelId)
-  const worker = new Worker(new URL('./llm.worker.ts', import.meta.url), { type: 'module' })
+  const worker = new Worker(new URL('../ai/llm.worker.ts', import.meta.url), { type: 'module' })
   // Without this, a worker that dies would leave the page waiting forever.
   const crashed = new Promise<never>((_, reject) => {
     worker.onerror = (e) => reject(new Error(e.message || 'The AI worker stopped'))
