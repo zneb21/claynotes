@@ -104,8 +104,8 @@ export function Notes({ file, show }: { file: Doc; show: (n: number) => void }) 
         </div>
         <span className="row">
           {!!(notes?.length || cards?.length) && (
-            <a className="txt" href={`#/print/file:${file.id}`}>
-              Print a reviewer
+            <a aria-label="Print a reviewer" className="txt" href={`#/print/file:${file.id}`}>
+              Print
             </a>
           )}
           <button className="txt" onClick={() => setImproving(true)}>
