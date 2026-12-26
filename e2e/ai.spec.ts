@@ -2,8 +2,10 @@ import { expect, test } from '@playwright/test'
 import { biology, pdf } from '../tests/fixtures'
 import { addFiles, addSubject, file } from './helpers'
 
-test('a chatbot reply becomes notes, and invented quotes are left out', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+test('a chatbot reply becomes notes, and invented quotes are left out', async ({ page, context, browserName }) => {
+  // Only Chromium lets a test read the clipboard.
+  const readable = browserName === 'chromium'
+  if (readable) await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('./')
   await addSubject(page, 'Biology')
   await addFiles(page, [file('Leaves.pdf', pdf([{ title: 'Photosynthesis', text: biology }]))], 'Biology')
@@ -12,7 +14,7 @@ test('a chatbot reply becomes notes, and invented quotes are left out', async ({
   await page.getByRole('button', { name: 'Use', exact: true }).click()
   await page.getByRole('button', { name: 'Copy prompt' }).click()
   await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('## Photosynthesis')
+  if (readable) expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('## Photosynthesis')
 
   const quote = 'Carbon dioxide enters the leaf through small pores called stomata.'
   const note = (question: string, q = quote) => ({ question, answer: 'Through its stomata.', quote: q, terms: ['stomata'] })
