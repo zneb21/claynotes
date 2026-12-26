@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Icon } from '../../ui/Icon'
 import { Mascot, Piece, type Pose } from '../../ui/Mascot'
-import { AddDemo, CardDemo, ExamDemo, FixDemo, KeepDemo, NoteDemo, QuizDemo, SortDemo } from './Demos'
+import { AddDemo, CardDemo, ExamDemo, FixDemo, KeepDemo, NoteDemo, PrintDemo, QuizDemo, SortDemo } from './Demos'
 
 type Step = { name: string; piece: string; title: string; text: string; tips: string; pose: Pose; tone: string; demo: ReactNode }
 
@@ -13,6 +13,7 @@ const steps: Step[] = [
   { name: 'Flashcards', piece: 'cards', title: 'Flip your cards', text: 'Tap a card to turn it, then say if you knew it.', tips: 'Cards you knew wait longer. The others come back soon.', pose: 'float', tone: 'sky', demo: <CardDemo /> },
   { name: 'Mistakes', piece: 'target', title: 'Fix what you miss', text: 'Missed questions are kept in one place. Being right on three different days clears one.', tips: 'Today always shows what to work on first.', pose: 'oops', tone: 'pink', demo: <FixDemo /> },
   { name: 'Exams', piece: 'graduation-cap', title: 'Plan for an exam', text: 'Open a subject and add the exam date. Its topics are spread over the days you have left.', tips: 'You can add the plan to your calendar too.', pose: 'read', tone: 'sand', demo: <ExamDemo /> },
+  { name: 'Print', piece: 'newspaper', title: 'Print a reviewer', text: 'Pick subjects or files and get neat two-column pages with every heading, term and point.', tips: 'Press Print a reviewer in your library, a subject or a file.', pose: 'wave', tone: 'sky', demo: <PrintDemo /> },
   { name: 'Yours', piece: 'palette', title: 'Make it yours', text: 'Choose a look, then put Claynotes on your Home Screen so it opens without internet.', tips: 'Your work is only on this device, so save a backup in Settings now and then.', pose: 'sleep', tone: 'sage', demo: <KeepDemo /> },
 ]
 

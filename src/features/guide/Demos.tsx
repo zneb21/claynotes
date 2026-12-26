@@ -8,6 +8,7 @@ import { Piece } from '../../ui/Mascot'
 import { ThemePicker } from '../../ui/ThemePicker'
 import { FlipCard } from '../cards/FlipCard'
 import { kindPieces } from '../library/labels'
+import { Thumb } from '../print/Thumb'
 import { Choices } from '../quiz/Choices'
 
 /** Small working copies of each screen. They only practise the moves and never save anything. */
@@ -191,6 +192,28 @@ export function FixDemo() {
         ) : (
           `${3 - days} more ${days === 2 ? 'day' : 'days'} to go. Spacing them out helps you keep it.`
         )}
+      </p>
+    </>
+  )
+}
+
+const looks = [['otter', 'Otter', 'Clay headings in the colour of your subject, with its icon and the otter.'], ['simple', 'Simple', 'Plain coloured headings that use less ink.']] as const
+
+export function PrintDemo() {
+  const [design, setDesign] = useState<'otter' | 'simple'>('otter')
+  return (
+    <>
+      <p className="tag">Try it: choose a design</p>
+      <div className="designs">
+        {looks.map(([id, name]) => (
+          <button key={id} aria-pressed={design === id} onClick={() => setDesign(id)}>
+            <Thumb design={id} color="sage" />
+            <b>{name}</b>
+          </button>
+        ))}
+      </div>
+      <p className="hint" role="status">
+        {looks.find(([id]) => id === design)![2]}
       </p>
     </>
   )
