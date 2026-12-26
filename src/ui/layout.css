@@ -29,7 +29,7 @@
 .app .ink .big{font:var(--head);font-size:34px;letter-spacing:var(--track);margin:4px 0 14px}
 .app .first{grid-area:first;align-self:start}
 .app .subs{grid-area:subs}
-.app .subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;margin-top:34px}
+.app .subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 14px;align-items:end;margin-top:34px}
 .app .subjects li>a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:186px;padding:0 14px 16px;font-size:14.5px;line-height:1.3}
 .app .subjects li:first-child>a{height:204px}
 .app .subjects b{font-size:17px;line-height:1.15;margin-bottom:3px}
@@ -66,8 +66,8 @@
 .app .facts dt{color:var(--soft)}.app .facts dd{font-weight:700}
 .app .panel>.go{margin-top:14px}
 .app a.txt{display:inline-flex;align-items:center;margin-left:-4px}
-.app .themes input,.app .swatch input{position:absolute;opacity:0;pointer-events:none}
-.app :is(.themes,.swatch) :focus-visible+img,.app .swatch:has(:focus-visible){outline:3px solid var(--ink);outline-offset:5px}
+.app .themes input{position:absolute;opacity:0;pointer-events:none}
+.app .themes :focus-visible+img{outline:3px solid var(--ink);outline-offset:5px}
 /* dialogs and messages */
 .app dialog{border:0;padding:0;margin:auto;width:min(600px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:var(--card);color:var(--ink);border-radius:var(--round);box-shadow:0 24px 60px -12px #2e2a3b80;overflow:auto}
 .app dialog::backdrop{background:#2e2a3b8c}
@@ -78,11 +78,6 @@
 .app .field [aria-invalid=true]{border-color:var(--rose)}
 .app .error{color:var(--rose);font-weight:700;min-height:26px;padding-top:2px}
 .app fieldset{border:0;margin:0 0 18px;padding:0}.app legend{font-weight:700;margin-bottom:8px;padding:0}
-.app .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.app .swatch{position:relative;min-height:56px;display:grid;place-content:center;justify-items:center;font-size:15px;font-weight:600;cursor:pointer}
-.app .swatch.picture{min-height:104px;align-content:end;padding-bottom:10px}
-.app .swatch .pic{position:static;margin:0;width:84px;height:64px}
-.app .swatch:has(:checked){outline:3.5px solid var(--rose);outline-offset:3px;font-weight:800}
 .app .actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;align-items:center;margin-top:24px}
 .app .actions .txt{margin-right:auto}
 .app .toasts{position:fixed;left:var(--rail);right:18px;bottom:max(24px,env(safe-area-inset-bottom));display:grid;justify-items:center;pointer-events:none;z-index:20}
@@ -104,5 +99,5 @@
 .app .subjects{grid-template-columns:1fr 1fr;row-gap:44px}.app .subjects li>a,.app .subjects li:first-child>a,.app .page .subjects li>a,.app .page .subjects li:first-child>a{height:176px;padding:0 14px 14px}.app .pic,.app .page .subjects .pic{width:120px;height:112px}
 .app .top{flex-wrap:wrap}.app .banner{flex-wrap:wrap;padding:20px}.app .banner h1{font-size:34px;flex:1 1 150px}.app .banner .pic{width:120px;height:110px}
 .app .facts{grid-template-columns:1fr}.app .facts dt{min-height:0;padding-top:12px}.app .facts dd{min-height:40px}
-.app .themes{gap:14px}.app .sheet{padding:22px 18px}.app .swatches{gap:10px}.app .swatch{font-size:13px}.app .swatch .pic{width:64px;height:52px}
+.app .themes{gap:14px}.app .sheet{padding:22px 18px}
 .app .toasts{bottom:calc(100px + env(safe-area-inset-bottom))}}

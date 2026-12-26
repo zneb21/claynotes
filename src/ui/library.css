@@ -50,3 +50,35 @@
 .app .paper{max-width:42em;margin:0 auto;padding:12px 14px 20px;display:grid;gap:14px;font-size:18px;line-height:1.65}.app .paper h2{font-size:28px}
 .app .paper img{max-width:100%;height:auto;border-radius:12px;background:#fff}
 @media(max-width:600px){.app .files li{flex-wrap:wrap;row-gap:0;padding-bottom:4px}.app .files a{flex:1 1 60%}.app .chip{order:3;margin-left:68px}.app .files li>.txt{order:3;margin-left:68px}.app .file-top{flex-wrap:nowrap}.app .file-top h1{font-size:28px}.app .actions .go{flex:1 1 auto}}
+/* any colour */
+.app .dyed,.app .dyed :is(h1,b){color:var(--on)}.app .dyed .alt{color:var(--ink)}
+.app .preview{min-height:104px;padding:14px 26px;margin:30px 6px 8px}.app .preview b{font:var(--head);font-size:26px;flex:1;overflow-wrap:anywhere}.app .preview .pic{width:130px;height:112px;margin-top:-34px}
+.app .colors{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.app .colors label{position:relative;height:50px;display:grid;place-content:center;border-radius:16px;cursor:pointer;box-shadow:inset -3px -4px 6px #2e2a3b33,inset 3px 3px 5px #ffffff8c,0 2px 4px #2e2a3b40}
+.app :is(.colors,.pieces,.own-photo) input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.app :is(.colors,.pieces) label:has(:checked){outline:3.5px solid var(--rose);outline-offset:3px}
+.app :is(.colors,.pieces,.own-photo) label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.app .any-color{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;margin-top:14px;padding:6px 8px 6px 18px;border-radius:18px;background:var(--cover);cursor:pointer}
+.app .any-color b{display:block}.app .any-color[data-on]{outline:3.5px solid var(--rose);outline-offset:3px}
+.app .any-color input{appearance:none;width:112px;height:50px;padding:5px;border:0;border-radius:15px;cursor:pointer;background:linear-gradient(90deg,#ef6f6c,#f2b84b,#7fc489,#58b5c9,#8f7fd1,#e77fb0)}
+.app .any-color input::-webkit-color-swatch-wrapper{padding:0}.app .any-color input::-webkit-color-swatch{border:3px solid #fff;border-radius:11px}
+/* icons and your own picture */
+.app .pic.piece img{scale:.94}.app .pic.photo{padding:0}
+.app .pic.photo img{width:88%;height:88%;object-fit:cover;border:5px solid #fffdf6;border-radius:24px 26px 22px 26px;scale:1;rotate:-3deg}
+.app .own-photo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.app .own-photo label{position:relative;height:54px}
+.app .search.small{min-height:54px;padding:0 16px;margin-top:14px}.app .search.small input{min-height:48px;font-size:17px}
+.app .kinds{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px}.app .kinds button{min-height:44px;font-weight:600;color:var(--soft)}
+.app .kinds [aria-pressed=true]{color:var(--ink);font-weight:800;box-shadow:inset 0 -5px var(--mark)}
+.app .pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px;margin-top:12px}
+.app .pieces label{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:18px;background:var(--cover);cursor:pointer}
+.app .pieces .pic{position:static;width:62px;height:62px;margin:0}.app .pieces label:has(:checked){background:var(--mark)}
+/* long choices keep Save in reach */
+.app .look .actions{position:sticky;bottom:0;z-index:2;margin:18px -28px -28px;padding:14px 28px 20px;background:var(--card);border-top:1.5px solid var(--line)}
+.app .row .go{height:auto;min-height:62px;padding-block:12px;max-width:100%;white-space:normal;line-height:1.15}
+/* what a subject holds */
+.app .about ul{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 20px}
+.app .about li{display:grid;align-content:start;gap:1px}.app .about strong{font:var(--head);font-size:34px;font-variant-numeric:tabular-nums}.app .about span{color:var(--soft);font-size:15px;line-height:1.3}
+.app .about .hint{margin:14px 0 0}
+.app .drop-here[data-over]{outline:4px solid var(--rose);outline-offset:3px}.app .panel-top .go{height:52px;padding:0 24px;font-size:18px}
+@media(max-width:900px){.app .about ul{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.app .look .actions .go{flex:1 1 0;padding-inline:12px;font-size:18px}.app .look .actions{margin:18px -18px -22px;padding:12px 18px 16px}.app .about ul{grid-template-columns:1fr 1fr}.app .pieces{grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}.app .pieces .pic{width:54px;height:54px}.app .preview{min-height:90px}.app .preview .pic{width:100px;height:92px}.app .preview b{font-size:22px}.app .colors{gap:9px}.app .colors label{height:46px}}

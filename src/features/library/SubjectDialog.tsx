@@ -3,21 +3,17 @@ import { useState } from 'react'
 import { saveFile } from '../../app/saveFile'
 import { addCategory, listCategories, MAX_NAME, updateCategory } from '../../data/categories'
 import { listDocuments, removeCategory } from '../../data/documents'
-import { colors, pictures, type Category, type Color, type Picture } from '../../data/db'
+import type { Category } from '../../data/db'
 import { toast } from '../../app/toast'
-import { SubjectArt } from '../../ui/Art'
 import { Dialog } from '../../ui/Dialog'
 import { plural } from './labels'
-
-const colorNames: Record<Color, string> = { sky: 'Blue', pink: 'Pink', sage: 'Green', sand: 'Yellow' }
-const pictureNames: Record<Picture, string> = { plant: 'Plant', coins: 'Coins', computer: 'Computer', papers: 'Papers' }
+import { ColorPicker, LookPreview, PicturePicker, type Look } from './LookPicker'
 
 type Props = { subject?: Category; close: () => void; saved?: (id: string) => void; deleted?: () => void }
 
 export function SubjectDialog({ subject, close, saved, deleted }: Props) {
   const [name, setName] = useState(subject?.name ?? '')
-  const [color, setColor] = useState<Color>(subject?.color ?? 'sky')
-  const [picture, setPicture] = useState<Picture>(subject?.picture ?? 'plant')
+  const [look, setLook] = useState<Look>({ color: subject?.color ?? 'sky', picture: subject?.picture ?? 'plant', photo: subject?.photo })
   const [error, setError] = useState('')
   const [deleting, setDeleting] = useState(false)
   const [packing, setPacking] = useState(false)
@@ -25,7 +21,7 @@ export function SubjectDialog({ subject, close, saved, deleted }: Props) {
 
   async function save() {
     try {
-      const draft = { name, color, picture }
+      const draft = { name, ...look }
       const id = subject ? await updateCategory(subject.id, draft) : await addCategory(draft)
       close()
       saved?.(id)
@@ -53,11 +49,13 @@ export function SubjectDialog({ subject, close, saved, deleted }: Props) {
   return (
     <Dialog title={subject ? 'Edit subject' : 'New subject'} close={close}>
       <form
+        className="look"
         onSubmit={(e) => {
           e.preventDefault()
           void save()
         }}
       >
+        <LookPreview look={look} name={name} />
         <label className="field">
           Name
           <input
@@ -77,29 +75,8 @@ export function SubjectDialog({ subject, close, saved, deleted }: Props) {
         <p id="subject-error" className="error" role="alert">
           {error}
         </p>
-        <fieldset>
-          <legend>Colour</legend>
-          <div className="swatches">
-            {colors.map((c) => (
-              <label key={c} className={`swatch ${c}`}>
-                <input type="radio" name="color" checked={color === c} onChange={() => setColor(c)} />
-                {colorNames[c]}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Picture</legend>
-          <div className="swatches">
-            {pictures.map((p) => (
-              <label key={p} className={`swatch picture ${color}`}>
-                <input type="radio" name="picture" checked={picture === p} onChange={() => setPicture(p)} />
-                <SubjectArt picture={p} />
-                {pictureNames[p]}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <ColorPicker look={look} change={setLook} />
+        <PicturePicker look={look} change={setLook} />
         {subject && files > 0 && (
           <button type="button" className="txt" disabled={packing} onClick={() => void pack(subject)}>
             {packing ? 'Packing…' : 'Save as a study pack'}

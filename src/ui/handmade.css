@@ -10,7 +10,7 @@
 [data-theme=handmade] .hero{border-radius:44px 38px 48px 36px}
 [data-theme=handmade] .hero{background:radial-gradient(62% 46% at 62% 104%,#f7ffe0 99%,#0000) #9ed3dc}[data-theme=handmade] .hero.pinkish{background:radial-gradient(62% 46% at 62% 104%,#f7ffe0 99%,#0000) #fcb7c7}
 [data-theme=handmade] .hero .art{right:14px;height:auto;width:57%;bottom:14px}[data-theme=handmade] .hero .cheer{width:40%;right:28px;bottom:22px}
-[data-theme=handmade] :is(.subjects li>a,.banner,.swatch){background:var(--c,#cfe8c6);border-radius:28px 32px 26px 34px}[data-theme=handmade] .pic svg{overflow:visible}
+[data-theme=handmade] :is(.subjects li>a,.banner){background:var(--c,#cfe8c6);border-radius:28px 32px 26px 34px}[data-theme=handmade] .pic svg{overflow:visible}
 [data-theme=handmade] .pink{--c:#fcb7c7}[data-theme=handmade] .sky{--c:#9ed3dc}[data-theme=handmade] .sand{--c:#f2d98c}
 @media(max-width:600px){[data-theme=handmade] nav{border-width:1.5px 0 0;border-radius:0}[data-theme=handmade] .hero,[data-theme=handmade] .hero.pinkish{background-image:none}[data-theme=handmade] .hero .art{width:100%;margin:-24px auto 10px}[data-theme=handmade] .hero .cheer{width:58%}}
 [data-theme=handmade] .q,[data-theme=handmade] .choice{font-weight:800}

@@ -1,9 +1,9 @@
 [data-theme=clay]{--page:#f5f3eb;--card:#fcfaf4;--line:#dfdccf;--round:26px 26px 26px 12px;--cover:#d9e8e8;--mark:#f0c5cc;--body:500 17px/1.45 'DM Sans Variable',system-ui,sans-serif;--head:800 27px/1.05 'Gabarito Variable','DM Sans Variable',sans-serif;--track:-.018em;--btn:700 20px/1 'Gabarito Variable','DM Sans Variable',sans-serif;--big:clamp(48px,5vw,64px);background:var(--page) radial-gradient(#d9d5c6 1.1px,#0000 1.5px) 0 0/25px 25px}
+[data-theme=clay] .dyed{background:var(--c);border-image-source:var(--slab,none)}
 /* rendered clay, stretched like a nine-patch */
-:where([data-theme=clay]) :is(.go,.alt,.choice,.ask,.hero,.subjects li>a,.ink,.banner,.swatch,nav){border:0 solid;border-image:url(./art/slab.webp) 112 fill/46px/6.6px;border-radius:26px 26px 26px 12px;box-shadow:0 3px 5px -1px #4b43312b,0 12px 18px -9px #4b433145}
+:where([data-theme=clay]) :is(.go,.alt,.choice,.ask,.hero,.subjects li>a,.ink,.banner,nav){border:0 solid;border-image:url(./art/slab.webp) 112 fill/46px/6.6px;border-radius:26px 26px 26px 12px;box-shadow:0 3px 5px -1px #4b43312b,0 12px 18px -9px #4b433145}
 [data-theme=clay] .hero,[data-theme=clay] .sky{border-image-source:url(./art/slab-sky.webp)}
 [data-theme=clay] .ask,[data-theme=clay] .pinkish,[data-theme=clay] .pink{border-image-source:url(./art/slab-pink.webp)}
-[data-theme=clay] .swatch{border-image-width:28px;border-image-outset:4px;border-radius:16px 16px 16px 8px}
 [data-theme=clay] .sage{border-image-source:url(./art/slab-sage.webp)}[data-theme=clay] .sand{border-image-source:url(./art/slab-sand.webp)}
 [data-theme=clay] .ink{background:none;border-image-source:url(./art/slab-ink.webp)}
 /* the colour behind keeps white text readable before the picture loads */

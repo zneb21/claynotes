@@ -4,11 +4,11 @@ background:var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 [data-theme=otter] .app{--ink:#35282b;--soft:#5f4f49;--rose:#963f2b}
 [data-theme=otter] b{font-weight:800}
 /* river stones, stretched like a nine-patch */
-:where([data-theme=otter]) :is(.go,.alt,.choice,.ask,.hero,.subjects li>a,.ink,.banner,.swatch,nav){border:0 solid;border-image:url(./otter/slab.webp) 104 fill/42px/6px;border-radius:32px;box-shadow:0 3px 5px -1px #3a2a2626,0 14px 20px -10px #2f4d5259}
+:where([data-theme=otter]) :is(.go,.alt,.choice,.ask,.hero,.subjects li>a,.ink,.banner,nav){border:0 solid;border-image:url(./otter/slab.webp) 104 fill/42px/6px;border-radius:32px;box-shadow:0 3px 5px -1px #3a2a2626,0 14px 20px -10px #2f4d5259}
 [data-theme=otter] :is(.hero,.sky){border-image-source:url(./otter/slab-water.webp)}
 [data-theme=otter] :is(.ask,.pinkish,.pink){border-image-source:url(./otter/slab-shell.webp)}
 [data-theme=otter] .sage{border-image-source:url(./otter/slab-kelp.webp)}[data-theme=otter] .sand{border-image-source:url(./otter/slab-sand.webp)}
-[data-theme=otter] .swatch{border-image-width:26px;border-image-outset:4px;border-radius:22px}
+[data-theme=otter] .dyed{background:var(--c);border-image-source:var(--slab,none)}
 [data-theme=otter] .ink{background:#24505c;border-image-source:url(./otter/slab-deep.webp)}[data-theme=otter] .app .ink .kick{color:#ffdf9e}
 [data-theme=otter] .go{background:#704330;border-image:url(./otter/btn.webp) 104 fill/31px/4.6px;border-radius:31px}
 [data-theme=otter] .alt{background:#fbf1de;border-image-source:url(./otter/slab.webp);color:var(--ink)}

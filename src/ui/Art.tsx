@@ -1,4 +1,5 @@
-import type { Picture } from '../data/db'
+import type { Category } from '../data/db'
+import { pieceUrl } from './pictures'
 import { useTheme } from '../app/theme'
 import cheer from './handmade/cheer.svg?raw'
 import coins from './handmade/coins.svg?raw'
@@ -27,11 +28,28 @@ const pond = { ...clay, plant: kelp }
 /** Artwork is decoration: the text beside it always says the same thing. */
 const Drawn = ({ svg }: { svg: string }) => <span className="drawn" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
 
-export function SubjectArt({ picture }: { picture: Picture }) {
+const isDrawn = (name: string): name is keyof typeof drawn => Object.hasOwn(drawn, name)
+
+/** Your own picture, one of the small clay pieces, or one of the four scenes each theme draws its own way. */
+export function SubjectArt({ subject: { picture, photo } }: { subject: Pick<Category, 'picture' | 'photo'> }) {
   const theme = useTheme()
+  if (photo)
+    return (
+      <span className={`pic ${photo.startsWith('data:image/jpeg') ? 'photo' : 'piece'}`}>
+        <img src={photo} alt="" />
+      </span>
+    )
+  const piece = pieceUrl(picture)
+  if (piece)
+    return (
+      <span className="pic piece">
+        <img src={piece} alt="" width="260" height="260" />
+      </span>
+    )
+  const name = isDrawn(picture) ? picture : 'papers'
   return (
-    <span className={`pic ${picture}`}>
-      {theme === 'handmade' ? <Drawn svg={drawn[picture]} /> : <img src={(theme === 'otter' ? pond : clay)[picture]} alt="" width="720" height="460" />}
+    <span className={`pic ${name}`}>
+      {theme === 'handmade' ? <Drawn svg={drawn[name]} /> : <img src={(theme === 'otter' ? pond : clay)[name]} alt="" width="720" height="460" />}
     </span>
   )
 }
