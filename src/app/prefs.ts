@@ -15,8 +15,8 @@ function pref<T extends string | number | boolean>(key: string, initial: T) {
   }
 }
 
-/** Light, dark, or whatever the device is set to. */
-export const mode = pref<Mode>('mode', 'auto')
+/** Light unless changed to dark, or to whatever the device is set to. */
+export const mode = pref<Mode>('mode', 'light')
 export const autoSort = pref<boolean>('auto-sort', true)
 /** When the last backup was saved, or 0. */
 export const lastBackup = pref<number>('last-backup', 0)

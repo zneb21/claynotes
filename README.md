@@ -36,7 +36,7 @@ How each study feature relates to research, including where the evidence is weak
 
 They share one layout, so switching changes the look and nothing else. The same otter, modelled in 3D, is in both.
 
-Each has a dark version. Choose light or dark, or let it follow your device:
+Each has a dark version. Light is the default. Choose dark, or let it follow your device:
 
 | Otter pond at night | Handmade at night |
 |---|---|
