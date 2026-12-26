@@ -18,6 +18,7 @@ Stomata
 1. Open by day
 2. Close at night`
 
+// Safari's test engine saves spaces as underscores.
 async function save(page: Page) {
   const button = page.getByRole('button', { name: 'Save PDF' })
   await expect(page.locator('.print-result')).toHaveAttribute('aria-busy', 'false', { timeout: 30_000 })
@@ -26,10 +27,11 @@ async function save(page: Page) {
   const texts: string[] = []
   for (let n = 1; n <= pdf.numPages; n++) texts.push((await (await pdf.getPage(n)).getTextContent()).items.map((i) => ('str' in i ? i.str : '')).join(' ').replace(/\s+/g, ' '))
   const [, , width, height] = (await pdf.getPage(1)).view
-  return { name: download.suggestedFilename(), pages: pdf.numPages, texts, all: texts.join(' '), size: [width, height] }
+  return { name: download.suggestedFilename().replaceAll('_', ' '), pages: pdf.numPages, texts, all: texts.join(' '), size: [width, height] }
 }
 async function drawn(page: Page) {
   await expect(page.locator('.print-result')).toHaveAttribute('aria-busy', 'false', { timeout: 30_000 })
+  await expect(page.locator('.sheets')).toHaveAttribute('aria-busy', 'false', { timeout: 30_000 })
   const first = page.locator('.sheets canvas').first()
   await first.scrollIntoViewIfNeeded({ timeout: 30_000 })
   await expect(first).toHaveAttribute('data-drawn', 'yes', { timeout: 30_000 })
