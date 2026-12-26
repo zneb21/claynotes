@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import sprite from '../ui/sprite.svg?raw'
 import { Icon } from '../ui/Icon'
 import { Piece } from '../ui/Mascot'
+import { Guide } from '../features/guide/Guide'
 import { FilePage } from '../features/library/FilePage'
 import { AddDialog } from '../features/library/AddDialog'
 import { Library } from '../features/library/Library'
@@ -33,12 +34,13 @@ const names: Record<Screen, string> = {
   results: 'Results',
   search: 'Search',
   mistakes: 'Mistakes',
+  guide: 'How to use Claynotes',
 }
 
-const pieces: Record<(typeof screens)[number], string> = { today: 'house', library: 'books', quiz: 'puzzle-piece', progress: 'chart-bar', settings: 'gear' }
+const pieces: Record<(typeof screens)[number], string> = { today: 'house', library: 'book-open', quiz: 'question', progress: 'chart-bar', settings: 'gear' }
 
 /** Which sidebar item stays lit on a screen that is not in the sidebar. */
-const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'library', results: 'quiz', search: 'library', mistakes: 'today' }
+const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'library', results: 'quiz', search: 'library', mistakes: 'today', guide: 'settings' }
 
 export function App() {
   const { screen, id, part } = useRoute()
@@ -92,6 +94,7 @@ export function App() {
         {screen === 'results' && <Results id={id ?? ''} />}
         {screen === 'search' && <Search />}
         {screen === 'mistakes' && <Mistakes />}
+        {screen === 'guide' && <Guide step={Number(id) || 1} />}
         {screen === 'progress' && <Progress />}
         {screen === 'settings' && <Settings />}
       </main>

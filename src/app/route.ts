@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 
 export const screens = ['today', 'library', 'quiz', 'progress', 'settings'] as const
 /** Screens that open from another one, so they are not in the sidebar. */
-export const inner = ['file', 'cards', 'results', 'search', 'mistakes'] as const
+export const inner = ['file', 'cards', 'results', 'search', 'mistakes', 'guide'] as const
 export type Screen = (typeof screens)[number] | (typeof inner)[number]
 export type Route = { screen: Screen; id?: string; part?: string }
 

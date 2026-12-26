@@ -1,20 +1,15 @@
 import { useEffect, useState } from 'react'
 import { applyUpdate, useOffline, useUpdateReady } from '../../app/offline'
 import { autoSort } from '../../app/prefs'
-import { setTheme, themes, useTheme, type Theme } from '../../app/theme'
 import { Head, Stage } from '../../ui/Stage'
 import { Ai } from './Ai'
 import { Backup } from './Backup'
 import { Listening } from './Listening'
-import clay from '../../ui/art/theme-clay.webp'
-import otter from '../../ui/otter/theme.webp'
-import handmade from '../../ui/art/theme-handmade.webp'
+import { ThemePicker } from '../../ui/ThemePicker'
 
-const previews: Record<Theme, string> = { clay, handmade, otter }
 const size = (bytes: number) => (bytes < 1e6 ? 'under 1 MB' : bytes < 1e9 ? `${Math.round(bytes / 1e6)} MB` : `${(bytes / 1e9).toFixed(1)} GB`)
 
 export function Settings() {
-  const theme = useTheme()
   const sorting = autoSort.use()
   const offline = useOffline()
   const updateReady = useUpdateReady()
@@ -35,18 +30,14 @@ export function Settings() {
 
   return (
     <section className="page">
-      <Stage pose="peek" tone="sky" title="Settings" text="Make Claynotes yours, and keep your work safe." />
+      <Stage pose="peek" tone="sky" title="Settings" text="Make Claynotes yours, and keep your work safe.">
+        <a className="go" href="#/guide">
+          How to use Claynotes
+        </a>
+      </Stage>
       <div className="panel">
-        <Head icon="palette" title="Theme" id="theme" />
-        <div className="themes" role="radiogroup" aria-labelledby="theme">
-          {(Object.keys(themes) as Theme[]).map((t) => (
-            <label key={t}>
-              <input type="radio" name="theme" checked={theme === t} onChange={() => setTheme(t)} />
-              <img src={previews[t]} alt="" width="590" height="410" />
-              {themes[t]}
-            </label>
-          ))}
-        </div>
+        <Head icon="palette" title="Theme" />
+        <ThemePicker />
       </div>
       <div className="cols">
       <Ai />

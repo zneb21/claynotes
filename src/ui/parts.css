@@ -221,6 +221,39 @@
 .app .week i{max-width:32px}}
 .app .review .feedback{justify-content:center}.app .results h2:not(:first-child){margin-bottom:12px}.app .results .topics+h2{margin-top:22px}
 [data-theme=handmade] .hero .say>p:not(.kick){max-width:12.5em}@media(max-width:600px){[data-theme=handmade] .hero .say>p:not(.kick){max-width:none}}
+/* how to use Claynotes */
+.app .guide{display:grid;gap:22px;padding-top:26px}
+.app .trail{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.app .trail a{display:grid;justify-items:center;gap:6px;padding:8px 2px;min-height:44px;font-size:14.5px;font-weight:650;text-align:center;line-height:1.15;color:var(--soft);text-decoration:none;border-radius:22px}
+.app .trail i{width:56px;height:56px;padding:9px;border-radius:21px 21px 21px 12px;background:var(--row);box-shadow:var(--soft-clay);transition:translate .16s,background .16s}
+.app .trail [aria-current]{color:var(--ink);font-weight:800}.app .trail [aria-current] i{background:var(--cover);translate:0 -4px;outline:3px solid var(--rose);outline-offset:2px}
+.app .lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:34px;align-items:center;min-height:470px;margin:0;padding:30px 34px}
+.app .lesson>.stage-say{width:auto;align-self:stretch;display:flex;flex-direction:column}
+.app .lesson h1{font-size:clamp(34px,3.7vw,48px)}
+.app .lesson>.stage-say>.mascot{position:static;height:236px;width:auto;max-width:92%;margin:auto auto 0 0;padding-top:14px}
+.app .lesson .try{background:var(--card);border-radius:var(--round);box-shadow:var(--puff);padding:20px 22px 22px;color:var(--ink);min-width:0;min-height:400px;display:flex;flex-direction:column;gap:14px}
+.app .try>.tag{font-weight:750;font-size:15.5px;color:var(--rose)}
+.app .try .hint{margin:0}.app .try>.row{margin:auto 0 0}
+.app .try .choices{margin:0;gap:10px}.app .try .choice{min-height:58px;font-size:17.5px;padding:6px 18px}
+.app .try .said-so{min-height:64px;font-size:17px;line-height:1.4}.app .try .said-so b{display:block;font:var(--head);font-size:21px}
+.app .try .ask-line{font:var(--head);font-size:23px;line-height:1.2;text-wrap:balance}
+.app .try .deck .ask{min-height:224px;padding:22px 26px}.app .try .deck .ask h1{font-size:25px;color:inherit}.app .try .deck{margin:4px 6px 8px}
+.app .try .rates{gap:9px}.app .try .rate{min-height:66px;padding:4px}
+.app .kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.app .kinds li{display:grid;justify-items:center;gap:6px;font-size:15px;font-weight:650;text-align:center}.app .kinds .kind{width:64px;height:64px;padding:8px}
+.app .bins{display:grid;gap:10px}.app .bins button{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;min-height:70px;padding:8px 16px;text-align:left;border-radius:22px;background:var(--well);font-weight:700;font-size:17.5px}
+.app .bins button[aria-pressed=true]{outline:3px solid var(--rose);outline-offset:2px;background:var(--cover)}.app .bins .pic{position:static;width:52px;height:52px;margin:0}.app .bins .pic img{scale:1.1}.app .bins em{font-style:normal;font-size:15px;font-weight:650}
+.app .paper{display:flex;align-items:center;gap:12px;padding:9px 16px 9px 10px;border-radius:20px;background:var(--row);box-shadow:var(--soft-clay);font-weight:700}.app .paper .kind{width:46px;height:46px;flex:none}
+.app .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.app .three button{display:grid;justify-items:center;gap:8px;min-height:104px;padding:12px 6px;border-radius:24px;background:var(--well);box-shadow:var(--dent);font-weight:700;font-size:16px}.app .three button[aria-pressed=true]{background:var(--t4);box-shadow:var(--soft-clay)}
+.app .three i{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;background:var(--off);box-shadow:var(--dent);color:#fff}.app .three [aria-pressed=true] i{background:#2f7a50;box-shadow:var(--soft-clay)}.app .three svg{width:24px;height:24px}.app .three button:not([aria-pressed=true]) svg{visibility:hidden}
+.app .days-plan{display:grid;gap:10px}.app .days-plan>div{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;min-height:50px;padding:6px 18px;border-radius:20px;background:var(--row);box-shadow:var(--soft-clay)}.app .days-plan dt{font-weight:750;color:var(--rose)}.app .days-plan dd{font-weight:650}
+.app .try .themes{margin:0;gap:12px;font-size:15px}.app .try .themes img{border-radius:16px}
+.app .how-to{display:grid;gap:12px;counter-reset:n}.app .how-to li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;font-size:17.5px;line-height:1.35}.app .how-to li::before{content:counter(n);width:40px;height:40px;border-radius:50%;display:grid;place-content:center;font:var(--head);font-size:19px;background:var(--cover);box-shadow:var(--soft-clay)}
+.app .turns{display:flex;justify-content:space-between;align-items:center;gap:14px}.app .turns .go{margin-left:auto}
+.app .starter{display:grid;gap:10px;margin-bottom:16px}.app .starter li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;min-height:44px;font-size:17px;font-weight:650}.app .starter i{width:34px;height:34px;border-radius:50%;display:grid;place-content:center;background:var(--cover);font-style:normal;font-weight:800;box-shadow:var(--soft-clay)}.app .starter .done i{background:#2f7a50;color:#fff}.app .starter svg{width:19px;height:19px}
+@media(max-width:900px){.app .lesson{grid-template-columns:minmax(0,1fr);gap:22px;padding:28px 30px 30px}.app .lesson>.stage-say{padding-right:170px;min-height:190px}.app .lesson>.stage-say>.mascot{position:absolute;right:0;bottom:0;height:auto;width:150px;max-width:none;margin:0;padding:0}.app .lesson .try{min-height:0}}
+@media(max-width:600px){.app .trail{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:6px 14px 8px}.app .trail li{flex:0 0 80px}.app .trail a{font-size:13.5px}
+.app .lesson{padding:22px 18px 20px}.app .lesson>.stage-say{padding-right:0;min-height:0}.app .lesson .stage-say :is(h1,.kick){padding-right:100px}.app .lesson .stage-say h1{min-height:74px}.app .lesson>.stage-say>.mascot{width:96px;top:-14px;bottom:auto;right:-4px}.app .lesson .stage-say>p:not(.kick){padding-right:0}.app .lesson .try{padding:16px}
+.app .bins button{padding:8px 12px;gap:10px}.app .kinds{gap:10px}}
 /* the desk scene is taller than the others */
 [data-theme=clay] .board .hero .art{width:46%;right:16px}[data-theme=clay] .board .hero .say p:not(.kick){max-width:15.5em}
 @media(max-width:900px) and (min-width:601px){[data-theme=clay] .board .hero .art{width:auto;height:84%;right:14px}[data-theme=clay] .board .hero .say{width:40%}}
