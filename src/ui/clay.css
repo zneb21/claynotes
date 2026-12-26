@@ -6,8 +6,9 @@
 [data-theme=clay] .swatch{border-image-width:28px;border-image-outset:4px;border-radius:16px 16px 16px 8px}
 [data-theme=clay] .sage{border-image-source:url(./art/slab-sage.webp)}[data-theme=clay] .sand{border-image-source:url(./art/slab-sand.webp)}
 [data-theme=clay] .ink{background:none;border-image-source:url(./art/slab-ink.webp)}
-[data-theme=clay] .go{border-image:url(./art/btn.webp) 112 fill/34px/4.9px;border-radius:20px 20px 20px 9px}
-[data-theme=clay] .alt{border-image-source:url(./art/slab.webp);color:var(--ink)}
+/* the colour behind keeps white text readable before the picture loads */
+[data-theme=clay] .go{background:#8b3a55;border-image:url(./art/btn.webp) 112 fill/34px/4.9px;border-radius:20px 20px 20px 9px}
+[data-theme=clay] .alt{background:#fbf7ea;border-image-source:url(./art/slab.webp);color:var(--ink)}
 [data-theme=clay] :is(.go,.subjects li>a){transition:translate .14s,scale .14s,box-shadow .14s}
 [data-theme=clay] :is(.go,.subjects li>a):active{translate:0 3px;scale:.985 .97;box-shadow:0 1px 2px #4b433159}
 [data-theme=clay] .art{filter:drop-shadow(0 10px 8px #33313f33)}[data-theme=clay] .pic img{scale:1.45;filter:drop-shadow(0 5px 4px #33313f38)}
