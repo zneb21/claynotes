@@ -22,40 +22,61 @@ export const CardDialog = ({ card, close }: { card: Card; close: () => void }) =
   />
 )
 
+function MiniCard({ card, edit }: { card: Card; edit: () => void }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <li>
+      <button className="flip mini" data-open={open || undefined} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="mini-front" aria-hidden={open}>
+          <b>{card.front}</b>
+        </span>
+        <span className="mini-back" aria-hidden={!open}>
+          {card.back}
+        </span>
+      </button>
+      <span className="mini-tools">
+        <button className="round" aria-label={`Edit card: ${card.front}`} onClick={edit}>
+          <Icon name="edit" />
+        </button>
+        <button className="round" aria-label={`Delete card: ${card.front}`} onClick={() => void removeCard(card)}>
+          <Icon name="trash" />
+        </button>
+      </span>
+    </li>
+  )
+}
+
 type Props = { cards?: Card[]; documentId?: string; categoryId: string; study: string }
+const STEP = 24
 
 export function CardList({ cards, documentId = '', categoryId, study }: Props) {
   const [editing, setEditing] = useState<Card>()
   const [adding, setAdding] = useState(false)
+  const [shown, setShown] = useState(STEP)
   return (
     <>
-      <div className="note-tools">
-        <button className="txt" onClick={() => setAdding(true)}>
-          Add a card
-        </button>
+      <div className="card-tools">
         {!!cards?.length && (
-          <a className="txt" href={`#/${study}`}>
+          <a className="go" href={`#/${study}`}>
             Review these cards
           </a>
         )}
+        <button className="txt" onClick={() => setAdding(true)}>
+          Add a card
+        </button>
+        {!!cards?.length && <span className="hint">Tap a card to turn it.</span>}
       </div>
       {cards?.length === 0 && <p className="lead">No flashcards yet.</p>}
       <ul className="cards">
-        {cards?.map((c) => (
-          <li key={c.id}>
-            <span>
-              <b>{c.front}</b>
-              {c.back}
-            </span>
-            <button className="round" aria-label={`Edit card: ${c.front}`} onClick={() => setEditing(c)}>
-              <Icon name="edit" />
-            </button>
-            <button className="round" aria-label={`Delete card: ${c.front}`} onClick={() => void removeCard(c)}>
-              <Icon name="trash" />
-            </button>
-          </li>
+        {cards?.slice(0, shown).map((c) => (
+          <MiniCard key={c.id} card={c} edit={() => setEditing(c)} />
         ))}
       </ul>
+      {cards && cards.length > shown && (
+        <button className="txt" onClick={() => setShown(shown + STEP * 2)}>
+          Show more cards
+        </button>
+      )}
       {editing && <CardDialog card={editing} close={() => setEditing(undefined)} />}
       {adding && (
         <EditDialog
