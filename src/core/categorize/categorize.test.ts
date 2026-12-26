@@ -22,3 +22,8 @@ test('learns from files you placed yourself', () => {
   const mine = { id: 'm', name: 'Block 3', texts: ['Knitting patterns use purl and knit stitches with wool yarn on needles.'] }
   expect(categorize('Wool yarn and needles: how to purl a stitch and knit a scarf.', [mine, empty('b', 'Biology')]).id).toBe('m')
 })
+
+test('a file name can say the subject, but only when the text agrees', () => {
+  expect(categorize('Statistics week 1\nThe mean of a sample.', []).suggestion).toBe('Statistics')
+  expect(categorize('Art of war\nBring a pencil on Monday.', []).suggestion).toBe('')
+})
