@@ -50,7 +50,7 @@ const schemas: Record<RecordTable, z.ZodType<{ id: string; updatedAt: number }>>
   }),
   cards: z.object({ ...base, ...item, categoryId: text, front: text, back: text, due: num, memory: z.record(text, z.union([num, text])) }),
   reviews: z.object({ ...base, cardId: text, rating: num }),
-  attempts: z.object({ ...base, title: text, documentIds: z.array(text), mode: z.enum(['practice', 'exam']), total: num, correct: num, seconds: num }),
+  attempts: z.object({ ...base, title: text, documentIds: z.array(text), mode: z.enum(['practice', 'exam']), total: num, correct: num, seconds: num, streak: num.optional() }),
   answers: z.object({ ...base, attemptId: text, questionId: text, documentId: text, topic: text, given: text, correct: num, skipped: num, sure: num }),
   exams: z.object({ ...base, categoryId: text, name: text, date: text }),
 }

@@ -28,6 +28,18 @@ export function dayOf(time: number) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
+/** The last seven days, oldest first, and how many days in a row you studied. Today still counts as open until it ends. */
+export function studyWeek(days: Set<string>, now = Date.now()) {
+  const back = (n: number) => {
+    const d = new Date(now)
+    d.setDate(d.getDate() - n)
+    return d.getTime()
+  }
+  let run = days.has(dayOf(now)) ? 1 : 0
+  for (let n = 1; days.has(dayOf(back(n))); n++) run++
+  return { run, week: [6, 5, 4, 3, 2, 1, 0].map((n) => ({ time: back(n), done: days.has(dayOf(back(n))) })) }
+}
+
 export function progressByTopic(answers: Row[]): Map<string, TopicProgress> {
   const groups = Map.groupBy([...answers].sort((a, b) => b.createdAt - a.createdAt), (a) => topicKey(a.documentId, a.topic))
   return new Map(

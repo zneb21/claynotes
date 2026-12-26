@@ -1,5 +1,6 @@
+import { bestStreak } from '../core/cheer/cheer'
 import type { Draft } from '../core/generate/types'
-import { GOAL_DAYS, progressByTopic, topicKey } from '../core/grade/progress'
+import { dayOf, GOAL_DAYS, progressByTopic, topicKey } from '../core/grade/progress'
 import { confidence, findMistakes, type Mistake } from '../core/grade/mistakes'
 import { isCorrect } from '../core/grade/grade'
 import { dueCards, nextReview, type RatingValue } from '../core/schedule/schedule'
@@ -63,9 +64,9 @@ export const addCard = (card: Pick<Card, 'front' | 'back' | 'documentId' | 'cate
 
 /** Cards from files that still exist. A subject's own cards need no file. */
 export async function listCards(scope: { documentId?: string; categoryId?: string } = {}): Promise<Card[]> {
-  const cards = scope.documentId
+  const cards = scope.documentId !== undefined
     ? await db.cards.where('documentId').equals(scope.documentId).toArray()
-    : scope.categoryId
+    : scope.categoryId !== undefined
       ? await db.cards.where('categoryId').equals(scope.categoryId).toArray()
       : await db.cards.toArray()
   const files = new Set((await listDocuments()).map((d) => d.id))
@@ -89,12 +90,15 @@ export type Given = { question: Question; given: string; sure: boolean }
 /** Skipped questions count as wrong, and are marked so results can show them apart. */
 export async function saveAttempt(about: Pick<Attempt, 'title' | 'mode' | 'seconds'>, list: Given[]) {
   const answers: Answer[] = []
+  const results: boolean[] = []
   const attempt: Attempt = { ...fresh(), ...about, documentIds: [...new Set(list.map((g) => g.question.documentId))], total: list.length, correct: 0 }
   for (const { question: q, given, sure } of list) {
     const correct = isCorrect(q, given) ? 1 : 0
     attempt.correct += correct
+    results.push(!!correct)
     answers.push({ ...fresh(), attemptId: attempt.id, questionId: q.id, documentId: q.documentId, topic: q.topic, given, correct, skipped: given.trim() ? 0 : 1, sure: sure ? 1 : 0 })
   }
+  attempt.streak = bestStreak(results)
   await db.transaction('rw', db.attempts, db.answers, db.questions, async () => {
     // New notes can replace a question while its quiz is open. The results still need it.
     const stored = await db.questions.bulkGet(list.map((g) => g.question.id))
@@ -133,6 +137,12 @@ export async function getProgress() {
   const files = new Map((await listDocuments()).map((d) => [d.id, d]))
   const answers = (await db.answers.toArray()).filter((a) => files.has(a.documentId))
   return { files, answers, topics: progressByTopic(answers) }
+}
+
+/** Every day you answered a question or reviewed a card. */
+export async function listStudyDays({ answers }: Progress) {
+  const reviews = await db.reviews.toArray()
+  return new Set([...answers, ...reviews].map((x) => dayOf(x.createdAt)))
 }
 
 /** Questions to fix, from files you still have. */

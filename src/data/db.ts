@@ -102,6 +102,8 @@ export type Attempt = Base & {
   total: number
   correct: number
   seconds: number
+  /** Most right answers in a row. Older quizzes do not have it. */
+  streak?: number
 }
 
 export type Answer = Base & {
