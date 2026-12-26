@@ -68,13 +68,13 @@
 .app .scope em{position:absolute;right:12px;bottom:11px;padding:7px 10px}.app .scope:has(em){min-height:112px}.app .scope:has(em) .scope-name{align-self:start;padding-top:14px}
 .app .scope-name{display:grid;flex:1;gap:1px;font-size:15px}.app .scope-name b{font-size:18px;line-height:1.15;overflow-wrap:anywhere}
 .app .dyed .scope-name{color:var(--on)}
-.app .tick{position:absolute;right:-7px;top:-9px;width:36px;height:36px;display:grid;place-content:center;border-radius:50%;background:var(--rose);color:#fff;scale:0;transition:scale .2s cubic-bezier(.3,1.6,.5,1);box-shadow:inset -2px -3px 5px #0000004d,inset 2px 2px 3px #ffffff66,0 3px 5px #2e2a3b4d}.app .tick svg{width:21px;height:21px}
+.app .tick{position:absolute;right:-7px;top:-9px;width:36px;height:36px;display:grid;place-content:center;border-radius:50%;background:var(--solid);color:#fff;scale:0;transition:scale .2s cubic-bezier(.3,1.6,.5,1);box-shadow:inset -2px -3px 5px #0000004d,inset 2px 2px 3px #ffffff66,0 3px 5px #2e2a3b4d}.app .tick svg{width:21px;height:21px}
 .app .scope[aria-pressed=true]{outline:4px solid var(--rose);outline-offset:2px}.app .scope[aria-pressed=true] .tick{scale:1}
 .app .picker-or{font-weight:750;margin-bottom:-8px}
 .app .scope-files{display:flex;flex-wrap:wrap;gap:10px}
 .app .scope-files>*{display:flex;align-items:center;gap:8px;max-width:100%;min-height:50px;padding:4px 18px 4px 8px;border-radius:25px;font-weight:700;background:var(--row);box-shadow:var(--soft-clay)}
 .app .scope-files span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.app .scope-files .bit{width:36px;height:36px;flex:none}
-.app .scope-files [aria-pressed=true]{background:var(--rose);color:#fff}
+.app .scope-files [aria-pressed=true]{background:var(--solid);color:#fff}
 /* quiz setup */
 .app .setup{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:var(--gap);align-items:start}
 .app .setup .how{display:grid;gap:15px}.app .how .head{margin:0}
@@ -87,17 +87,17 @@
 .app .types label:not(:has(:checked)) .bit{filter:grayscale(1);opacity:.55}
 .app .types label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .app .pills label{border:0;border-radius:20px;background:var(--row);box-shadow:var(--soft-clay)}
-.app .pills label:has(:checked){background:var(--rose);color:#fff}
+.app .pills label:has(:checked){background:var(--solid);color:#fff}
 .app .pills.even{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.app .pills.even label{padding:0 6px}
 .app .begin{display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;bottom:0;z-index:3;margin:2px -12px -10px;padding:14px;border-radius:28px;background:var(--t1);box-shadow:var(--puff),0 12px 0 var(--card)}
 .app .begin p{font-size:15.5px;color:var(--ink);line-height:1.3}.app .begin b{display:block;font-size:18px;overflow-wrap:anywhere}
 /* switches and ticks */
 .app .switch input{appearance:none;flex:none;width:66px;height:38px;border-radius:19px;background:var(--off);box-shadow:var(--dent);position:relative;cursor:pointer;transition:background .2s}
 .app .switch input::before{content:'';position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#fffdf4;box-shadow:inset -3px -4px 5px #2e2a3b2b,0 3px 5px #2e2a3b52;transition:translate .22s cubic-bezier(.3,1.5,.5,1)}
-.app .switch input:checked{background:var(--rose)}.app .switch input:checked::before{translate:28px 0}
+.app .switch input:checked{background:var(--solid)}.app .switch input:checked::before{translate:28px 0}
 .app .switch small{display:block;font-weight:500;font-size:15px;color:var(--soft)}
 .app .pick input{appearance:none;width:32px;height:32px;border-radius:11px;background:var(--well);box-shadow:var(--dent);cursor:pointer}
-.app .pick input:checked{background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/22px no-repeat}
+.app .pick input:checked{background:var(--solid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/22px no-repeat}
 .app .field :is(input,select,textarea){border-color:#0000;background-color:var(--well);box-shadow:var(--dent)}.app .field [aria-invalid=true]{border-color:var(--rose)}
 /* a run of right answers */
 .app .streak{min-width:150px;min-height:48px;display:flex;justify-content:flex-end}

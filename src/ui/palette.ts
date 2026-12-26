@@ -21,6 +21,16 @@ export const isReady = (color: string) => readyColors.some((c) => c.value === co
 /** Has its own rendered clay in every theme. */
 export const isNamed = (color: string) => (colors as readonly string[]).includes(color)
 
+/** The same hue at night: deep enough for pale text, whatever colour was chosen. */
+export function atNight(hex: string) {
+  const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  // Taking out some of the white keeps pastels from turning grey.
+  const pure = rgb.map((v) => v - Math.min(...rgb) * 0.45)
+  const bright = Math.hypot(pure[0]! * 0.55, pure[1]! * 0.83, pure[2]! * 0.27)
+  const k = Math.min(1.2, 82 / Math.max(1, bright))
+  return `#${pure.map((v) => Math.round(Math.min(255, v * k)).toString(16).padStart(2, '0')).join('')}`
+}
+
 /** Black or white, whichever is easier to read on this colour. One of them always reaches 4.5 to 1. */
 export function textOn(hex: string) {
   const [r, g, b] = [1, 3, 5].map((i) => {

@@ -1,12 +1,15 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-for (const theme of ['otter', 'handmade'])
-  test(`every main screen passes the accessibility checks in the ${theme} theme`, async ({ page }) => {
+for (const [theme, mode] of [['otter', 'light'], ['otter', 'dark'], ['handmade', 'light'], ['handmade', 'dark']])
+  test(`every main screen passes the accessibility checks in ${theme} ${mode}`, async ({ page }) => {
     test.setTimeout(60_000)
     // Without motion, so colours are measured once a screen has settled and not while it fades in.
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.addInitScript((t) => localStorage.setItem('claynotes-theme', t), theme)
+    await page.addInitScript(([t, m]) => {
+      localStorage.setItem('claynotes-theme', t!)
+      localStorage.setItem('claynotes-mode', JSON.stringify(m))
+    }, [theme, mode])
     const check = async (name: string) => {
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
       expect.soft(violations.map((v) => `${name}: ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([])

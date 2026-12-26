@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { useTheme, type Theme } from '../app/theme'
+import { useDark, useTheme, type Theme } from '../app/theme'
 import otterSlab from './otter/slab.webp'
-import { isNamed, textOn } from './palette'
+import { atNight, isNamed, textOn } from './palette'
 
 const slabs: Partial<Record<Theme, string>> = { otter: otterSlab }
 const dyed = new Map<string, Promise<string>>()
@@ -34,9 +34,10 @@ function dye(theme: Theme, hex: string) {
 export type Surface = { className: string; style?: CSSProperties }
 
 /** The class and style that paint a clay surface in any colour, in every theme. */
-export function useSurface(color: string): Surface {
+export function useSurface(chosen: string): Surface {
   const theme = useTheme()
-  const custom = !isNamed(color)
+  const custom = !isNamed(chosen)
+  const color = useDark() && custom ? atNight(chosen) : chosen
   const [slab, setSlab] = useState<{ key: string; url: string }>()
   const key = `${theme} ${color}`
   useEffect(() => {

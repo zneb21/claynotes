@@ -1,0 +1,23 @@
+import { expect, test } from '@playwright/test'
+
+test('dark mode follows the device until it is chosen, and is remembered', async ({ page }) => {
+  const mode = () => page.evaluate(() => document.documentElement.dataset.mode)
+  const bar = () => page.locator('meta[name=theme-color]').getAttribute('content')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('./#/settings')
+  await expect(page.getByRole('button', { name: 'Same as device' })).toHaveAttribute('aria-pressed', 'true')
+  expect(await mode()).toBe('light')
+  const day = await bar()
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect.poll(mode).toBe('dark')
+  expect(await bar()).not.toBe(day)
+  await page.getByRole('button', { name: 'Light', exact: true }).click()
+  expect(await mode()).toBe('light')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.getByRole('button', { name: 'Dark', exact: true }).click()
+  await page.getByText('Handmade', { exact: true }).click()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Dark', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  expect(await mode()).toBe('dark')
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('handmade')
+})

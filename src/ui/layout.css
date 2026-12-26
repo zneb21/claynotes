@@ -1,4 +1,4 @@
-.app{min-height:100dvh;--ink:#2e2a3b;--soft:#5b5766;--rose:#9c3d5c;--gap:18px;--rail:122px;color:var(--ink);padding:16px 18px 18px var(--rail);font:var(--body)}
+.app{min-height:100dvh;--ink:#2e2a3b;--soft:#5b5766;--rose:#9c3d5c;--solid:var(--rose);--gap:18px;--rail:122px;color:var(--ink);padding:16px 18px 18px var(--rail);font:var(--body)}
 .app h1,.app h2{font:var(--head);line-height:1.05;letter-spacing:var(--track);text-wrap:balance}
 .app h2{font-size:25px}
 .app img{display:block;max-width:none}

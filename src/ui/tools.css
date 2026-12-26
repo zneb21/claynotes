@@ -45,3 +45,6 @@
 .app .scratch{left:8px;right:8px;bottom:calc(88px + env(safe-area-inset-bottom));height:44dvh}.app .scratch-tools{gap:6px;padding:8px}.app .scratch-tools b{display:none}.app .scratch-tools .seg{margin-right:auto}.app .scratch-tools .seg button{padding:0 11px}.app .scratch-tools .txt{padding:0 12px}
 .app .trail-map li{width:142px}.app .stone-card .go{width:100%}}
 @media(prefers-reduced-motion:reduce){.app .trail-map .here,.app .tile.miss,.app .scratch{animation:none}}
+/* light or dark */
+.app .modes{width:max-content;max-width:100%;margin-top:20px}
+@media(max-width:600px){.app .scores{gap:3px}}

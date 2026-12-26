@@ -1,5 +1,7 @@
 import { store } from './store'
 
+export type Mode = 'auto' | 'light' | 'dark'
+
 /** A small setting kept on this device only. */
 function pref<T extends string | number | boolean>(key: string, initial: T) {
   const saved = localStorage.getItem(`claynotes-${key}`)
@@ -13,6 +15,8 @@ function pref<T extends string | number | boolean>(key: string, initial: T) {
   }
 }
 
+/** Light, dark, or whatever the device is set to. */
+export const mode = pref<Mode>('mode', 'auto')
 export const autoSort = pref<boolean>('auto-sort', true)
 /** When the last backup was saved, or 0. */
 export const lastBackup = pref<number>('last-backup', 0)

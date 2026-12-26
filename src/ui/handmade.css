@@ -1,15 +1,15 @@
 [data-theme=handmade]{--pill:#ffd9e2;--row:#fffff4;--well:#e6edc6;--off:#c5cda4;--under:#fff3bf;--dash:#b9c492;--glass:#ffffff73;--t1:#cdebef;--t2:#ffd3dd;--t3:#ffe8a6;--t4:#d3efc4;--t5:#e3d7f7;--soft-clay:inset -3px -5px 8px #7d8a4a33,inset 3px 4px 6px #ffffffe6,0 6px 11px -5px #6b7a3a66;--puff:inset -5px -10px 17px #8b984d30,inset 5px 8px 13px #fff,0 18px 28px -14px #6b7a3a73,0 4px 8px -3px #6b7a3a33;--dent:inset 2px 4px 8px #7d8a4a57,inset -2px -2px 4px #fff;--dome:inset -7px -12px 20px #2e2a3b26,inset 7px 10px 15px #ffffff94,0 18px 26px -14px #2e2a3b66,0 4px 8px -3px #2e2a3b26;--page:#f7ffe0;--card:#fdfeee;--line:#dde3c4;--round:30px 34px 28px 36px;--cover:#9ed3dc8c;--mark:#fcb7c7;--body:700 17px/1.45 'Nunito Variable',system-ui,sans-serif;--head:400 27px/1.05 'Bagel Fat One','Nunito Variable',sans-serif;--track:0;--btn:400 20px/1 'Bagel Fat One','Nunito Variable',sans-serif;--big:clamp(48px,4.9vw,64px);background:var(--page)}
 [data-theme=handmade] b{font-weight:800}[data-theme=handmade] h2{font-size:23px}[data-theme=handmade] .hero .art{height:auto}
 [data-theme=handmade] .go,[data-theme=handmade] .alt{position:relative;isolation:isolate;transition:scale .16s cubic-bezier(.2,.9,.3,1)}
-[data-theme=handmade] .go::before,[data-theme=handmade] .alt::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--c,var(--rose));border-radius:30px 36px 28px 38px;filter:url(#clay)}
+[data-theme=handmade] .go::before,[data-theme=handmade] .alt::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--c,var(--solid));border-radius:30px 36px 28px 38px;filter:url(#clay)}
 [data-theme=handmade] .alt{--c:#f3ecd2;color:var(--ink)}
 [data-theme=handmade] .go:active{scale:.97 .92}
 [data-theme=handmade] nav{background:var(--card);box-shadow:var(--puff);border-radius:34px 30px 36px 28px}
 [data-theme=handmade] nav i::before{background:#9ed3dc;border-radius:50% 46% 52% 48%;filter:url(#clay)}
-[data-theme=handmade] nav .plus i{color:#fff}[data-theme=handmade] nav .plus i::before{background:var(--rose)}
+[data-theme=handmade] nav .plus i{color:#fff}[data-theme=handmade] nav .plus i::before{background:var(--solid)}
 [data-theme=handmade] .hero{border-radius:44px 38px 48px 36px}
 [data-theme=handmade] :is(.hero,.stage,.banner,.subjects li>a,.scope,.ask){background:var(--c,#cfe8c6);box-shadow:var(--dome)}[data-theme=handmade] :is(.hero,.ask){--c:#fcb7c7}[data-theme=handmade] .hero{--c:#9ed3dc}
-[data-theme=handmade] .hero .art{width:55%;right:8px;bottom:14px}[data-theme=handmade] .hero .otter-desk{width:46%;right:18px}[data-theme=handmade] .hero:has(.otter-desk) .say{width:46%}[data-theme=handmade] .go:not(.alt){--c:var(--rose)}
+[data-theme=handmade] .hero .art{width:55%;right:8px;bottom:14px}[data-theme=handmade] .hero .otter-desk{width:46%;right:18px}[data-theme=handmade] .hero:has(.otter-desk) .say{width:46%}[data-theme=handmade] .go:not(.alt){--c:var(--solid)}
 [data-theme=handmade] .ink{border-radius:38px 32px 40px 34px;box-shadow:inset -6px -10px 16px #0000004d,inset 5px 7px 11px #ffffff33,0 18px 26px -14px #2e2a3b80}
 [data-theme=handmade] :is(.subjects li>a,.scope){border-radius:28px 32px 26px 34px}[data-theme=handmade] :is(.stage,.banner){border-radius:42px 36px 46px 34px}[data-theme=handmade] .pic img{filter:drop-shadow(0 5px 4px #2e2a3b38)}[data-theme=handmade] .pic:is(.coins,.computer,.plant) img{scale:1.42}
 [data-theme=handmade] .pink{--c:#fcb7c7}[data-theme=handmade] .sky{--c:#9ed3dc}[data-theme=handmade] :is(.sand,.hero.sand){--c:#f7dc8d}[data-theme=handmade] .sage{--c:#c4e6b8}

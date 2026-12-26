@@ -1,0 +1,49 @@
+/* Dark mode. Each theme has its own night: the same clay in moonlight, not inverted colours. */
+:root[data-mode=dark]{color-scheme:dark;--t1:#264f5a;--t2:#5f3a34;--t3:#564724;--t4:#3a5236;--t5:#443f63}
+/* the pond after sunset */
+[data-mode=dark][data-theme=otter]{--pill:#4d372f;--row:#294148;--well:#162a30;--off:#5b747c;--under:#2a464e;--dash:#4f7f88;--glass:#ffffff14;--page:#13262c;--card:#1f343b;--line:#35505a;--cover:#25505a;--mark:#7d4736;
+--soft-clay:inset -2px -4px 7px #00000059,inset 1px 2px 3px #ffffff24,0 6px 10px -5px #000000a6;--puff:inset -4px -9px 15px #00000040,inset 2px 4px 7px #ffffff1c,0 18px 26px -14px #000000b3,0 3px 7px -2px #00000059;--dent:inset 2px 4px 8px #0000008c,inset -1px -2px 3px #ffffff17;
+background:var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' fill='none' stroke='%231d3840' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 34q14-11 28 0t28 0M132 92q14-11 28 0t28 0'/%3E%3C/svg%3E") 0 0/220px 120px}
+[data-mode=dark][data-theme=otter] .app{--ink:#f6ecdd;--soft:#c3cdc8;--rose:#f7b89c;--solid:#a3533a;--tint:#d39a76}
+[data-mode=dark][data-theme=otter] body::before{background:radial-gradient(60vw 20vw at 70% 108%,#1a3d47 99.2%,#0000),radial-gradient(26vw 22vw at 103% -5%,#2f3427 99%,#0000),radial-gradient(24vw 17vw at 6% 104%,#22382b 99%,#0000)}
+:where([data-mode=dark][data-theme=otter]) :is(.choice,.subjects li>a,.banner,.stage,.scope){border-image-source:url(./night/slab.webp)}
+[data-mode=dark][data-theme=otter] :is(.alt,nav){border-image-source:url(./night/slab.webp)}
+[data-mode=dark][data-theme=otter] :is(.hero,.sky){border-image-source:url(./night/slab-water.webp)}
+[data-mode=dark][data-theme=otter] :is(.ask,.pinkish,.pink){border-image-source:url(./night/slab-shell.webp)}
+[data-mode=dark][data-theme=otter] .sage{border-image-source:url(./night/slab-kelp.webp)}[data-mode=dark][data-theme=otter] .sand{border-image-source:url(./night/slab-sand.webp)}
+[data-mode=dark][data-theme=otter] .ask.sky{border-image-source:url(./night/slab-water.webp)}
+[data-mode=dark][data-theme=otter] .dyed{border-image-source:var(--slab,none)}
+[data-mode=dark][data-theme=otter] .app .ink{border-image-source:url(./night/slab-deep.webp)}
+[data-mode=dark][data-theme=otter] .go:not(.alt){background:#8c5137;border-image-source:url(./night/btn.webp)}[data-mode=dark][data-theme=otter] .alt{background:#38545d}
+[data-mode=dark][data-theme=otter] .choice.yes{border-image-source:url(./night/slab-yes.webp)}[data-mode=dark][data-theme=otter] .choice.no{border-image-source:url(./night/slab-no.webp)}
+[data-mode=dark][data-theme=otter] .choice[aria-pressed=true]{outline-color:var(--rose)}
+[data-mode=dark][data-theme=otter] nav i::before,[data-mode=dark][data-theme=otter] .beads i.on::before{background-image:url(./night/stone.webp)}
+@media(max-width:600px){[data-mode=dark][data-theme=otter] .app nav{border-image-source:none;background:#1f343b;border-color:#35505a}}
+/* plum clay by lamplight */
+[data-mode=dark][data-theme=handmade]{--pill:#5a344b;--row:#3a3350;--well:#1c1827;--off:#6f6788;--under:#453c5c;--dash:#6b6287;--glass:#ffffff14;--page:#1f1b2a;--card:#2c273b;--line:#463f5b;--cover:#2f4d59;--mark:#7a3f57;
+--soft-clay:inset -3px -5px 8px #0000004d,inset 2px 3px 4px #ffffff24,0 6px 11px -5px #000000a6;--puff:inset -5px -10px 17px #0000003d,inset 3px 5px 8px #ffffff1f,0 18px 28px -14px #000000b3,0 4px 8px -3px #00000066;--dent:inset 2px 4px 8px #00000094,inset -1px -2px 3px #ffffff17;--dome:inset -7px -12px 20px #00000047,inset 5px 7px 11px #ffffff2b,0 18px 26px -14px #000000b3,0 4px 8px -3px #00000066}
+[data-mode=dark][data-theme=handmade] .app{--ink:#fbeef2;--soft:#c9c1d6;--rose:#ffb1c5;--solid:#b04a6c;--tint:#e88ba6}
+[data-mode=dark][data-theme=handmade] body::before{background:radial-gradient(34vw 30vw at 102% -4%,#3d2539 99%,#0000),radial-gradient(50vw 24vw at 74% 109%,#1f3341 99.2%,#0000),radial-gradient(28vw 22vw at 6% 104%,#363022 99%,#0000),radial-gradient(9vw 9vw at 46% 40%,#252132 98%,#0000)}
+[data-mode=dark][data-theme=handmade] :is(.hero,.sky){--c:#2b5b69}[data-mode=dark][data-theme=handmade] :is(.ask:not(.sky),.pink){--c:#743c53}
+[data-mode=dark][data-theme=handmade] .sage{--c:#3b573a}[data-mode=dark][data-theme=handmade] :is(.sand,.hero.sand){--c:#5e4c23}
+[data-mode=dark][data-theme=handmade] :is(.alt,.choice){--c:#4b4263}[data-mode=dark][data-theme=handmade] .choice.yes{--c:#2f633f}[data-mode=dark][data-theme=handmade] .choice.no{--c:#863c4f}[data-mode=dark][data-theme=handmade] .choice[aria-pressed=true]{--c:#2b5b69}
+[data-mode=dark][data-theme=handmade] nav i::before{background:#2f6473}[data-mode=dark][data-theme=handmade] nav .plus i::before{background:var(--solid)}
+[data-mode=dark][data-theme=handmade] .ink{background:#443b5e}
+[data-mode=dark][data-theme=handmade] .beads i.on::before{background:#ffd3dd}
+/* the parts whose colours are written into them */
+[data-mode=dark] .app .kind{--t:#3a5236}[data-mode=dark] .app .kind.pdf{--t:#6b3a48}[data-mode=dark] .app .kind.docx{--t:#275560}[data-mode=dark] .app .kind.pptx{--t:#5e4c23}[data-mode=dark] .app :is(.kind.audio,.kind.video,.kind.image){--t:#4a4469}
+[data-mode=dark] .app :is(.subjects,.scope) em{background:#fff1dc;color:#2e2a3b}
+[data-mode=dark] .app .was{background:#74384a}[data-mode=dark] .app .is{background:#2f5d3e}
+[data-mode=dark] .app .typed [data-mark=yes]{background:#2f5d3e;border-color:#8fcf95}[data-mode=dark] .app .typed [data-mark=no]{background:#74384a}
+[data-mode=dark] .app .search{background:var(--well);border-color:var(--dash)}[data-mode=dark] .app :is(.field input,.typed input,.search input)::placeholder{color:var(--soft)}
+[data-mode=dark] .app .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6ecdd' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+[data-mode=dark] .app .writing progress,[data-mode=dark] .app .writing progress::-webkit-progress-bar{background:var(--well)}
+[data-mode=dark] .app .mini-tools .round{background:#ffffff1f}[data-mode=dark] .app .ring circle:not(.fill){stroke:#ffffff26}
+[data-mode=dark] .app .days i:not(.on){border-color:#8d9a9c}[data-mode=dark] .app .beads i:not(.on,.yes,.no)::before{background:#ffffff4d}
+[data-mode=dark] .app .flash-back{border-color:#ffffff38}
+[data-mode=dark] .app :is(.toast,.pill){background:#4a4360}
+[data-mode=dark] .app dialog::backdrop{background:#07060cb8}[data-mode=dark] .app dialog,[data-mode=dark] .app .tour-in{outline:1.5px solid var(--line)}
+[data-mode=dark] .app .themes img{filter:brightness(.88)}
+[data-mode=dark] .app :is(.meter,.bar) i{box-shadow:inset 0 -3px 4px #0000003d,inset 0 2px 2px #ffffff40}
+/* a white page is the original file, so it is only softened */
+[data-mode=dark] .app :is(.sheet-page,.covered>img){filter:brightness(.9)}
