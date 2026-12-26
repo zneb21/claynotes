@@ -418,25 +418,26 @@ def hero():
 
 
 @shot
-def ask():
-    stage(PINK)
-    group((0, 0, 0), .1)
-    mound((-.72, -.3, .06), (.75, .6, .22), CREAM)
-    tarsier((.62, -1, -.02))
-    lights()
-    shoot('ask', 900, 1660, (.05, -14, 2.9), (.05, 0, 2.3), 74)
-    shoot('ask-wide', 1500, 720, (-1.9, -14, 2.9), (-1.9, 0, 2.2), 49)
-
-
-@shot
-def yay():
+def results():
     stage(PINK)
     group((0, 0, 0), .1)
     mound((-.72, -.3, .06), (.75, .6, .22), CREAM)
     tarsier(shut=True)
     lights()
-    shoot('yay', 900, 1660, (.05, -14, 2.9), (.05, 0, 2.3), 74)
-    shoot('yay-wide', 1500, 720, (-1.9, -14, 2.9), (-1.9, 0, 2.2), 49)
+    # the empty side of the set is where the page writes the score
+    shoot('results', 2200, 780, (-3.6, -20, 3.4), (-3.6, 0, 2.02), 52)
+    shoot('results-tall', 1500, 760, (-1.9, -14, 2.9), (-1.9, 0, 2.1), 47)
+
+
+@shot
+def faces():
+    """Small portraits that only appear after a question is answered."""
+    for name, h, mood in (('face-yes', 'BFE3B4', {'shut': True}), ('face-no', GOLD, {'look': (.7, -1, .1)})):
+        fresh()
+        stage(h)
+        tarsier(cling=False, **mood)
+        lights()
+        shoot(name, 360, 360, (.05, -12, 2.5), (.05, 0, 2.3), 135)
 
 
 @shot
@@ -463,27 +464,23 @@ def cell():
 
 @shot
 def slabs():
-    """Top-down pieces that the page stretches as buttons and answers."""
-    for name, h, w, d, r in (('btn', DEEP, 3.2, 1.3, .55), ('slab', WHITE, 4, 2, .5), ('slab-yes', '9FD0A2', 4, 2, .5), ('slab-no', 'F28FA8', 4, 2, .5), ('knob', SKY, 1.5, 1.5, .7), ('knob-w', WHITE, 1.5, 1.5, .7), ('bead', PINK, 1.5, 1.5, .7)):
+    """Top-down pieces for buttons and answers. The page adds their shadows."""
+    for name, h, w, d, r in (('btn', 'A8456A', 4, 1.3, .62), ('slab', WHITE, 4.8, 1.3, .44), ('slab-yes', '8FCB95', 4.8, 1.3, .44), ('slab-no', 'EE829D', 4.8, 1.3, .44), ('knob', SKY, 1.3, 1.3, .62), ('knob-w', WHITE, 1.3, 1.3, .62), ('bead', PINK, 1.3, 1.3, .62)):
         fresh()
-        stage(CREAM, False)
-        o = box((0, 0, .25), (w, d, .5), .24)
-        b = o.modifiers.new('c', 'BEVEL')
-        o.modifiers.remove(o.modifiers['c'])
-        o.modifiers['b'].width = .22
+        o = box((0, 0, .3), (w, d, .6), .1)
         o.modifiers.remove(o.modifiers['b'])
         e = o.modifiers.new('corners', 'BEVEL')
-        e.width, e.segments, e.limit_method, e.angle_limit = r, 12, 'WEIGHT', 1
+        e.width, e.segments, e.limit_method = r, 20, 'WEIGHT'
         wt = o.data.attributes.new('bevel_weight_edge', 'FLOAT', 'EDGE')
         for i, ed in enumerate(o.data.edges):
             a, c = (o.data.vertices[v].co for v in ed.vertices)
             wt.data[i].value = 1.0 if abs(a.z - c.z) > .1 else 0.0
         e2 = o.modifiers.new('rim', 'BEVEL')
-        e2.width, e2.segments, e2.limit_method, e2.angle_limit = .2, 10, 'ANGLE', 1
-        clay(o, mat(h, .58, .55), .02, .035, 6)
-        light((-5, 4, 8), (0, 0, 0), 4, 820, 'FFF9F0')
-        light((5, -5, 7), (0, 0, 0), 6, 230, 'EEF4FF')
-        shoot(name, (w + .8) * 160, (d + .8) * 160, (0, 0, 10), (0, .0001, 0), ortho=max(w, d) + .8, alpha=True)
+        e2.width, e2.segments, e2.limit_method, e2.angle_limit = .27, 12, 'ANGLE', 1
+        clay(o, mat(h, .5, .3), .016, .012, 8)
+        light((-4, 5, 7), (0, 0, 0), 3, 620, 'FFF9F0')
+        light((4, -6, 6), (0, 0, 0), 6, 200, 'EEF4FF')
+        shoot(name, (w + .2) * 160, (d + .2) * 160, (0, 0, 10), (0, .0001, 0), ortho=max(w, d) + .2, alpha=True)
 
 
 for n, f in SHOTS.items():
