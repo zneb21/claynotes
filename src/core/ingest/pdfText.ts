@@ -81,10 +81,15 @@ export function pagesToParts(pages: TextItem[][], marks = false): RawPart[] {
   for (const lines of all) for (const s of new Set([...lines.slice(0, 3), ...lines.slice(-2)].map((l) => shape(l.text)))) seen.set(s, (seen.get(s) ?? 0) + 1)
   const repeated = (l: Line) => (seen.get(shape(l.text)) ?? 0) >= Math.max(3, pages.length * 0.5) || /^(page\s*)?\d+(\s*(of|\/)\s*\d+)?$/i.test(l.text)
 
+  const middle = (lines: Line[]) => {
+    const sizes = lines.flatMap((l) => Array<number>(Math.ceil(l.text.length / 10)).fill(l.size)).sort((a, b) => a - b)
+    return sizes[Math.floor(sizes.length / 2)] ?? 0
+  }
+  const usual = middle(all.flat())
+
   return all.map((lines) => {
     const kept = keepRows(lines.filter((l, i) => !((i < 2 || (i === 2 && lines.slice(0, 2).every(repeated)) || i >= lines.length - 2) && repeated(l))))
-    const sizes = kept.flatMap((l) => Array<number>(Math.ceil(l.text.length / 10)).fill(l.size)).sort((a, b) => a - b)
-    const body = sizes[Math.floor(sizes.length / 2)] ?? 0
+    const body = middle(kept)
     const top = kept.slice(0, 4)
     const biggest = Math.max(0, ...top.map((l) => l.size))
     const isTitle = (l: Line) => biggest > body * 1.12 && l.size > biggest * 0.95 && l.text.length < 120
@@ -92,10 +97,18 @@ export function pagesToParts(pages: TextItem[][], marks = false): RawPart[] {
     let title = ''
     if (start >= 0) {
       let end = start
-      while (end < kept.length && end < start + 3 && isTitle(kept[end]!)) end++
-      title = kept.splice(start, end - start).map((l) => l.text).join(' ')
+      while (end < kept.length && end < start + 4 && isTitle(kept[end]!)) end++
+      // Four lines in larger letters are a paragraph, not a title.
+      if (end < start + 4) title = kept.splice(start, end - start).map((l) => l.text).join(' ')
     }
-    const big = (l: Line) => marks && l.size > body * 1.12 && l.text.length < 120
+    const large = (l?: Line) => !!l && l.size > Math.max(body, usual) * 1.12 && l.text.length < 120
+    const headings = new Set<Line>()
+    for (let i = 0; marks && i < kept.length; i++) {
+      const from = i
+      while (large(kept[i]) && large(kept[i + 1]) && Math.abs(kept[i]!.size - kept[i + 1]!.size) <= 1 && Math.abs(kept[i]!.y - kept[i + 1]!.y) <= kept[i + 1]!.size * 1.9) i++
+      if (large(kept[from]) && i - from < 3) for (const l of kept.slice(from, i + 1)) headings.add(l)
+    }
+    const big = (l: Line) => headings.has(l)
     let text = ''
     /** Where the bullet of the current block starts, or -1 outside a list. */
     let list = -1
