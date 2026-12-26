@@ -18,3 +18,7 @@ export const autoSort = pref<boolean>('auto-sort', true)
 export const lastBackup = pref<number>('last-backup', 0)
 /** Hides the weekly backup reminder until this time. */
 export const backupLater = pref<number>('backup-later', 0)
+/** The model that writes notes on this device, or empty when none is downloaded. */
+export const aiModel = pref<string>('ai-model', '')
+/** Rewrites notes with the model as soon as a file is added. */
+export const aiAuto = pref<boolean>('ai-auto', true)

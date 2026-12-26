@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { applyUpdate, useOffline, useUpdateReady } from '../../app/offline'
 import { autoSort } from '../../app/prefs'
 import { setTheme, themes, useTheme, type Theme } from '../../app/theme'
+import { Ai } from './Ai'
 import { Backup } from './Backup'
 import clay from '../../ui/art/theme-clay.webp'
 import handmade from '../../ui/art/theme-handmade.webp'
@@ -46,6 +47,7 @@ export function Settings() {
           ))}
         </div>
       </div>
+      <Ai />
       <Backup />
       <div className="panel">
         <h2>Sorting</h2>

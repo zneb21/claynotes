@@ -27,8 +27,9 @@
 .app .notes h1{font-size:40px;overflow-wrap:anywhere}
 .app .notes h2{margin-top:26px}
 .app .overview{font-size:19px;line-height:1.5;max-width:33em;margin-top:12px;text-wrap:pretty}
-.app .note-tools{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:6px;border-bottom:1.5px solid var(--line)}
-.app .main-seg{margin-top:18px}.app .main-seg button{font-size:19px}
+.app .note-tools .seg{margin-right:auto}
+.app .note-tools{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:6px;border-bottom:1.5px solid var(--line)}
+.app .main-tools{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.app .main-seg button{font-size:19px}
 .app .seg{display:flex;gap:20px}
 .app .seg button{min-height:48px;min-width:46px;text-align:left;font-weight:600;color:var(--soft);position:relative}
 .app .seg [aria-pressed=true]{color:var(--ink);font-weight:700}
@@ -88,3 +89,18 @@
 .app .feedback{flex-wrap:wrap}.app .feedback>div:not(.rates){flex:1 1 200px}.app .feedback .sure{flex:1 1 100%}.app .face{width:64px;height:64px}.app .rates{grid-template-columns:1fr 1fr}
 .app .flash{min-height:220px}.app .scores{gap:6px}.app .scores a{height:170px;font-size:12px}}
 .app .remind{margin-top:22px}.app .remind .row{margin:0}
+/* offline AI and paste-in */
+.app :is(.models,.ways) li{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 0;border-bottom:1.5px solid var(--line);line-height:1.45}
+.app :is(.models,.ways) li:last-child{border:0}
+.app :is(.models,.ways) li>span:first-child{flex:1;color:var(--soft)}
+.app :is(.models,.ways) b{display:block;color:var(--ink);font-size:18px}
+.app .models em{display:block;font-style:normal;font-weight:700;color:var(--ink)}
+.app .getting{display:flex;align-items:center;gap:14px;flex:none}
+.app .writing{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-top:16px;padding:12px 18px;border-radius:18px;background:var(--cover);font-weight:700}
+.app .writing>span{flex:1 1 220px}.app .writing small{display:block;font-weight:500;font-size:15px}
+.app .writing progress{background:#fff}.app .writing progress::-webkit-progress-bar{background:#fff}
+.app .steps{display:grid;gap:18px;margin:16px 0;padding:0;counter-reset:s}
+.app .steps li{counter-increment:s;padding-left:40px;position:relative;display:grid;gap:10px;justify-items:start}
+.app .steps li::before{content:counter(s);position:absolute;left:0;top:-3px;font:var(--head);font-size:24px;color:var(--rose)}
+.app .steps .field{margin:0;width:100%}.app .steps textarea{width:100%}
+@media(max-width:600px){.app .models li{flex-wrap:wrap}.app .models li>span:first-child{flex:1 1 100%}}

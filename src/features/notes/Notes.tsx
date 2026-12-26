@@ -7,6 +7,7 @@ import { listCards, listNotes } from '../../data/study'
 import { Marked } from '../../ui/Marked'
 import { CardList } from '../cards/CardList'
 import { plural, unitName } from '../library/labels'
+import { ImproveDialog, WritingStatus } from './Improve'
 import { NoteDialog } from './NoteDialog'
 
 const lengths = [
@@ -48,6 +49,7 @@ export function Notes({ file, show }: { file: Doc; show: (n: number) => void }) 
   const [length, setLength] = useState<1 | 2 | 3>(2)
   const [open, setOpen] = useState<string[]>([])
   const [editing, setEditing] = useState<Note>()
+  const [improving, setImproving] = useState(false)
   const shown = notes?.filter((n) => n.level <= length) ?? []
   const allOpen = shown.length > 0 && shown.every((n) => open.includes(n.id))
   const topics = [...new Set(shown.map((n) => n.topic))]
@@ -69,12 +71,18 @@ export function Notes({ file, show }: { file: Doc; show: (n: number) => void }) 
         )}
       </div>
       {file.overview && <p className="overview">{file.overview}</p>}
-      <div className="seg main-seg" role="group" aria-label="Show">
-        <button aria-pressed={tab === 'notes'} onClick={() => setTab('notes')}>
-          Notes
-        </button>
-        <button aria-pressed={tab === 'cards'} onClick={() => setTab('cards')}>
-          Flashcards{cards?.length ? ` (${cards.length})` : ''}
+      <WritingStatus file={file} />
+      <div className="main-tools">
+        <div className="seg main-seg" role="group" aria-label="Show">
+          <button aria-pressed={tab === 'notes'} onClick={() => setTab('notes')}>
+            Notes
+          </button>
+          <button aria-pressed={tab === 'cards'} onClick={() => setTab('cards')}>
+            Flashcards{cards?.length ? ` (${cards.length})` : ''}
+          </button>
+        </div>
+        <button className="txt" onClick={() => setImproving(true)}>
+          Improve
         </button>
       </div>
       {tab === 'cards' ? (
@@ -118,6 +126,7 @@ export function Notes({ file, show }: { file: Doc; show: (n: number) => void }) 
           {notes && notes.length > shown.length && <p className="hint">{plural(notes.length - shown.length, 'more point')} in a longer version.</p>}
         </>
       )}
+      {improving && <ImproveDialog file={file} close={() => setImproving(false)} />}
       {editing && <NoteDialog note={editing} close={() => setEditing(undefined)} />}
     </article>
   )

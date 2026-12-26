@@ -6,6 +6,7 @@ import { addDocument, clearOldDeleted, listDocuments, listParts, placeAutomatica
 import { saveDraft } from '../data/study'
 import { autoSort } from './prefs'
 import { store } from './store'
+import { improveNew, startWriting } from './writer'
 
 /** How far each file has been read, from 0 to 1. Only kept while the app is open. */
 export const reading = store<Record<string, number>>({})
@@ -87,6 +88,7 @@ async function readOne(doc: Doc) {
     await saveReading(doc.id, result)
     await prepare(doc.id)
     await sort(doc)
+    improveNew(doc.id)
   } catch (e) {
     if (!(e instanceof ReadError)) console.error(e)
     await updateDocument(doc.id, { status: 'failed', error: friendly(e) })
@@ -120,5 +122,6 @@ export async function retry(id: string) {
 
 export function startIntake() {
   void runQueue()
+  startWriting()
   void clearOldDeleted()
 }
