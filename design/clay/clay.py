@@ -400,39 +400,31 @@ def shot(f):
     SHOTS[f.__name__] = f
 
 
+# Every picture is cut out, so it can stand on a clay card and poke over its edge
 @shot
 def hero():
-    stage(SKY)
-    group((1.75, 0, 0), .06, 1.06)
+    group((1.5, 1.5, 0), -.3, .92)
+    pile()
+    group((0, 0, 0), .06, 1.06)
     mound((-.72, -.3, .06), (.75, .6, .22), CREAM)
     tarsier((-.55, -1, -.02))
-    group((4.35, -.1, 0), -.32, .92)
-    pile()
-    for p, r, h in (((3.05, -1.7, .13), .15, PINK), ((3.45, -1.95, .09), .1, GOLD), ((.15, -1.35, .11), .13, CREAM)):
-        global root
-        root = None
-        clay(ball(p, r), mat(h), .02, .04, 3)
-    lights(2)
-    shoot('hero-wide', 2360, 1060, (0, -18, 3.7), (0, 0, 2.12), 54)
-    shoot('hero-tall', 1500, 1660, (2.75, -14.2, 3.4), (2.75, 0, 3.15), 68)
+    lights()
+    shoot('hero', 1080, 1080, (.75, -16, 3.6), (.75, 0, 2.12), 112, alpha=True)
 
 
 @shot
 def results():
-    stage(PINK)
     group((0, 0, 0), .1)
     mound((-.72, -.3, .06), (.75, .6, .22), CREAM)
     tarsier(shut=True)
     lights()
-    # the empty side of the set is where the page writes the score
-    shoot('results', 2200, 780, (-3.6, -20, 3.4), (-3.6, 0, 2.02), 52)
-    shoot('results-tall', 1500, 760, (-1.9, -14, 2.9), (-1.9, 0, 2.1), 47)
+    shoot('results', 900, 1000, (.25, -16, 3.4), (.25, 0, 2.1), 118, alpha=True)
 
 
 @shot
 def faces():
     """Small portraits that only appear after a question is answered."""
-    for name, h, mood in (('face-yes', 'BFE3B4', {'shut': True}), ('face-no', GOLD, {'look': (.7, -1, .1)})):
+    for name, h, mood in (('face-yes', 'C6DDBB', {'shut': True}), ('face-no', 'E9D6A6', {'look': (.7, -1, .1)})):
         fresh()
         stage(h)
         tarsier(cling=False, **mood)
@@ -442,30 +434,25 @@ def faces():
 
 @shot
 def things():
-    for name, f, h, z, lens in (('biology', plant, 'DFEBB6', 1.45, 70), ('economics', lambda: coins((0, 0, 0)), PINK, .72, 118), ('computing', lambda: computer((0, 0, 0)), SKY, .95, 92), ('unsorted', loose, 'F3DDA0', .3, 165)):
+    for name, f, z, lens in (('biology', plant, 1.45, 70), ('economics', lambda: coins((0, 0, 0)), .72, 118), ('computing', lambda: computer((0, 0, 0)), .95, 92), ('unsorted', loose, .3, 165)):
         fresh()
-        stage(h)
         f()
         lights()
-        shoot(name, 720, 460, (0, -11, 4.2 if name != 'unsorted' else 8), (0, 0, z), lens)
+        shoot(name, 720, 460, (0, -11, 4.2 if name != 'unsorted' else 8), (0, 0, z), lens, alpha=True)
 
 
 @shot
 def cell():
-    stage(SKY)
     chloroplast()
     lights()
-    shoot('chloroplast', 1300, 975, (0, -9, 10), (0, .02, .25), 82)
-    from bpy_extras.object_utils import world_to_camera_view as proj
-    for n, p in (('stack', (.45, .3, 1.05)), ('stroma', (-.75, -.85, .25)), ('membrane', (1.6, -.95, .55))):
-        v = proj(bpy.context.scene, bpy.context.scene.camera, Vector(p))
-        print('AT', n, round(v.x * 100, 1), round(100 - v.y * 100, 1), flush=True)
+    shoot('chloroplast', 1300, 975, (0, -9, 10), (0, .02, .25), 82, alpha=True)
 
 
 @shot
 def slabs():
-    """Top-down pieces for buttons and answers. The page adds their shadows."""
-    for name, h, w, d, r in (('btn', 'A8456A', 4, 1.3, .62), ('slab', WHITE, 4.8, 1.3, .44), ('slab-yes', '8FCB95', 4.8, 1.3, .44), ('slab-no', 'EE829D', 4.8, 1.3, .44), ('knob', SKY, 1.3, 1.3, .62), ('knob-w', WHITE, 1.3, 1.3, .62), ('bead', PINK, 1.3, 1.3, .62)):
+    """Top-down pieces for buttons, cards and answers. The page adds their shadows.
+    The bottom left corner is pinched tighter than the rest."""
+    for name, h, w, d, r in (('btn', '96405C', 4, 1.3, .44), ('slab', WHITE, 4.8, 1.3, .44), ('slab-yes', 'B4D2AF', 4.8, 1.3, .44), ('slab-no', 'E9AEBA', 4.8, 1.3, .44), ('slab-sky', 'AED6DE', 4.8, 1.3, .44), ('slab-pink', 'F0C5CC', 4.8, 1.3, .44), ('slab-sand', 'E8D8B0', 4.8, 1.3, .44), ('slab-sage', 'CBDABD', 4.8, 1.3, .44), ('slab-ink', '33313F', 4.8, 1.3, .44), ('knob', 'A3D0D9', 1.3, 1.3, .44), ('knob-w', WHITE, 1.3, 1.3, .62), ('bead', 'E58FA3', 1.3, 1.3, .62)):
         fresh()
         o = box((0, 0, .3), (w, d, .6), .1)
         o.modifiers.remove(o.modifiers['b'])
@@ -474,12 +461,17 @@ def slabs():
         wt = o.data.attributes.new('bevel_weight_edge', 'FLOAT', 'EDGE')
         for i, ed in enumerate(o.data.edges):
             a, c = (o.data.vertices[v].co for v in ed.vertices)
-            wt.data[i].value = 1.0 if abs(a.z - c.z) > .1 else 0.0
+            if abs(a.z - c.z) > .1:
+                wt.data[i].value = .42 if a.x < 0 and a.y < 0 and r < .6 else 1.0
         e2 = o.modifiers.new('rim', 'BEVEL')
-        e2.width, e2.segments, e2.limit_method, e2.angle_limit = .27, 12, 'ANGLE', 1
-        clay(o, mat(h, .5, .3), .016, .012, 8)
-        light((-4, 5, 7), (0, 0, 0), 3, 620, 'FFF9F0')
-        light((4, -6, 6), (0, 0, 0), 6, 200, 'EEF4FF')
+        e2.width, e2.segments, e2.limit_method, e2.angle_limit = .16, 12, 'ANGLE', 1
+        m = mat(h, .6, .3)
+        for n in m.node_tree.nodes:  # calm enough to stretch without streaks
+            if n.type == 'MAP_RANGE' and n.inputs['To Max'].default_value > 1.05:
+                n.inputs['To Min'].default_value, n.inputs['To Max'].default_value = .985, 1.015
+        clay(o, m, .016, .012, 8)
+        light((-4, 5, 7), (0, 0, 0), 3, 480, 'FFF9F0')
+        light((4, -6, 6), (0, 0, 0), 6, 230, 'EEF4FF')
         shoot(name, (w + .2) * 160, (d + .2) * 160, (0, 0, 10), (0, .0001, 0), ortho=max(w, d) + .2, alpha=True)
 
 
