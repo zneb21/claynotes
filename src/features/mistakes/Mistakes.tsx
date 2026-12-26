@@ -11,7 +11,7 @@ export function Mistakes() {
   if (!list) return <section className="page" role="status" aria-label="Loading mistakes" />
   if (!list.length)
     return (
-      <Empty title="No mistakes to fix" text="Questions you miss are kept here until you get them right on two different days.">
+      <Empty title="No mistakes to fix" text="Questions you miss are kept here until you get them right on three different days.">
         <a className="go" href="#/quiz">
           Take a quiz
         </a>
@@ -34,16 +34,19 @@ export function Mistakes() {
       </header>
       <div className="panel">
         <p className="hint">
-          {ready.length ? `A question leaves this list after right answers on ${FIX_DAYS} different days.` : `You did all of today's. Come back tomorrow to clear ${plural(list.length, 'question')}.`}
+          {ready.length ? `A question leaves this list after right answers on ${FIX_DAYS} different days.` : `You did all of today's. Come back tomorrow to keep working on ${plural(list.length, 'question')}.`}
         </p>
         <ul className="missed">
           {list.map((m) => (
             <li key={m.questionId}>
-              <b>{m.question.prompt}</b>
+              <b>
+                {m.question.type === 'truefalse' && 'True or false? '}
+                {m.question.prompt}
+              </b>
               <span className="tags">
                 <span>{m.topic}</span>
                 {m.sure && <span>You felt sure</span>}
-                {m.daysRight > 0 && <span className="okay">Right once</span>}
+                {m.daysRight > 0 && <span className="okay">Right on {plural(m.daysRight, 'day')}</span>}
               </span>
               <span className="missed-actions">
                 <a className="txt" href={`#/file/${m.documentId}/${m.question.part}`}>

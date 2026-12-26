@@ -76,7 +76,7 @@ export function Progress() {
         <div className="panel strip">
           <div>
             <h2>Mistakes</h2>
-            <p className="lead">{plural(mistakes, 'question')} to get right on two different days.</p>
+            <p className="lead">{plural(mistakes, 'question')} to get right on three different days.</p>
           </div>
           <a className="go alt" href="#/mistakes">
             See them

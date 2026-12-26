@@ -127,7 +127,7 @@ export function Today() {
           <div className="todo">
             <span>
               <b>{plural(data.mistakes, 'mistake')} to fix</b>
-              Right on two different days clears them.
+              Right on three different days clears them.
             </span>
             <a className="txt" href="#/mistakes">
               Fix

@@ -31,12 +31,14 @@ test('writes a calendar that follows the format', () => {
 const day = (n: number) => new Date(2027, 0, n, 12).getTime()
 const answer = (questionId: string, n: number, correct: number, sure = 0) => ({ questionId, documentId: 'd', topic: 't', correct, sure, createdAt: day(n) })
 
-test('a mistake stays until it is right on two different days', () => {
+test('a mistake stays until it is right on three different days', () => {
   const start = [answer('a', 1, 0), answer('b', 1, 0, 1), answer('c', 1, 1)]
   expect(findMistakes(start, day(1)).map((m) => m.questionId)).toEqual(['b', 'a'])
   const once = [...start, answer('b', 2, 1), answer('b', 2, 1)]
   expect(findMistakes(once, day(2)).map((m) => [m.questionId, m.doneToday])).toEqual([['a', false], ['b', true]])
-  expect(findMistakes([...once, answer('b', 3, 1)], day(3)).map((m) => m.questionId)).toEqual(['a'])
+  const twice = [...once, answer('b', 3, 1)]
+  expect(findMistakes(twice, day(3)).find((m) => m.questionId === 'b')?.daysRight).toBe(2)
+  expect(findMistakes([...twice, answer('b', 4, 1)], day(4)).map((m) => m.questionId)).toEqual(['a'])
   expect(findMistakes([...once, answer('b', 3, 0)], day(3))[0]).toMatchObject({ questionId: 'b', daysRight: 0 })
 })
 

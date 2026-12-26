@@ -1,8 +1,8 @@
 import type { Answer } from '../../data/db'
-import { dayOf } from './progress'
+import { dayOf, GOAL_DAYS } from './progress'
 
-/** A mistake is fixed after right answers on this many different days. */
-export const FIX_DAYS = 2
+/** A mistake is fixed after right answers on as many different days as a topic needs. See docs/study-design.md. */
+export const FIX_DAYS = GOAL_DAYS
 export type Mistake = { questionId: string; documentId: string; topic: string; daysRight: number; doneToday: boolean; sure: boolean; last: number }
 
 type Row = Pick<Answer, 'questionId' | 'documentId' | 'topic' | 'correct' | 'sure' | 'createdAt'>

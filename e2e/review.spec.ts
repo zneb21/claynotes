@@ -7,7 +7,7 @@ const lecture = pdf([
   { title: 'Markets', text: economics },
 ])
 
-test('missed questions are kept, and clear after two right days', async ({ page }) => {
+test('missed questions are kept, and can be practised', async ({ page }) => {
   await page.goto('./')
   await addSubject(page, 'Science')
   await addFiles(page, [file('Lecture.pdf', lecture)], 'Science')
