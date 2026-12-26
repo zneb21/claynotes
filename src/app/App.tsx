@@ -20,7 +20,8 @@ import { Search } from '../features/search/Search'
 import { Settings } from '../features/settings/Settings'
 import { Tour } from '../features/tour/Tour'
 import { Today } from '../features/today/Today'
-import { welcome } from '../features/welcome/control'
+import { front } from '../features/welcome/control'
+import { Loading } from '../features/welcome/Loading'
 import { Welcome } from '../features/welcome/Welcome'
 import { adding } from './adding'
 import { applyUpdate, useUpdateReady } from './offline'
@@ -53,7 +54,8 @@ export function App() {
   const { screen, id, part } = useRoute()
   const add = adding.use()
   const newer = useUpdateReady()
-  const greeting = welcome.use()
+  const ahead = front.use()
+  const greeting = ahead === 'welcome'
   const main = useRef<HTMLElement>(null)
   const opened = useRef(false)
 
@@ -120,6 +122,7 @@ export function App() {
       <TimerPill />
       <Toast />
       <Tour />
+      {ahead === 'loading' && <Loading />}
     </div>
   )
 }

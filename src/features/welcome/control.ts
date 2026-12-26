@@ -1,24 +1,35 @@
 import { flushSync } from 'react-dom'
 import { store } from '../../app/store'
-import { greet } from '../tour/control'
+import { dropOldTour, greet, wasGreeted } from '../tour/control'
 
-const KEY = 'claynotes-welcomed'
+const KNOWN = 'claynotes-welcomed'
+const OPEN = 'claynotes-open'
 
-/** Shown once each time the app is opened. A reload, an update or a link to a certain screen goes straight in. */
-function first() {
+/**
+ * What stands in front of the app: the welcome for someone new, or a short loading screen each time the app
+ * is opened after that. A reload, an update or a link to a certain screen goes straight in.
+ */
+function start(): 'welcome' | 'loading' | '' {
   try {
-    return !/^#\/./.test(location.hash) && !sessionStorage.getItem(KEY)
+    const opened = !sessionStorage.getItem(OPEN)
+    sessionStorage.setItem(OPEN, 'yes')
+    if (opened) dropOldTour()
+    if (/^#\/./.test(location.hash)) return ''
+    if (!localStorage.getItem(KNOWN) && !wasGreeted()) return 'welcome'
+    return opened ? 'loading' : ''
   } catch {
-    return false // storage can be blocked, and then this would come back on every reload
+    return '' // storage can be blocked, and then this would come back on every reload
   }
 }
 
-export const welcome = store(first())
+export const front = store(start())
+
+export const loaded = () => front.set('')
 
 export function comeIn() {
-  sessionStorage.setItem(KEY, 'yes')
+  localStorage.setItem(KNOWN, 'yes')
   const open = () => flushSync(() => {
-    welcome.set(false)
+    front.set('')
     greet()
   })
   if ('startViewTransition' in document && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(open)

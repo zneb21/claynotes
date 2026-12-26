@@ -27,7 +27,7 @@ const read = (): Tour | null => {
   }
 }
 
-/** Saved as you go, so closing the app does not lose your place or the quiz you had open. */
+/** Saved as you go, so a reload does not lose your place, and the quiz you had open can be put back. */
 const saved = store<Tour | null>(read())
 export const tour = {
   get: saved.get,
@@ -47,9 +47,16 @@ const change = (next: Partial<Tour>) => {
 
 const GREETED = 'claynotes-greeted'
 
+export const wasGreeted = () => !!localStorage.getItem(GREETED)
+
+/** A tour left open does not come back the next time the app is opened. The sample it added stays. */
+export function dropOldTour() {
+  if (tour.get()) endTour()
+}
+
 /** Says hello the first time someone comes in, and offers the tour. */
 export function greet() {
-  if (!tour.get() && !localStorage.getItem(GREETED)) startTour(HELLO)
+  if (!tour.get() && !wasGreeted()) startTour(HELLO)
 }
 
 export function startTour(at = 0) {
