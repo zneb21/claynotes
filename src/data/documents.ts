@@ -61,12 +61,13 @@ export const saveReading = (documentId: string, { unit, parts }: Reading) =>
 
 /** Your own choice is final: auto-detect only ever fills in files you have not placed. */
 export const placeAutomatically = (id: string, categoryId: string, suggestion: string) =>
-  db.transaction('rw', db.documents, db.categories, async () => {
+  db.transaction('rw', db.documents, db.categories, db.cards, async () => {
     const doc = await db.documents.get(id)
     if (!doc || doc.placedBy === 'you' || doc.categoryId) return false
     const category = categoryId ? await db.categories.get(categoryId) : undefined
     const target = category && !category.deletedAt ? categoryId : UNSORTED
     await updateDocument(id, { categoryId: target, suggestion })
+    await db.cards.where('documentId').equals(id).modify({ categoryId: target, updatedAt: Date.now() })
     return target !== UNSORTED
   })
 

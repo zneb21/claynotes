@@ -1,18 +1,22 @@
 import JSZip from 'jszip'
 import { z } from 'zod'
-import { colors, db, pictures, recordTables, type Card, type RecordTable } from './db'
+import { colors, db, recordTables, type Card, type RecordTable } from './db'
 
-const FORMAT = 1
+/** 2 added any colour and your own pictures to subjects. Older backups still open. */
+const FORMAT = 2
 const text = z.string()
 const num = z.number()
 const base = { id: text.min(1), createdAt: num, updatedAt: num, deletedAt: num }
 const source = z.enum(['rules', 'ai', 'pasted', 'you'])
 const level = z.union([z.literal(1), z.literal(2), z.literal(3)])
+const color = z.union([z.enum(colors), text.regex(/^#[0-9a-f]{6}$/i)])
+/** Only pictures, so a backup from someone else cannot bring in anything that runs. */
+const photo = text.max(2_000_000).regex(/^data:image\/(png|jpeg);base64,[a-z0-9+/=]+$/i)
 const item = { documentId: text, topic: text, part: num, source }
 
 /** Everything in a backup is checked before it is saved, so a damaged file cannot break the app. */
 const schemas: Record<RecordTable, z.ZodType<{ id: string; updatedAt: number }>> = {
-  categories: z.object({ ...base, name: text.min(1), color: z.enum(colors), picture: z.enum(pictures), order: num }),
+  categories: z.object({ ...base, name: text.min(1), color, picture: text, photo: photo.optional(), order: num }),
   documents: z.object({
     ...base,
     categoryId: text,

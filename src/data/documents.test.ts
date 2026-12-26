@@ -110,3 +110,23 @@ test('a damaged or foreign backup changes nothing', async () => {
   await expect(importBackup(new Blob([(await zip.generateAsync({ type: 'uint8array' })) as BlobPart]))).rejects.toThrow('newer')
   expect(await listCategories()).toEqual([])
 })
+
+test('sorting a file for you takes its cards along', async () => {
+  const bio = await subject('Biology')
+  const doc = await file('a')
+  await db.cards.add(card(doc.id, ''))
+  await placeAutomatically(doc.id, bio, '')
+  expect((await db.cards.toArray())[0]?.categoryId).toBe(bio)
+})
+
+test('your own colour and picture survive a backup, but only real pictures are let in', async () => {
+  const photo = 'data:image/png;base64,iVBORw0KGgo='
+  const id = await addCategory({ name: 'Art', color: '#12ab9f', picture: 'palette', photo })
+  const backup = await exportBackup({ originals: false })
+  await db.categories.clear()
+  await importBackup(backup)
+  expect(await db.categories.get(id)).toMatchObject({ color: '#12ab9f', picture: 'palette', photo })
+
+  await db.categories.update(id, { photo: 'data:image/svg+xml;base64,PHN2Zz4=' })
+  await expect(importBackup(await exportBackup({ originals: false }))).rejects.toThrow('damaged')
+})

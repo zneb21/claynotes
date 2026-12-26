@@ -1,5 +1,5 @@
 import type { Draft } from '../core/generate/types'
-import { progressByTopic } from '../core/grade/progress'
+import { GOAL_DAYS, progressByTopic, topicKey } from '../core/grade/progress'
 import { confidence, findMistakes, type Mistake } from '../core/grade/mistakes'
 import { isCorrect } from '../core/grade/grade'
 import { dueCards, nextReview, type RatingValue } from '../core/schedule/schedule'
@@ -145,4 +145,33 @@ export async function listMistakes(): Promise<(Mistake & { question: Question })
 export async function getConfidence() {
   const practice = new Set((await listAttempts()).filter((a) => a.mode === 'practice').map((a) => a.id))
   return confidence((await getProgress()).answers.filter((a) => practice.has(a.attemptId)))
+}
+
+/** The numbers shown at the top of a subject. */
+export async function getSubjectFacts(categoryId: string) {
+  const files = (await listDocuments()).filter((d) => d.categoryId === categoryId)
+  const ids = files.map((d) => d.id)
+  const [notes, questions, parts, cards, due, answers] = await Promise.all([
+    db.notes.where('documentId').anyOf(ids).filter((n) => !n.deletedAt).count(),
+    db.questions.where('documentId').anyOf(ids).filter((q) => !q.deletedAt && !q.reported).count(),
+    db.parts.where('documentId').anyOf(ids).toArray(),
+    listCards({ categoryId }),
+    listDue({ categoryId }),
+    db.answers.where('documentId').anyOf(ids).toArray(),
+  ])
+  const topics = new Set(parts.filter((p) => !p.deletedAt && p.topic).map((p) => topicKey(p.documentId, p.topic)))
+  const progress = progressByTopic(answers)
+  return {
+    files: files.length,
+    pages: files.reduce((n, d) => n + d.partCount, 0),
+    last: Math.max(0, ...files.map((d) => d.createdAt)),
+    notes,
+    questions,
+    cards: cards.length,
+    due: due.length,
+    answered: answers.length,
+    right: answers.filter((a) => a.correct).length,
+    topics: topics.size,
+    finished: [...topics].filter((t) => (progress.get(t)?.days ?? 0) >= GOAL_DAYS).length,
+  }
 }

@@ -1,6 +1,6 @@
 import { db, type Category } from './db'
 
-export type CategoryDraft = Pick<Category, 'name' | 'color' | 'picture'>
+export type CategoryDraft = Pick<Category, 'name' | 'color' | 'picture' | 'photo'>
 export const MAX_NAME = 40
 
 export async function listCategories() {

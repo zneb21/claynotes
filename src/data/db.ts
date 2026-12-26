@@ -1,9 +1,6 @@
 import { Dexie, type EntityTable } from 'dexie'
 
 export const colors = ['sky', 'pink', 'sage', 'sand'] as const
-export const pictures = ['plant', 'coins', 'computer', 'papers'] as const
-export type Color = (typeof colors)[number]
-export type Picture = (typeof pictures)[number]
 
 type Base = {
   id: string
@@ -13,7 +10,16 @@ type Base = {
   deletedAt: number
 }
 
-export type Category = Base & { name: string; color: Color; picture: Picture; order: number }
+export type Category = Base & {
+  name: string
+  /** One of `colors`, or any colour as #rrggbb. */
+  color: string
+  /** The name of a clay picture. */
+  picture: string
+  /** Your own picture as a small data URL. It is shown in place of `picture`. */
+  photo?: string | undefined
+  order: number
+}
 
 export type Kind = 'pdf' | 'docx' | 'pptx' | 'text' | 'image' | 'audio' | 'video'
 export type Unit = 'page' | 'slide' | 'section' | 'time'
