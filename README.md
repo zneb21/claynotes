@@ -21,25 +21,25 @@ A study app that turns your files into notes, quizzes and flashcards. Everything
 
 How each study feature relates to research, including where the evidence is weak, is in [docs/study-design.md](docs/study-design.md).
 
-## Three themes
+## Two themes
 
-| Paper and clay | Handmade | Otter pond |
-|---|---|---|
-| ![Paper and clay](docs/images/clay-today.webp) | ![Handmade](docs/images/handmade-today.webp) | ![A quiz answer in Otter pond](docs/images/otter-quiz.webp) |
+| Otter pond | Handmade |
+|---|---|
+| ![A quiz answer in Otter pond](docs/images/otter-quiz.webp) | ![Today in Handmade](docs/images/handmade-today.webp) |
 
-They share one layout, so switching changes the look and nothing else. The same otter, modelled in 3D, is in all of them.
+They share one layout, so switching changes the look and nothing else. The same otter, modelled in 3D, is in both.
 
 The guide lets you practise each step before using your own files:
 
-![A flashcard step in the guide](docs/images/clay-guide.webp)
+![A flashcard step in the guide](docs/images/handmade-guide.webp)
 
 Progress shows your last scores and what to work on:
 
-![Progress screen](docs/images/clay-progress.webp)
+![Progress screen](docs/images/otter-progress.webp)
 
 Notes sit beside the original page:
 
-![Notes beside the original page](docs/images/clay-notes.webp)
+![Notes beside the original page](docs/images/otter-notes.webp)
 
 ## Install on an iPad
 
