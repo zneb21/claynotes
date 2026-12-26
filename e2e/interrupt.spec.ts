@@ -40,5 +40,6 @@ test('a reader that fails to load gets a second try, and the file is never calle
   await addFiles(page, [file('Leaves.pdf', pdf([{ title: 'Photosynthesis', text: biology }]))], 'Biology')
   await expect(page.locator('html[data-stopped]')).toBeAttached()
   await page.getByRole('link', { name: 'Leaves' }).click()
-  await expect(page.getByRole('button', { name: 'What is photosynthesis?' })).toBeVisible()
+  // The second try waits a moment first.
+  await expect(page.getByRole('button', { name: 'What is photosynthesis?' })).toBeVisible({ timeout: 15_000 })
 })
