@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test'
 
-// Set SITE_URL to test the published site. CHANNEL=msedge uses an installed browser.
+// ENGINE=webkit tests the engine behind Safari. Set SITE_URL to test the published site. CHANNEL=msedge uses an installed browser.
 const site = process.env.SITE_URL
 
 export default defineConfig({
@@ -10,6 +10,7 @@ export default defineConfig({
   use: {
     baseURL: site ?? 'http://localhost:4174/claynotes/',
     actionTimeout: 10_000,
+    browserName: process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium',
     channel: process.env.CHANNEL,
     viewport: { width: 820, height: 1180 },
   },
