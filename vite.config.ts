@@ -24,7 +24,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,mjs,css,html,png,svg,webp,woff2}'],
+        // Fonts ship many alphabets. Only the Latin ones, which cover English and Filipino, are needed offline.
+        globPatterns: ['**/*.{js,mjs,css,html,png,svg,webp}', '**/*-latin-*.woff2'],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         // The transcription runtime is large, so it is stored on first use.
         runtimeCaching: [
