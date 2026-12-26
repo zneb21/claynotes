@@ -29,6 +29,7 @@ async function save(page: Page) {
   return { name: download.suggestedFilename(), pages: pdf.numPages, texts, all: texts.join(' '), size: [width, height] }
 }
 async function drawn(page: Page) {
+  await expect(page.locator('.print-result')).toHaveAttribute('aria-busy', 'false', { timeout: 30_000 })
   const first = page.locator('.sheets canvas').first()
   await first.scrollIntoViewIfNeeded({ timeout: 30_000 })
   await expect(first).toHaveAttribute('data-drawn', 'yes', { timeout: 30_000 })
