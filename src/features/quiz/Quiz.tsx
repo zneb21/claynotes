@@ -9,9 +9,13 @@ import type { QuestionType } from '../../data/db'
 import { listDocuments } from '../../data/documents'
 import { getProgress, listQuestions } from '../../data/study'
 import { Empty } from '../../ui/Empty'
+import { Piece } from '../../ui/Mascot'
+import { Head, Stage } from '../../ui/Stage'
 import { plural } from '../library/labels'
+import { ScopePicker } from '../library/ScopePicker'
 
 const typeNames: Record<QuestionType, string> = { choice: 'Multiple choice', truefalse: 'True or false', blank: 'Fill in the blank', identify: 'Identification' }
+const typePieces: Record<QuestionType, string> = { choice: 'target', truefalse: 'scales', blank: 'pencil', identify: 'lightbulb' }
 const levels = { any: 'Mixed', easy: 'Easier', hard: 'Harder' } as const
 
 export function Quiz() {
@@ -30,7 +34,7 @@ export function Quiz() {
   const { files, subjects, questions, progress } = data
   if (!questions.length)
     return (
-      <Empty title="No quizzes yet" text="Add a file and its questions are ready in a few seconds.">
+      <Empty pose="read" title="No quizzes yet" text="Add a file and its questions are ready in a few seconds.">
         <button className="go" onClick={() => adding.set({ to: '' })}>
           Add files
         </button>
@@ -42,7 +46,7 @@ export function Quiz() {
     const file = files.find((f) => f.id === q.documentId)
     return kind === 'file' ? q.documentId === id : kind === 'subject' ? file?.categoryId === id : true
   })
-  const title = kind === 'file' ? files.find((f) => f.id === id)?.name : kind === 'subject' ? subjects.find((s) => s.id === id)?.name : undefined
+  const title = kind === 'file' ? files.find((f) => f.id === id)?.name : kind === 'subject' ? (id ? subjects.find((s) => s.id === id)?.name : files.some((f) => !f.categoryId) ? 'Unsorted' : undefined) : undefined
   const topicList = kind === 'file' ? [...new Set(inScope.map((q) => q.topic))] : []
   const want = { types, difficulty, topics }
   const most = pickQuestions(inScope, progress.answers, progress.topics, { ...want, count: 999 }, () => 0).length
@@ -50,102 +54,77 @@ export function Quiz() {
   const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item])
   const start = (name: string, w: Want) => startQuiz(name, pickQuestions(questions === inScope ? questions : inScope, progress.answers, progress.topics, w), exam ? 'exam' : 'practice', exam ? w.count : 0)
 
+  // Counted once for every tile, because a library can hold thousands of questions.
+  const tally = new Map<string, number>()
+  const home = new Map(files.map((f) => [f.id, f.categoryId]))
+  for (const q of questions) for (const s of ['', `subject:${home.get(q.documentId) ?? ''}`, `file:${q.documentId}`]) tally.set(s, (tally.get(s) ?? 0) + 1)
+  const cover = (next: string) => {
+    setScope(next)
+    quizScope.set(next)
+    setTopics([])
+  }
+  const asking = Math.min(count, most)
+
   return (
     <section className="page">
-      <header className="top">
-        <h1>Quiz</h1>
-      </header>
-      {run && (
-        <div className="panel strip">
-          <div>
-            <h2>{run.title}</h2>
-            <p className="lead">
-              Question {run.at + 1} of {run.questions.length}
-            </p>
-          </div>
+      <Stage pose="read" tone="#cbbdea" title="Quiz" text="Testing yourself is one of the best ways to remember. Pick what to cover and go.">
+        {run ? (
           <a className="go" href="#/quiz/run">
-            Carry on
+            Carry on with {run.title}
           </a>
-        </div>
-      )}
-      {weak.length > 0 && (
-        <div className="panel strip">
-          <div>
-            <h2>Weak areas</h2>
-            <p className="lead">{weak.slice(0, 3).map((t) => t.topic).join(', ')}</p>
-          </div>
-          <button
-            className="go alt"
-            onClick={() => startQuiz('Weak areas', pickQuestions(questions, progress.answers, progress.topics, { count: 10, types: ['choice', 'truefalse', 'blank', 'identify'], difficulty: 'any', topics: weak.map((t) => topicKey(t.documentId, t.topic)) }))}
-          >
-            Drill these
-          </button>
-        </div>
-      )}
+        ) : (
+          weak.length > 0 && (
+            <button
+              className="go alt"
+              onClick={() => startQuiz('Weak areas', pickQuestions(questions, progress.answers, progress.topics, { count: 10, types: ['choice', 'truefalse', 'blank', 'identify'], difficulty: 'any', topics: weak.map((t) => topicKey(t.documentId, t.topic)) }))}
+            >
+              Drill {plural(weak.length, 'weak area')}
+            </button>
+          )
+        )}
+      </Stage>
       <form
-        className="panel setup"
+        className="setup"
         onSubmit={(e) => {
           e.preventDefault()
-          start(title ?? 'Everything', { ...want, count: Math.min(count, most) })
+          start(title ?? 'Everything', { ...want, count: asking })
         }}
       >
-        <label className="field">
-          What to cover
-          <select
-            value={title ? scope : ''}
-            onChange={(e) => {
-              setScope(e.target.value)
-              quizScope.set(e.target.value)
-              setTopics([])
-            }}
-          >
-            <option value="">Everything</option>
-            {[...subjects, { id: '', name: 'Unsorted' }].map((s) => {
-              const own = files.filter((f) => f.categoryId === s.id && questions.some((q) => q.documentId === f.id))
-              return (
-                own.length > 0 && (
-                  <optgroup key={s.id} label={s.name}>
-                    {s.id && <option value={`subject:${s.id}`}>All of {s.name}</option>}
-                    {own.map((f) => (
-                      <option key={f.id} value={`file:${f.id}`}>
-                        {f.name}
-                      </option>
-                    ))}
-                  </optgroup>
-                )
-              )
-            })}
-          </select>
-        </label>
-        {topicList.length > 1 && (
+        <div className="panel">
+          <Head icon="books" title="What to cover" />
+          <ScopePicker subjects={subjects} files={files} unit="question" count={(s) => ({ total: tally.get(s) ?? 0 })} choose={{ value: title ? scope : '', set: cover }} />
+          {topicList.length > 1 && (
+            <fieldset className="topic-pick">
+              <legend>Topics</legend>
+              <div className="pills">
+                {topicList.map((t) => (
+                  <label key={t}>
+                    <input type="checkbox" checked={topics.includes(topicKey(id!, t))} onChange={() => setTopics(toggle(topics, topicKey(id!, t)))} />
+                    {t}
+                  </label>
+                ))}
+              </div>
+              <p className="hint">Leave all of them off to cover everything.</p>
+            </fieldset>
+          )}
+        </div>
+        <div className="panel how">
+          <Head icon="gear" title="How to ask" />
           <fieldset>
-            <legend>Topics</legend>
-            <div className="pills">
-              {topicList.map((t) => (
+            <legend>Question types</legend>
+            <div className="types">
+              {(Object.keys(typeNames) as QuestionType[]).map((t) => (
                 <label key={t}>
-                  <input type="checkbox" checked={topics.includes(topicKey(id!, t))} onChange={() => setTopics(toggle(topics, topicKey(id!, t)))} />
-                  {t}
+                  <input type="checkbox" checked={types.includes(t)} onChange={() => setTypes(toggle(types, t))} />
+                  <Piece name={typePieces[t]} />
+                  <span>{typeNames[t]}</span>
                 </label>
               ))}
             </div>
-            <p className="hint">Leave all of them off to cover everything.</p>
           </fieldset>
-        )}
-        <fieldset>
-          <legend>Question types</legend>
-          <div className="pills">
-            {(Object.keys(typeNames) as QuestionType[]).map((t) => (
-              <label key={t}>
-                <input type="checkbox" checked={types.includes(t)} onChange={() => setTypes(toggle(types, t))} />
-                {typeNames[t]}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <div className="setup-row">
           <fieldset>
             <legend>How many</legend>
-            <div className="pills">
+            <div className="pills even">
               {[5, 10, 20, 40].map((n) => (
                 <label key={n}>
                   <input type="radio" name="count" checked={count === n} onChange={() => setCount(n)} />
@@ -156,7 +135,7 @@ export function Quiz() {
           </fieldset>
           <fieldset>
             <legend>Difficulty</legend>
-            <div className="pills">
+            <div className="pills even">
               {(Object.keys(levels) as Want['difficulty'][]).map((l) => (
                 <label key={l}>
                   <input type="radio" name="difficulty" checked={difficulty === l} onChange={() => setDifficulty(l)} />
@@ -165,24 +144,33 @@ export function Quiz() {
               ))}
             </div>
           </fieldset>
-        </div>
-        <label className="switch">
-          <input type="checkbox" role="switch" checked={exam} onChange={(e) => setExam(e.target.checked)} />
-          Exam mode: a timer, one minute a question, and answers at the end
-        </label>
-        <div className="row">
-          <button className="go" disabled={!most}>
-            Start quiz
-          </button>
-          <p className="hint" role="status">
-            {!most
-              ? matching(inScope, want).length
-                ? 'Nothing to ask.'
-                : 'No questions match. Try more types or topics.'
-              : most < count
-                ? `${plural(most, 'question')} available with these choices.`
-                : 'Questions you missed come first.'}
-          </p>
+          <label className="switch">
+            <input type="checkbox" role="switch" checked={exam} onChange={(e) => setExam(e.target.checked)} />
+            <span>
+              Exam mode
+              <small>One minute a question, answers at the end</small>
+            </span>
+          </label>
+          <div className="begin">
+            <p role="status">
+              {!most ? (
+                matching(inScope, want).length ? (
+                  'Nothing to ask.'
+                ) : (
+                  'No questions match. Try more types or topics.'
+                )
+              ) : (
+                <>
+                  <b>{title ?? 'Everything'}</b>
+                  {plural(asking, 'question')}
+                  {most < count ? ', all there are' : ', missed ones first'}
+                </>
+              )}
+            </p>
+            <button className="go" disabled={!most}>
+              Start quiz
+            </button>
+          </div>
         </div>
       </form>
     </section>
