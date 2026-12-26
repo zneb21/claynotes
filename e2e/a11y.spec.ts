@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-for (const theme of ['clay', 'handmade'])
+for (const theme of ['clay', 'handmade', 'otter'])
   test(`every main screen passes the accessibility checks in the ${theme} theme`, async ({ page }) => {
     test.setTimeout(60_000)
     await page.addInitScript((t) => localStorage.setItem('claynotes-theme', t), theme)
