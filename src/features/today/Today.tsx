@@ -1,10 +1,15 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useOffline, type Offline } from '../../app/offline'
 import { adding } from '../../app/adding'
+import { backupLater, lastBackup } from '../../app/prefs'
+import { useOffline, type Offline } from '../../app/offline'
+import { useRun } from '../../app/quizStart'
 import { listCategories } from '../../data/categories'
 import { listDocuments } from '../../data/documents'
+import { getProgress, listDue } from '../../data/study'
 import { HeroArt } from '../../ui/Art'
+import { plural } from '../library/labels'
 import { GridLoading, SubjectGrid } from '../library/SubjectGrid'
+import { TopicList } from '../progress/TopicList'
 
 const status: Record<Offline, [string, string]> = {
   saving: ['Saving for offline', 'Keep the app open for a moment.'],
@@ -12,24 +17,58 @@ const status: Record<Offline, [string, string]> = {
   failed: ['Needs internet', 'This browser could not save the app. Try opening it in Safari or Chrome.'],
 }
 
+const WEEK = 7 * 86_400_000
+
 export function Today() {
   const subjects = useLiveQuery(listCategories)
-  const files = useLiveQuery(listDocuments) ?? []
+  const backedUp = lastBackup.use()
+  const later = backupLater.use()
+  const data = useLiveQuery(async () => ({ now: Date.now(), files: await listDocuments(), due: await listDue(), topics: [...(await getProgress()).topics.values()] }))
+  const run = useRun()
   const [title, detail] = status[useOffline()]
-  const count = subjects?.length ?? 0
+  const files = data?.files ?? []
+  const due = data?.due.length ?? 0
+  const unfinished = data?.topics.filter((t) => t.state === 'weak' || t.days < 3).sort((a, b) => a.mastery - b.mastery || a.last - b.last).slice(0, 3) ?? []
+  // The only copy is on this device, so a week of unsaved work earns a reminder.
+  const since = Math.max(backedUp, Math.min(...files.map((f) => f.createdAt)))
+  const remind = !!data && files.length > 0 && data.now - since > WEEK && data.now > later
+  const minutes = Math.max(1, Math.round((due * 20) / 60))
   return (
+    <>
+      {remind && (
+        <div className="panel strip remind">
+          <p>{backedUp ? 'Your last backup is over a week old.' : 'Your files are only on this device.'} Save a backup so nothing is lost.</p>
+          <span className="row">
+            <button className="txt" onClick={() => backupLater.set(Date.now() + WEEK)}>
+              Later
+            </button>
+            <a className="go" href="#/settings">
+              Back up
+            </a>
+          </span>
+        </div>
+      )}
     <section className="board">
-      <div className="hero" aria-busy={!subjects}>
+      <div className="hero" aria-busy={!data}>
         <div className="say">
-          {!subjects ? null : count ? (
+          {!data ? null : due ? (
             <>
-              <p className="kick">Your library</p>
+              <p className="kick">Ready to review</p>
               <h1>
-                {count}&nbsp;{count === 1 ? 'subject' : 'subjects'} ready
+                {plural(due, 'card').replace(' ', ' ')} to go
               </h1>
-              <p>Reviews will start here once your files are in.</p>
-              <a className="go" href="#/library">
-                Open library
+              <p>About {plural(minutes, 'minute')}, starting with the ones you are closest to forgetting.</p>
+              <a className="go" href="#/cards/due">
+                Start reviewing
+              </a>
+            </>
+          ) : files.length ? (
+            <>
+              <p className="kick">Cards are done for now</p>
+              <h1>All caught up</h1>
+              <p>A short quiz is the best use of any extra time.</p>
+              <a className="go" href="#/quiz">
+                Take a quiz
               </a>
             </>
           ) : (
@@ -43,21 +82,34 @@ export function Today() {
             </>
           )}
         </div>
-        <HeroArt count={count} />
+        <HeroArt count={due} />
       </div>
       <div className="ink">
-        <p className="kick">This device</p>
-        <p className="big">{title}</p>
-        <p>{detail}</p>
+        <p className="kick">{run ? 'Unfinished quiz' : 'This device'}</p>
+        <p className="big">{run ? run.title : title}</p>
+        {run ? (
+          <a className="txt" href="#/quiz/run">
+            Carry on from question {run.at + 1}
+          </a>
+        ) : (
+          <p>{detail}</p>
+        )}
       </div>
       <div className="panel first">
         <h2>Work on these first</h2>
-        <p className="lead">Topics you miss in quizzes will wait here, weakest first.</p>
+        {unfinished.length ? (
+          <>
+            <p className="hint">Recall a topic on 3 different days to finish it.</p>
+            <TopicList topics={unfinished} />
+          </>
+        ) : (
+          <p className="lead">Topics from your quizzes show up here, weakest first.</p>
+        )}
       </div>
-      {count !== 0 && (
+      {!!subjects?.length && (
         <div className="subs">
           <h2>Subjects</h2>
-          <SubjectGrid subjects={subjects ?? []} files={files} />
+          <SubjectGrid subjects={subjects} files={files} />
         </div>
       )}
       {!subjects && (
@@ -66,5 +118,6 @@ export function Today() {
         </div>
       )}
     </section>
+    </>
   )
 }

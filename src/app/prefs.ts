@@ -16,3 +16,5 @@ function pref<T extends string | number | boolean>(key: string, initial: T) {
 export const autoSort = pref<boolean>('auto-sort', true)
 /** When the last backup was saved, or 0. */
 export const lastBackup = pref<number>('last-backup', 0)
+/** Hides the weekly backup reminder until this time. */
+export const backupLater = pref<number>('backup-later', 0)

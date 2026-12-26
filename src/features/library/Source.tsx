@@ -10,6 +10,14 @@ type Pdf = Awaited<ReturnType<typeof import('../../core/ingest/pdf').openPdf>>
 function PdfPage({ file, n, failed }: { file: Doc; n: number; failed: () => void }) {
   const [pdf, setPdf] = useState<Pdf>()
   const canvas = useRef<HTMLCanvasElement>(null)
+  // 0 while the page is hidden. It changes when the page is shown or the iPad is turned.
+  const [width, setWidth] = useState(0)
+
+  useEffect(() => {
+    const watch = new ResizeObserver(([e]) => setWidth(Math.round(e!.contentRect.width)))
+    watch.observe(canvas.current!.parentElement!)
+    return () => watch.disconnect()
+  }, [])
 
   useEffect(() => {
     let opened: Pdf | undefined
@@ -33,14 +41,14 @@ function PdfPage({ file, n, failed }: { file: Doc; n: number; failed: () => void
   }, [file.id])
 
   useEffect(() => {
-    if (!pdf) return
+    if (!pdf || !width) return
     let stop = false
     let task: { cancel(): void; promise: Promise<unknown> } | undefined
     void (async () => {
       const { drawPage } = await import('../../core/ingest/pdf')
       const target = canvas.current
       if (stop || !target) return
-      task = await drawPage(pdf, n, target, target.parentElement!.clientWidth)
+      task = await drawPage(pdf, n, target, width)
       if (stop) task.cancel()
       await task.promise.catch(() => undefined) // replaced by the next page
     })()
@@ -48,7 +56,7 @@ function PdfPage({ file, n, failed }: { file: Doc; n: number; failed: () => void
       stop = true
       task?.cancel()
     }
-  }, [pdf, n])
+  }, [pdf, n, width])
 
   return <canvas ref={canvas} role="img" aria-label={`Page ${n} of ${file.name}. Choose Text to read it.`} />
 }
@@ -77,27 +85,22 @@ function Pictures({ file, n }: { file: Doc; n: number }) {
 }
 
 /** The original, one page, slide or section at a time. */
-export function Source({ file, n: start, open }: { file: Doc; n: number; open: (n: number) => void }) {
+export function Source({ file, n, open }: { file: Doc; n: number; open: (n: number) => void }) {
   const parts = useLiveQuery(() => listParts(file.id), [file.id])
-  const [n, setN] = useState(start)
   const [asText, setAsText] = useState(file.kind !== 'pdf')
   const [noPages, setNoPages] = useState(false)
   const part = parts?.[n - 1]
-  const turn = (to: number) => {
-    setN(to)
-    open(to)
-  }
   const text = asText || noPages
   return (
     <div className="panel source">
       <div className="pager">
-        <button className="round" disabled={n <= 1} aria-label="Previous" onClick={() => turn(n - 1)}>
+        <button className="round" disabled={n <= 1} aria-label="Previous" onClick={() => open(n - 1)}>
           <Icon name="back" />
         </button>
         <span role="status">
           {unitName(file.unit, n)} of {file.partCount}
         </span>
-        <button className="round later" disabled={n >= file.partCount} aria-label="Next" onClick={() => turn(n + 1)}>
+        <button className="round later" disabled={n >= file.partCount} aria-label="Next" onClick={() => open(n + 1)}>
           <Icon name="back" />
         </button>
         {file.kind === 'pdf' && !noPages && (

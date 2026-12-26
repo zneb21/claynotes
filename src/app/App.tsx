@@ -6,7 +6,10 @@ import { AddDialog } from '../features/library/AddDialog'
 import { Library } from '../features/library/Library'
 import { SubjectPage } from '../features/library/SubjectPage'
 import { Progress } from '../features/progress/Progress'
+import { Review } from '../features/cards/Review'
 import { Quiz } from '../features/quiz/Quiz'
+import { QuizRun } from '../features/quiz/QuizRun'
+import { Results } from '../features/quiz/Results'
 import { Settings } from '../features/settings/Settings'
 import { Today } from '../features/today/Today'
 import { adding } from './adding'
@@ -20,7 +23,12 @@ const names: Record<Screen, string> = {
   progress: 'Progress',
   settings: 'Settings',
   file: 'File',
+  cards: 'Flashcards',
+  results: 'Results',
 }
+
+/** Which sidebar item stays lit on a screen that is not in the sidebar. */
+const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'today', results: 'quiz' }
 
 export function App() {
   const { screen, id, part } = useRoute()
@@ -38,11 +46,11 @@ export function App() {
   }, [screen, id])
 
   return (
-    <div className="app">
+    <div className="app" data-screen={id === 'run' || screen === 'cards' ? 'focus' : undefined}>
       <div className="sprite" dangerouslySetInnerHTML={{ __html: sprite }} />
       <nav aria-label="Main">
         {screens.map((s) => (
-          <a key={s} href={`#/${s}`} aria-current={s === screen || (screen === 'file' && s === 'library') ? 'page' : undefined}>
+          <a key={s} href={`#/${s}`} aria-current={s === screen || s === parent[screen] ? 'page' : undefined}>
             <i>
               <Icon name={s as IconName} />
             </i>
@@ -59,8 +67,10 @@ export function App() {
       <main ref={main} tabIndex={-1}>
         {screen === 'today' && <Today />}
         {screen === 'library' && (id ? <SubjectPage key={id} id={id} /> : <Library />)}
-        {screen === 'file' && <FilePage key={id} id={id ?? ''} part={Number(part) || 1} />}
-        {screen === 'quiz' && <Quiz />}
+        {screen === 'file' && <FilePage key={`${id}/${part}`} id={id ?? ''} part={Number(part) || 1} asked={!!part} />}
+        {screen === 'quiz' && (id === 'run' ? <QuizRun /> : <Quiz />)}
+        {screen === 'cards' && <Review key={id} id={id ?? 'due'} />}
+        {screen === 'results' && <Results id={id ?? ''} />}
         {screen === 'progress' && <Progress />}
         {screen === 'settings' && <Settings />}
       </main>

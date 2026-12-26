@@ -7,12 +7,16 @@ import { getDocument } from '../../data/documents'
 import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
 import { FileDialog } from './FileDialog'
+import { Notes } from '../notes/Notes'
 import { Source } from './Source'
 
-export function FilePage({ id, part }: { id: string; part: number }) {
+export function FilePage({ id, part, asked }: { id: string; part: number; asked: boolean }) {
   const file = useLiveQuery(() => getDocument(id), [id])
   const subject = useLiveQuery(async () => (file?.categoryId ? await getCategory(file.categoryId) : null), [file?.categoryId])
   const [options, setOptions] = useState(false)
+  const [page, setPage] = useState(part)
+  // On narrow screens the original opens on request, so notes come first.
+  const [showing, setShowing] = useState(asked)
   if (file === undefined) return <section className="page" role="status" aria-label="Loading file" />
   if (!file)
     return (
@@ -25,21 +29,36 @@ export function FilePage({ id, part }: { id: string; part: number }) {
   const home = subject ? `library/${subject.id}` : 'library'
   return (
     <section className="page wide">
-      <a className="back" href={`#/${home}`}>
-        <Icon name="back" />
-        {subject?.name ?? 'Library'}
-      </a>
-      <header className="top file-top">
-        <h1>{file.name}</h1>
+      <header className="file-top">
+        <a className="back" href={`#/${home}`}>
+          <Icon name="back" />
+          {subject?.name ?? 'Library'}
+        </a>
+        {file.status === 'ready' && (
+          <button className="txt narrow" aria-expanded={showing} onClick={() => setShowing(!showing)}>
+            {showing ? 'Hide original' : 'Show original'}
+          </button>
+        )}
         <button className="round" aria-label="File options" onClick={() => setOptions(true)}>
           <Icon name="more" />
         </button>
       </header>
       {file.status === 'ready' ? (
-        <Source file={file} n={Math.min(part, file.partCount)} open={(n) => history.replaceState(null, '', `#/file/${id}/${n}`)} />
+        <div className="doc" data-showing={showing || undefined}>
+          <Source file={file} n={Math.max(1, Math.min(page, file.partCount))} open={setPage} />
+          <Notes
+            file={file}
+            show={(n) => {
+              setPage(n)
+              setShowing(true)
+              document.querySelector('.source')?.scrollIntoView({ block: 'nearest' })
+            }}
+          />
+        </div>
       ) : (
         <div className="panel">
-          <h2>{file.status === 'failed' ? 'This file could not be read' : 'Reading your file'}</h2>
+          <h2>{file.name}</h2>
+          <h2 className="sub">{file.status === 'failed' ? 'This file could not be read' : 'Reading your file'}</h2>
           <p className="lead" role="status">
             {file.status === 'failed' ? file.error : 'This stays on your device. You can keep using Claynotes while it works.'}
           </p>
