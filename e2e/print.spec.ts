@@ -64,6 +64,7 @@ for (const [theme, mode, width, height] of [
     await page.goto('./')
     await page.getByRole('button', { name: 'Try a sample' }).click()
     await page.getByRole('link', { name: /How memory works/ }).click()
+    await expect(page.locator('.q').first()).toBeVisible()
     await check('file')
     await page.getByRole('link', { name: 'Print a reviewer' }).click()
     await expect(page.getByRole('heading', { name: 'Printable reviewer' })).toBeVisible()
