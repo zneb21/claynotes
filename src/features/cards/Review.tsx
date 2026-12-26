@@ -6,15 +6,11 @@ import { canSpeak, hush, speak } from '../../app/voice'
 import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
 import { Confetti, Mascot } from '../../ui/Mascot'
+import { Scratch } from '../../ui/Scratch'
 import { plural } from '../library/labels'
 import { CardDialog } from './CardList'
 import { FlipCard } from './FlipCard'
-
-const scopeOf = (id: string) => {
-  const at = id.indexOf(':')
-  const [kind, value] = [id.slice(0, at), id.slice(at + 1)]
-  return kind === 'file' ? { documentId: value } : kind === 'subject' ? { categoryId: value } : {}
-}
+import { homeOf, scopeOf } from './scope'
 
 /** Shows due cards first. Opened from one file or subject, it reviews all of those cards if none are due. */
 async function load(id: string) {
@@ -32,7 +28,7 @@ export function Review({ id }: { id: string }) {
   const [cheer, setCheer] = useState<{ text: string; good: boolean }>()
   const [editing, setEditing] = useState(false)
   const card = queue?.[0]
-  const back = id.startsWith('file:') ? `#/file/${id.slice(5)}` : id.startsWith('subject:') && id.length > 8 ? `#/library/${id.slice(8)}` : '#/cards'
+  const back = homeOf(id)
 
   useEffect(() => {
     void load(id).then(setQueue)
@@ -105,6 +101,7 @@ export function Review({ id }: { id: string }) {
           </span>
         </span>
         <span className="quiz-tools">
+          <Scratch />
           {canSpeak && (
             <button className="round" aria-label={open ? 'Read the answer aloud' : 'Read the question aloud'} onClick={() => speak(`${card.id}${open}`, [open ? card.back : card.front])}>
               <Icon name="sound" />

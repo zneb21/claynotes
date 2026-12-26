@@ -10,6 +10,7 @@ import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
 import { Confetti, Mascot, Piece } from '../../ui/Mascot'
 import { isMilestone, quizCheer, streakOf } from '../../core/cheer/cheer'
+import { Scratch } from '../../ui/Scratch'
 import { Choices } from './Choices'
 
 const clock = (ms: number) => {
@@ -250,6 +251,7 @@ export function QuizRun() {
         </button>
         {run.mode === 'practice' && <Streak run={run} />}
         {run.endsAt > 0 && <Timer endsAt={run.endsAt} out={out} />}
+        <Scratch />
       </div>
       <div className="ask">
         <div className="beads" role="img" aria-label={`Question ${run.at + 1} of ${run.questions.length}`}>
