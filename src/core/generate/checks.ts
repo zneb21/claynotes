@@ -48,9 +48,12 @@ export function checkQuestion(value: unknown, source: string): CheckFailure | nu
   return null
 }
 
-/** Accepts either a bare array or `{ "questions": [...] }`. Throws on invalid JSON. */
+/**
+ * Accepts either a bare array or `{ "questions": [...] }`. Throws on invalid JSON.
+ * Some models put a `<think>` block first, even an empty one with thinking turned off.
+ */
 export function parseQuestions(json: string): unknown[] {
-  const parsed: unknown = JSON.parse(json)
+  const parsed: unknown = JSON.parse(json.replace(/^\s*<think>[\s\S]*?<\/think>/, ''))
   if (Array.isArray(parsed)) return parsed
   const list = (parsed as { questions?: unknown } | null)?.questions
   return Array.isArray(list) ? list : []

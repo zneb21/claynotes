@@ -47,6 +47,9 @@ describe('parseQuestions', () => {
     expect(parseQuestions('[1]')).toEqual([1])
     expect(parseQuestions('{"questions":[1,2]}')).toEqual([1, 2])
   })
+  it('skips a leading think block', () => {
+    expect(parseQuestions('<think>\n\n</think>\n\n{"questions":[1]}')).toEqual([1])
+  })
   it('returns nothing for other shapes and throws on broken JSON', () => {
     expect(parseQuestions('null')).toEqual([])
     expect(() => parseQuestions('{"questions":[')).toThrow()

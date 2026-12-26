@@ -44,6 +44,8 @@ export interface LlmResult {
   passed: number
   failures: Record<string, number>
   samples: DraftQuestion[]
+  /** Start and end of the first reply that could not be read, to explain a failure. */
+  unreadable?: string
 }
 
 export async function runLlm(
@@ -65,6 +67,7 @@ export async function runLlm(
     const loadSeconds = (performance.now() - loadStart) / 1000
     const failures: Record<string, number> = {}
     const samples: DraftQuestion[] = []
+    let unreadable: string | undefined
     let tokens = 0
     let decodeSeconds = 0
     const start = performance.now()
@@ -86,11 +89,13 @@ export async function runLlm(
         tokens += usage.completion_tokens
         decodeSeconds += usage.completion_tokens / (usage.extra.decode_tokens_per_s || Infinity)
       }
+      const content = reply.choices[0]?.message.content ?? ''
       let drafts: unknown[] = []
       try {
-        drafts = parseQuestions(reply.choices[0]?.message.content ?? '')
+        drafts = parseQuestions(content)
       } catch {
-        // Counted below as missing questions.
+        // Its questions are counted below as missing.
+        unreadable ??= `${reply.choices[0]?.finish_reason}: ${content.slice(0, 300)} ... ${content.slice(-200)}`
       }
       for (let q = 0; q < PER_PASSAGE; q++) {
         const failure = q < drafts.length ? checkQuestion(drafts[q], passage) : 'missing'
@@ -107,6 +112,7 @@ export async function runLlm(
       passed: samples.length,
       failures,
       samples,
+      unreadable,
     }
   }
   try {
