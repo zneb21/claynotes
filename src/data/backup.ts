@@ -44,7 +44,7 @@ const schemas: Record<RecordTable, z.ZodType<{ id: string; updatedAt: number }>>
     difficulty: level,
     reported: num,
   }),
-  cards: z.object({ ...base, ...item, categoryId: text, front: text, back: text, due: num, memory: z.record(text, num) }),
+  cards: z.object({ ...base, ...item, categoryId: text, front: text, back: text, due: num, memory: z.record(text, z.union([num, text])) }),
   reviews: z.object({ ...base, cardId: text, rating: num }),
   attempts: z.object({ ...base, title: text, documentIds: z.array(text), mode: z.enum(['practice', 'exam']), total: num, correct: num, seconds: num }),
   answers: z.object({ ...base, attemptId: text, questionId: text, documentId: text, topic: text, given: text, correct: num, skipped: num, sure: num }),
@@ -83,7 +83,7 @@ export async function exportBackup({ originals, categoryId }: Options, onProgres
 /** The newest edit wins, but review progress always follows the latest review. */
 function mergeCard(mine: Card, theirs: Card): Card {
   const newest = theirs.updatedAt > mine.updatedAt ? theirs : mine
-  const reviewed = (theirs.memory.last_review ?? 0) > (mine.memory.last_review ?? 0) ? theirs : mine
+  const reviewed = Number(theirs.memory.lastReviewAt ?? 0) > Number(mine.memory.lastReviewAt ?? 0) ? theirs : mine
   return { ...newest, due: reviewed.due, memory: reviewed.memory }
 }
 

@@ -83,7 +83,7 @@ export type Card = Base & {
   source: Source
   due: number
   /** The scheduler's own memory of this card. */
-  memory: Record<string, number>
+  memory: Record<string, number | string>
 }
 
 /** Review history is only ever added to. */

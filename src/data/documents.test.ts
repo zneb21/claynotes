@@ -92,12 +92,12 @@ test('a backup restores everything on another device, and twice changes nothing'
 
 test('merging keeps newer edits here and never loses review progress to a study pack', async () => {
   const bio = await subject('Biology')
-  const mine = { ...card('', bio), id: 'c', front: 'old', due: 500, memory: { last_review: 9 } }
+  const mine = { ...card('', bio), id: 'c', front: 'old', due: 500, memory: { lastReviewAt: 9 } }
   await db.cards.add({ ...mine, front: 'new', memory: {}, due: 0, updatedAt: mine.updatedAt + 5 })
   const pack = await exportBackup({ originals: true, categoryId: bio })
   await db.cards.put(mine)
   await importBackup(pack)
-  expect(await db.cards.get('c')).toMatchObject({ front: 'new', due: 500, memory: { last_review: 9 } })
+  expect(await db.cards.get('c')).toMatchObject({ front: 'new', due: 500, memory: { lastReviewAt: 9 } })
 })
 
 test('a damaged or foreign backup changes nothing', async () => {
