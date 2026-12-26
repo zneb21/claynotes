@@ -51,6 +51,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Without this, a first visit that loses its connection cannot open screens it has not shown yet.
+        clientsClaim: true,
         // Fonts ship many alphabets. Only the Latin ones, which cover English and Filipino, are needed offline.
         globPatterns: ['**/*.{js,mjs,css,html,png,svg,webp}', '**/*-latin-*.woff2', 'pdf/**/*', 'ocr/**/*'],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,

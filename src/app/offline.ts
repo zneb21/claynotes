@@ -15,4 +15,12 @@ const reload = registerSW({
 export const applyUpdate = () => void reload(true)
 
 if (!navigator.serviceWorker) offline.set('failed')
-else void navigator.serviceWorker.ready.then(() => offline.set('ready'))
+else
+  void navigator.serviceWorker.ready.then(() => {
+    const done = () => offline.set('ready')
+    // On a first visit the saved copy takes over this page a moment after it is ready.
+    if (navigator.serviceWorker.controller) return done()
+    navigator.serviceWorker.addEventListener('controllerchange', done, { once: true })
+    // A forced reload skips the saved copy, so nothing would ever take over.
+    setTimeout(done, 5000)
+  })
