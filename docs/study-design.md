@@ -1,0 +1,30 @@
+# How screens present study material
+
+Layout follows what helps people remember. Checked 26 December 2026. Effect sizes come from different studies, so they show direction and are not a ranking.
+
+| Evidence | Rule for every screen |
+|---|---|
+| Practice testing and spaced practice were the two techniques rated most effective. Rereading and highlighting were rated low ([Dunlosky et al. 2013](https://doi.org/10.1177/1529100612453266), [plain summary](https://www.aft.org/ae/fall2013/dunlosky)) | Recall comes first. Notes open as questions with covered answers. Reading everything is one tap away |
+| Trying questions before reading helped people learn the material those questions covered, g = 0.54 ([meta-analysis](https://doi.org/10.3758/s13423-023-02353-8)) | Note headings are questions |
+| Practising until correct on 3 separate days beat getting 3 correct in one session, on a test one week later ([Dunlosky et al.](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-successive-relearning-dunlosky-greve-badali-wissman-rawson.pdf)) | Topic progress counts the different days it was recalled, up to 3. No streaks or points |
+| Feedback with an explanation had an effect of 0.49, the correct answer alone 0.32, right or wrong alone 0.05 ([Van der Kleij et al. 2015](https://doi.org/10.3102/0034654314564881)) | Every answer shows why, in place, with a link to its slide |
+| Confident mistakes are more likely to be fixed after feedback, but can return ([study](https://pubmed.ncbi.nlm.nih.gov/21989771/)) | Ask "sure" or "guessing" before showing the answer. Confident mistakes come back first |
+| Leaving out extra material, median d = 0.86. Pointing out what matters, 0.70. Keeping words next to the picture they describe, 0.82 ([Mayer](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf)) | No mascot or decoration while a question is open. Key terms are bold. Labels sit on the diagram, and notes sit beside their slide |
+| Vertical answers are the convention. A small study of picture answers found no gain in accuracy from other layouts ([Soto et al. 2024](https://doi.org/10.3389/feduc.2024.1442047)) | Answers are one vertical list in a steady order |
+| Mixing similar topics helped overall, g = 0.42, but the evidence is weak for reading passages and word lists ([Brunmair and Richter 2019](https://pubmed.ncbi.nlm.nih.gov/31556629/)) | Mix related topics inside a subject. Do not force it for vocabulary |
+| About 45 to 75 characters a line is the usual comfortable range ([review](https://journals.uc.edu/index.php/vl/article/view/5765)) | Reading text stays near 60 characters a line |
+
+## What each screen answers
+
+- **Today:** what should I do now, what is weakest, where are my files. In that order.
+- **Document:** can I recall this, and where does it come from.
+- **Quiz:** one question at a time and nothing else.
+- **Results:** score, what to improve, what to do next.
+
+Both themes share this layout. Only colour, type, shapes and artwork change.
+
+## Limits
+
+The Mayer figures and the 3-day finding were read in the linked papers. The other effect sizes come from abstracts and search summaries, not the full papers.
+
+Most of these studies used students and course material, not this app. We could not find independent reviews of Thea's layout, so nothing here claims to copy what works in Thea. The three-day target is a sensible default to adjust after real use.
