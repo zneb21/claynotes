@@ -94,6 +94,8 @@ Measured in Edge on a laptop with 1,000 extra cards and 2,000 answers (`node e2e
 | Flip a card | 0.1 s | 0.017 s | 0.066 s | 0.066 s |
 | Search 1,000 cards | 0.2 s | 0.007 s | 0.026 s | 0.026 s |
 
+The first visit saves the whole app for offline use. Saving eight files at a time instead of one took this from 64 seconds to between 6 and 28 seconds on the live site, over three tries.
+
 ## License
 
 [MIT](LICENSE). The clay icons are modelled from [Phosphor Icons](https://phosphoricons.com), also MIT.
