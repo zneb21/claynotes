@@ -20,6 +20,8 @@ import { Search } from '../features/search/Search'
 import { Settings } from '../features/settings/Settings'
 import { Tour } from '../features/tour/Tour'
 import { Today } from '../features/today/Today'
+import { welcome } from '../features/welcome/control'
+import { Welcome } from '../features/welcome/Welcome'
 import { adding } from './adding'
 import { applyUpdate, useUpdateReady } from './offline'
 import { screens, useRoute, type Screen } from './route'
@@ -51,6 +53,7 @@ export function App() {
   const { screen, id, part } = useRoute()
   const add = adding.use()
   const newer = useUpdateReady()
+  const greeting = welcome.use()
   const main = useRef<HTMLElement>(null)
   const opened = useRef(false)
 
@@ -61,7 +64,15 @@ export function App() {
       main.current?.focus({ preventScroll: true })
     }
     opened.current = true
-  }, [screen, id])
+  }, [screen, id, greeting])
+
+  if (greeting)
+    return (
+      <div className="app">
+        <div className="sprite" dangerouslySetInnerHTML={{ __html: sprite }} />
+        <Welcome />
+      </div>
+    )
 
   return (
     <div className="app" data-screen={id === 'run' || screen === 'match' || (screen === 'cards' && id) ? 'focus' : undefined}>
