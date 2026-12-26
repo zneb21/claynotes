@@ -15,7 +15,7 @@ Your answers set these rules:
 | Data stays on each device | Each iPad and the laptop has its own library, linked by a file you export and import |
 | Offline AI + optional paste-in | A free model runs on the device. A chatbot can help with hard material but is never required |
 | iPad Air M2 first | Design, AI model, speed and features are tuned for the M2 (8 GB memory). The A16 (6 GB) is only a tester: core studying should work there, but it never limits the M2 version |
-| xtool | Set up on this PC as an optional native track. The main app never depends on it |
+| No native version | The Home Screen web app does everything needed. A native track built with xtool was planned, then dropped |
 
 **What to expect:** small offline models write simpler and sometimes wrong questions. The plan handles this with automatic checks, a source link on every item, easy editing, and generation on the laptop for the best quality.
 
@@ -96,7 +96,7 @@ Everything goes through one `Generator` interface with three interchangeable eng
 | **iPad Air M2 (main)** | Qwen3.5 2B, the largest that looks realistic in Safari, else a 1B model | 2.2 GB |
 | iPad A16 (tester) | Gemma 3 1B or Llama 3.2 1B, else rules engine only | 0.7–0.9 GB |
 
-**If Safari limits the M2 too much:** the native xtool version moves up in priority, because it can use Apple's built-in offline AI, which supports the M2 with no model download. It needs a working install route (see xtool below). Until then, the laptop makes the heavy study packs.
+**If Safari limits the M2 too much:** use a smaller model or the rules engine on the iPad, and make the heavy study packs on the laptop.
 
 Safari can silently close a page that uses too much memory. The app records "model loading" beforehand, so if it restarts mid-load it switches to a smaller model or the rules engine instead of crash-looping.
 
@@ -119,7 +119,6 @@ src/features/    library, notes, quiz, flashcards, today, settings
 src/core/        ingest, generate, grade, schedule, categorize (no UI)
 src/data/        database, file storage, backup and study packs
 src/workers/     AI, transcription, OCR
-native/          optional xtool Swift app
 docs/            architecture, decisions, screenshots
 ```
 
@@ -181,9 +180,6 @@ Each phase ends with a check that must pass before the next.
 | **6. Smarter review** | Mistake notebook, weak-area drills, exam dates, search, confidence, read aloud, timer | Used for one real week of study on the M2 |
 | **7. Portfolio release** | README with screenshots and demo clip, sample subject, MIT license, accessibility pass | A stranger can try it from the link without help |
 | **8. Optimization (last step)** | Measure, fix the slowest things first, measure again, then tag v1.0. See "Speed" below | Speed targets are met on the M2, with before and after numbers in the README |
-| **X. xtool track** | Setup below, then an optional native wrapper that can use Apple's built-in AI on the M2 | Test app builds on this PC |
-
-Phase X can happen any time and never blocks the others.
 
 ## Speed
 
@@ -212,22 +208,6 @@ The A16 is timed for information only. It has no targets to meet.
 
 **About "10x faster":** without knowing what your friend changed, I can't confirm it or promise the same here. Repeat work can improve by that much or more through saved results, but first-time AI generation is limited by the M2 chip. If you can get their method (a tool name, link or screenshot), it gets tested in Phase 8 and kept only if the timings improve and quality holds.
 
-## xtool setup on this PC
-
-**Found:** Windows 11, virtualization enabled in firmware, 16 GB RAM, Node, pnpm, git and GitHub CLI ready. WSL is **not installed**, and C: has only **38 GB free** (there is no other drive).
-
-1. **You:** free up space. I suggest 60 GB or more free, since Linux, Swift and the unpacked Xcode are large.
-2. Install WSL with Ubuntu 24.04. **You** approve the admin prompt and restart.
-3. In Ubuntu: Swift 6.4, `usbmuxd`, `libimobiledevice-utils`. On Windows: `usbipd-win`, for USB access to the iPad.
-4. Install the stable xtool 1.26.0, not the 2.0 beta.
-5. **You:** sign in to Apple's site and download Xcode 27.1 (`Xcode.xip`).
-6. Install the iOS SDK from that file, then build a Hello app with `xtool dev build --ipa`.
-7. **You**, later and optional: run `xtool setup` and type your own Apple login.
-
-**Known problems (checked 26 December 2026):**
-- Free Apple ID login is failing for many WSL users ([#538](https://github.com/xtool-org/xtool/issues/538), [#560](https://github.com/xtool-org/xtool/issues/560)). Building should still work, but installing on the iPad may have to wait for a fix or a paid account. I won't use the unofficial login proxies suggested there.
-- Xcode extraction can hang at 72% on WSL ([#316](https://github.com/xtool-org/xtool/issues/316)).
-
 ## Git workflow (written into `CLAUDE.md`)
 
 - Never commit to `main`; use `feat/…`, `fix/…` or `chore/…` branches. The one exception is an empty first commit, because `main` has to exist before anything can branch from it.
@@ -243,7 +223,7 @@ Example for Phase 1: `chore/project-setup`, `feat/clay-design-system`, `feat/loc
 
 | Risk | Protection |
 |---|---|
-| The M2 can't run a good model in Safari | Phase 0 tests this first. The native version is the next option, and the rules engine and laptop-made packs always work |
+| The M2 can't run a good model in Safari | Phase 0 tests this first. A smaller model, the rules engine and laptop-made packs always work |
 | iPadOS clears app data | Request persistent storage, show backup age, remind weekly, and automatically back up before database upgrades |
 | Deleting the Home Screen app erases its data | Warning in Settings and onboarding, plus backups |
 | **Fixed URL** | Data is tied to the web address, so the repo name is final once you start real use |
@@ -264,4 +244,3 @@ Example for Phase 1: `chore/project-setup`, `feat/clay-design-system`, `feat/loc
 1. Create the project folder with `CLAUDE.md` and this plan in `docs/`.
 2. Create the **public** repo `zneb21/claynotes` and turn on GitHub Pages, which also gives the iPads a link to test.
 3. Build the Phase 0 test page on `chore/device-spike`. You open it on the M2 first, then the A16, and send me the results.
-4. Start the xtool setup once you've freed space and are ready to restart.
