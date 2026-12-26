@@ -6,6 +6,10 @@ A study app that turns your files into notes, quizzes and flashcards. Everything
 
 ![Today screen in the Otter pond theme](docs/images/otter-today.webp)
 
+The guided tour, from notes to a quiz to flashcards:
+
+![Moving pictures of the guided tour](docs/images/tour.webp)
+
 ## What it does
 
 - **Reads your files:** PDF, Word, PowerPoint, text, photos, scanned pages, audio and video.
@@ -31,6 +35,12 @@ How each study feature relates to research, including where the evidence is weak
 | ![A quiz answer in Otter pond](docs/images/otter-quiz.webp) | ![Today in Handmade](docs/images/handmade-today.webp) |
 
 They share one layout, so switching changes the look and nothing else. The same otter, modelled in 3D, is in both.
+
+Each has a dark version. Choose light or dark, or let it follow your device:
+
+| Otter pond at night | Handmade at night |
+|---|---|
+| ![Quiz setup in the dark Otter pond](docs/images/otter-dark.webp) | ![Progress in the dark Handmade](docs/images/handmade-dark.webp) |
 
 The guide lets you practise each step before using your own files:
 
@@ -92,6 +102,8 @@ pnpm dev
 ```
 
 Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e`
+
+The browser tests run in Chromium and in WebKit, the engine behind Safari, on every push.
 
 ## Speed
 

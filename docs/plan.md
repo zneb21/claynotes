@@ -56,7 +56,7 @@ Your answers set these rules:
 | **Should** | Exam dates | Spreads topics up to the exam, with calendar file export for reminders |
 | **Should** | Confidence rating | Highlights answers you were sure about but got wrong |
 | **Should** | Read aloud and focus timer | Uses the device's offline voices |
-| **Later** | Matching game, image occlusion, Pencil scratchpad, Anki export, topic map, dark mode | Useful, but not needed to prove the app. All but dark mode are built |
+| **Later** | Matching game, image occlusion, Pencil scratchpad, Anki export, topic map, dark mode | Useful, but not needed to prove the app. All are built |
 
 **Left out:** accounts, live sync, social features, leaderboards, and YouTube links (they need internet).
 
