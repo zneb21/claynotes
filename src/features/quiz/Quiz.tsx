@@ -127,7 +127,7 @@ export function Quiz() {
             <div className="pills even">
               {[5, 10, 20, 40].map((n) => (
                 <label key={n}>
-                  <input type="radio" name="count" checked={count === n} onChange={() => setCount(n)} />
+                  <input type="radio" name="count" value={n} checked={count === n} onChange={() => setCount(n)} />
                   {n}
                 </label>
               ))}

@@ -16,6 +16,7 @@ import { QuizRun } from '../features/quiz/QuizRun'
 import { Results } from '../features/quiz/Results'
 import { Search } from '../features/search/Search'
 import { Settings } from '../features/settings/Settings'
+import { Tour } from '../features/tour/Tour'
 import { Today } from '../features/today/Today'
 import { adding } from './adding'
 import { applyUpdate, useUpdateReady } from './offline'
@@ -101,6 +102,7 @@ export function App() {
       {add && <AddDialog to={add.to} close={() => adding.set(null)} />}
       <TimerPill />
       <Toast />
+      <Tour />
     </div>
   )
 }

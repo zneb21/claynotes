@@ -128,6 +128,16 @@ export async function getAttempt(id: string) {
   return { attempt, answers, questions }
 }
 
+/** Takes back practice scores that came only from these files. Quizzes that include anything else stay. */
+export async function forgetAttempts(documentIds: string[], since: number) {
+  const now = Date.now()
+  await db.attempts
+    .where('createdAt')
+    .aboveOrEqual(since)
+    .filter((a) => !a.deletedAt && a.documentIds.length > 0 && a.documentIds.every((id) => documentIds.includes(id)))
+    .modify({ deletedAt: now, updatedAt: now })
+}
+
 export const listAttempts = async () => alive(await db.attempts.toArray()).sort((a, b) => b.createdAt - a.createdAt)
 
 type Progress = Awaited<ReturnType<typeof getProgress>>

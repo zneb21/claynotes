@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { applyUpdate, useOffline, useUpdateReady } from '../../app/offline'
 import { autoSort } from '../../app/prefs'
 import { Head, Stage } from '../../ui/Stage'
+import { startTour } from '../tour/control'
 import { Ai } from './Ai'
 import { Backup } from './Backup'
 import { Listening } from './Listening'
@@ -31,8 +32,11 @@ export function Settings() {
   return (
     <section className="page">
       <Stage pose="peek" tone="sky" title="Settings" text="Make Claynotes yours, and keep your work safe.">
-        <a className="go" href="#/guide">
-          How to use Claynotes
+        <button className="go" onClick={startTour}>
+          Show me around
+        </button>
+        <a className="txt" href="#/guide">
+          Read the guide
         </a>
       </Stage>
       <div className="panel">

@@ -16,6 +16,7 @@ import { startTimer, useTimer } from '../../app/timer'
 import { countdown, studyToday } from '../library/Exams'
 import { plural } from '../library/labels'
 import { GridLoading, SubjectGrid } from '../library/SubjectGrid'
+import { startTour } from '../tour/control'
 import { TopicList } from '../progress/TopicList'
 
 const status: Record<Offline, [string, string]> = {
@@ -192,9 +193,9 @@ export function Today() {
                   </li>
                 ))}
               </ol>
-              <a className="txt" href="#/guide">
-                Show me how it works
-              </a>
+              <button className="go" onClick={startTour}>
+                Show me around
+              </button>
             </>
           ) : (
             <div className="nothing">
