@@ -30,6 +30,8 @@ async function picture(page: Page) {
 for (const [theme, width, height] of sizes)
   test(`match, picture cards, map and scratch paper work in ${theme} at ${width}`, async ({ page }) => {
     test.setTimeout(90_000)
+    // Without motion, so colours are measured once a screen has settled and not while it fades in.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.setViewportSize({ width, height })
     await page.addInitScript(([t, dark]) => {
       localStorage.setItem('claynotes-theme', t!)

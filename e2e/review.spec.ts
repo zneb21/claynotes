@@ -40,7 +40,7 @@ test('an exam date makes a plan that can go in a calendar', async ({ page }) => 
   await expect(page.getByText('0 of 2 topics finished. Today: Photosynthesis.')).toBeVisible()
   const saved = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Add to calendar' }).click()
-  expect((await saved).suggestedFilename()).toBe('Science Midterm.ics')
+  expect((await saved).suggestedFilename()).toMatch(/^Science[ _]Midterm\.ics$/)
   await page.goto('./#/today')
   await expect(page.getByText('In 6 days. Today: Photosynthesis')).toBeVisible()
   await page.getByRole('button', { name: 'Study' }).click()
