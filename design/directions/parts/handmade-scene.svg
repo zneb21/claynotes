@@ -1,0 +1,14 @@
+<svg viewBox="0 0 760 500" role="img" aria-label="Dab the clay mascot leaning on a tall stack of 24 flashcards, beside a clay plant and a calendar block">
+<ellipse cx="360" cy="466" rx="330" ry="24" fill="#2e2a3b" opacity=".1"/>
+<g filter="url(#clay)"><path d="M596 356c-8-60-60-70-84-120 60 6 90 44 92 96 4-70 34-116 96-136-4 66-44 104-88 128z" fill="#6fae83"/></g>
+<g filter="url(#clay)"><path d="M604 330c-30-70-20-130 14-176 32 52 34 116-2 176z" fill="#8cc79a"/></g>
+<g filter="url(#clay)"><path d="M528 340h160l-16 112q-4 18-24 18h-80q-20 0-24-18z" fill="#ca6180"/><path d="M516 324h184q12 0 12 14v14q0 12-12 12H516q-12 0-12-12v-14q0-14 12-14z" fill="#ca6180"/></g>
+<g><path filter="url(#clay)" d="M150 420l268 10q16 1 16 18v10q0 16-16 16H150q-16 0-16-16v-22q0-16 16-16z" fill="#ca6180"/>
+<path filter="url(#clay)" d="M166 372l262-8q16 0 16 16v20q0 16-16 17l-262 6q-16 0-16-16v-19q0-16 16-16z" fill="#fffef2"/>
+<path filter="url(#clay)" d="M148 324l264 6q16 1 16 16v20q0 16-16 16l-264-6q-16-1-16-16v-20q0-16 16-16z" fill="#9ed3dc"/>
+<path filter="url(#clay)" d="M170 276l262-8q16 0 16 16v22q0 16-16 16l-262 8q-16 0-16-16v-22q0-16 16-16z" fill="#fcb7c7"/>
+<path filter="url(#clay)" d="M152 230l264 4q16 0 16 16v20q0 16-16 16l-264-4q-16 0-16-16v-20q0-16 16-16z" fill="#fffef2"/></g>
+<g transform="rotate(-7 290 130)"><rect filter="url(#clay)" x="196" y="52" width="196" height="176" rx="34" fill="#f2d98c"/><text x="294" y="172" text-anchor="middle" font-family="Bagel Fat One" font-size="104" fill="#2e2a3b">24</text></g>
+<g><path filter="url(#clay)" d="M24 470c-14-60-10-150 52-168 66-18 108 40 106 98-1 34-6 54-12 70q-3 8-14 8H38q-11 0-14-8z" fill="#f59fb4"/><path filter="url(#clay)" d="M146 372c22-10 40-24 52-44 8-12 28-4 24 12-8 32-32 56-62 66z" fill="#f59fb4"/>
+<ellipse cx="80" cy="378" rx="7" ry="10" fill="#2e2a3b"/><ellipse cx="128" cy="376" rx="7" ry="10" fill="#2e2a3b"/><circle cx="83" cy="374" r="2.500" fill="#fff"/><circle cx="131" cy="372" r="2.500" fill="#fff"/><path d="M92 396q13 13 26 0" fill="none" stroke="#2e2a3b" stroke-width="5" stroke-linecap="round"/><ellipse cx="62" cy="398" rx="11" ry="7" fill="#ca6180" opacity=".5"/><ellipse cx="148" cy="396" rx="11" ry="7" fill="#ca6180" opacity=".5"/></g>
+<g transform="rotate(5 510 420)"><rect filter="url(#clay)" x="446" y="376" width="104" height="98" rx="22" fill="#fffef2"/><rect x="456" y="386" width="84" height="22" rx="10" fill="#ca6180"/><text x="498" y="444" text-anchor="middle" font-family="Bagel Fat One" font-size="38" fill="#2e2a3b">9</text><text x="498" y="463" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#2e2a3b">days</text></g></svg>
