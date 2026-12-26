@@ -2,7 +2,7 @@
 
 A study app that turns your files into notes, quizzes and flashcards. Everything runs on your own device, with no account, server or API key.
 
-**[Open the app](https://zneb21.github.io/claynotes/)** and press **Try a sample**.
+**[Open the app](https://zneb21.github.io/claynotes/)** and press **Try a sample**, or open **How to use Claynotes** in Settings for a short guide you can try as you read.
 
 ![Today screen in the Otter pond theme](docs/images/otter-today.webp)
 
@@ -27,7 +27,11 @@ How each study feature relates to research, including where the evidence is weak
 |---|---|---|
 | ![Paper and clay](docs/images/clay-today.webp) | ![Handmade](docs/images/handmade-today.webp) | ![A quiz answer in Otter pond](docs/images/otter-quiz.webp) |
 
-They share one layout, so switching changes the look and nothing else. Each has its own character, modelled in 3D.
+They share one layout, so switching changes the look and nothing else. The same otter, modelled in 3D, is in all of them.
+
+The guide lets you practise each step before using your own files:
+
+![A flashcard step in the guide](docs/images/clay-guide.webp)
 
 Progress shows your last scores and what to work on:
 

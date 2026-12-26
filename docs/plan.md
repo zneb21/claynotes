@@ -160,7 +160,9 @@ The design must be top tier: distinctive, polished and never bland or generic. T
 The app has two themes, switched from the main menu or Settings and remembered on the device:
 
 - **Handmade:** hand-shaped clay drawn in the browser, Bagel Fat One headings, bottom menu.
-- **Paper and clay:** scenes modelled and rendered in Blender (`design/clay/clay.py`), a tarsier mascot, dotted paper, side menu.
+- **Paper and clay:** scenes modelled and rendered in Blender (`design/clay/clay.py`), dotted paper, side menu.
+
+The otter is the only character, in every theme, and each theme shows it in its own scene. Icons inside the app are one white clay set (`src/ui/bits`) tinted with a single colour a theme. Only rewards are gold.
 
 Both use the same content and components, and only the look and layout change. Rendered clay ships as small WebP images inside the app, so it works offline and costs the iPad very little to draw. Preview: `design/directions/index.html`.
 
