@@ -7,3 +7,9 @@ export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' :
 export const unitName = (unit: Unit, n: number) => `${units[unit][0]!.toUpperCase()}${units[unit].slice(1)} ${n}`
 export const size = (bytes: number) => (bytes < 1e6 ? `${Math.max(1, Math.round(bytes / 1e3))} KB` : bytes < 1e9 ? `${Math.round(bytes / 1e6)} MB` : `${(bytes / 1e9).toFixed(1)} GB`)
 export const summary = (d: Doc) => `${kindNames[d.kind]} · ${d.partCount ? plural(d.partCount, units[d.unit]) : size(d.size)}`
+
+/** 75 seconds is 1:15. */
+export const clock = (seconds: number) => {
+  const [h, m, s] = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, Math.floor(seconds) % 60]
+  return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(s).padStart(2, '0')}`
+}

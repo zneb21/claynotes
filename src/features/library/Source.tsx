@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { db, type Doc } from '../../data/db'
 import { listParts } from '../../data/documents'
 import { Icon } from '../../ui/Icon'
-import { unitName } from './labels'
+import { clock, unitName } from './labels'
 
 type Pdf = Awaited<ReturnType<typeof import('../../core/ingest/pdf').openPdf>>
 
@@ -84,13 +84,50 @@ function Pictures({ file, n }: { file: Doc; n: number }) {
   return urls.map((u) => <img key={u} src={u} alt={`Picture from slide ${n}`} />)
 }
 
+/** The original file as a link the page can show. `undefined` while loading, empty when it was removed. */
+function useOriginal(id: string) {
+  const [url, setUrl] = useState<string>()
+  useEffect(() => {
+    let made = ''
+    let stop = false
+    void db.originals.get(id).then((original) => {
+      if (stop) return
+      made = original ? URL.createObjectURL(original.blob) : ''
+      setUrl(made)
+    })
+    return () => {
+      stop = true
+      if (made) URL.revokeObjectURL(made)
+    }
+  }, [id])
+  return url
+}
+
+function Player({ file, seconds }: { file: Doc; seconds: number }) {
+  const url = useOriginal(file.id)
+  const media = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    if (media.current) media.current.currentTime = seconds
+  }, [seconds, url])
+  if (url === undefined) return null
+  if (!url) return <p className="hint">The recording is not on this device, but its transcript is.</p>
+  const Media = file.kind === 'audio' ? 'audio' : 'video'
+  return <Media ref={media} src={url} controls playsInline preload="metadata" aria-label={`Recording of ${file.name}`} />
+}
+
+function Picture({ file }: { file: Doc }) {
+  const url = useOriginal(file.id)
+  return url ? <img src={url} alt={`${file.name}. Choose Text to read it.`} /> : null
+}
+
 /** The original, one page, slide or section at a time. */
 export function Source({ file, n, open }: { file: Doc; n: number; open: (n: number) => void }) {
   const parts = useLiveQuery(() => listParts(file.id), [file.id])
-  const [asText, setAsText] = useState(file.kind !== 'pdf')
+  const [asText, setAsText] = useState(file.kind !== 'pdf' && file.kind !== 'image')
   const [noPages, setNoPages] = useState(false)
   const part = parts?.[n - 1]
   const text = asText || noPages
+  const recording = file.kind === 'audio' || file.kind === 'video'
   return (
     <div className="panel source">
       <div className="pager">
@@ -98,17 +135,18 @@ export function Source({ file, n, open }: { file: Doc; n: number; open: (n: numb
           <Icon name="back" />
         </button>
         <span role="status">
-          {unitName(file.unit, n)} of {file.partCount}
+          {recording && part ? `${clock(part.seconds)}, part ${n}` : unitName(file.unit, n)} of {file.partCount}
         </span>
         <button className="round later" disabled={n >= file.partCount} aria-label="Next" onClick={() => open(n + 1)}>
           <Icon name="back" />
         </button>
-        {file.kind === 'pdf' && !noPages && (
+        {(file.kind === 'pdf' || file.kind === 'image') && !noPages && (
           <button className="txt" aria-pressed={asText} onClick={() => setAsText(!asText)}>
             {asText ? 'Show page' : 'Text'}
           </button>
         )}
       </div>
+      {recording && <Player file={file} seconds={part?.seconds ?? 0} />}
       {text ? (
         <article className="paper">
           {part?.title && <h2>{part.title}</h2>}
@@ -118,7 +156,7 @@ export function Source({ file, n, open }: { file: Doc; n: number; open: (n: numb
         </article>
       ) : (
         <div className="sheet-page">
-          <PdfPage file={file} n={n} failed={() => setNoPages(true)} />
+          {file.kind === 'image' ? <Picture file={file} /> : <PdfPage file={file} n={n} failed={() => setNoPages(true)} />}
         </div>
       )}
     </div>

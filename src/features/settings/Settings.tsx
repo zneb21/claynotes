@@ -4,6 +4,7 @@ import { autoSort } from '../../app/prefs'
 import { setTheme, themes, useTheme, type Theme } from '../../app/theme'
 import { Ai } from './Ai'
 import { Backup } from './Backup'
+import { Listening } from './Listening'
 import clay from '../../ui/art/theme-clay.webp'
 import handmade from '../../ui/art/theme-handmade.webp'
 
@@ -48,6 +49,7 @@ export function Settings() {
         </div>
       </div>
       <Ai />
+      <Listening />
       <Backup />
       <div className="panel">
         <h2>Sorting</h2>

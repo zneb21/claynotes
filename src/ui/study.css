@@ -104,3 +104,6 @@
 .app .steps li::before{content:counter(s);position:absolute;left:0;top:-3px;font:var(--head);font-size:24px;color:var(--rose)}
 .app .steps .field{margin:0;width:100%}.app .steps textarea{width:100%}
 @media(max-width:600px){.app .models li{flex-wrap:wrap}.app .models li>span:first-child{flex:1 1 100%}}
+.app .source :is(video,audio){display:block;width:100%;border-radius:14px;margin-bottom:12px}.app .source video{background:#1f1c29;aspect-ratio:16/9}
+.app .sheet-page img{display:block;width:100%;height:auto;border-radius:10px}
+.app .short{max-width:280px}
