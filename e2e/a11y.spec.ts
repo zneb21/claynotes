@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-for (const theme of ['clay', 'handmade', 'otter'])
+for (const theme of ['otter', 'handmade'])
   test(`every main screen passes the accessibility checks in the ${theme} theme`, async ({ page }) => {
     test.setTimeout(60_000)
     // Without motion, so colours are measured once a screen has settled and not while it fades in.

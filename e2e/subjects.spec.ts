@@ -82,3 +82,11 @@ test('switching theme is remembered and keeps subjects', async ({ page }) => {
   await page.goto('./#/library')
   await expect(page.getByRole('link', { name: 'Biology' })).toBeVisible()
 })
+
+test('Otter pond is the first theme, and replaces one that no longer exists', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('claynotes-theme', 'clay'))
+  await page.goto('./#/settings')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'otter')
+  await expect(page.getByRole('radio', { name: 'Otter pond' })).toBeChecked()
+  await expect(page.getByRole('radio', { name: 'Paper and clay' })).toHaveCount(0)
+})
