@@ -8,9 +8,19 @@ const update = store(false)
 export const useOffline = offline.use
 export const useUpdateReady = update.use
 
+let touched = false
+for (const kind of ['pointerdown', 'keydown'] as const) addEventListener(kind, () => (touched = true), { once: true, capture: true })
+
 const reload = registerSW({
   onRegisterError: () => offline.set('failed'),
-  onNeedRefresh: () => update.set(true),
+  // A new version opens by itself while nobody is using the app yet. Otherwise it asks, so work is never interrupted.
+  onNeedRefresh: () => (touched ? update.set(true) : void reload(true)),
+  onRegisteredSW: (_, saved) => {
+    // A Home Screen app can stay open for weeks, so it looks again each time you come back to it.
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && navigator.onLine) void saved?.update().catch(() => undefined)
+    })
+  },
 })
 export const applyUpdate = () => void reload(true)
 
