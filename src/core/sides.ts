@@ -14,6 +14,8 @@ const openings: [RegExp, string][] = [
 /** "What is the difference between..." asks for more than a meaning. */
 const asks = /^(?:the )?(?:\w+ )?(?:difference|role|purpose|function|reason|relationship|effect|result|name|use|importance)s?\b|\b(?:called|known as|happens?|used for)\b/i
 const upper = (s: string) => s[0]!.toUpperCase() + s.slice(1)
+/** "Retrieval failure means that a memory..." leaves a "That" the meaning does not need. */
+const meaningOf = (text: string) => text.replace(/^that (?=(?:an?|the) )(.)/i, (_, first: string) => first.toUpperCase())
 
 /** What the two sides of a card say: a term and its meaning whenever the card is about one. */
 export function sidesOf(card: Pick<Card, 'front' | 'back' | 'pictureId'>): Sides {
@@ -26,7 +28,7 @@ export function sidesOf(card: Pick<Card, 'front' | 'back' | 'pictureId'>): Sides
     const found = line.match(pattern)?.[1]
     if (!found) continue
     const term = found.replace(/^(?:the|an?) (?=\S)/i, '')
-    return asks.test(found) || words(term).length > 6 || !/^[\p{L}\p{N}]/u.test(term) ? asked : { term: true, front: upper(term), hint, back: card.back }
+    return asks.test(found) || words(term).length > 6 || !/^[\p{L}\p{N}]/u.test(term) ? asked : { term: true, front: upper(term), hint, back: hint ? card.back : meaningOf(card.back) }
   }
   return asked
 }
