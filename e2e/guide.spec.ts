@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
 
 test('the guide teaches each step by letting you try it, and saves nothing', async ({ page }) => {
-  await page.goto('./')
-  await page.getByRole('link', { name: 'Show me how it works' }).click()
+  await page.goto('./#/settings')
+  await page.getByRole('link', { name: 'Read the guide' }).click()
   await expect(page.getByRole('heading', { name: 'Add your files' })).toBeVisible()
   await page.getByRole('link', { name: 'Next: Subjects' }).click()
   await page.getByRole('button', { name: 'Music' }).click()
@@ -15,8 +15,8 @@ test('the guide teaches each step by letting you try it, and saves nothing', asy
   await expect(page.getByText('Correct!')).toBeVisible()
   await page.getByRole('link', { name: 'Next: Flashcards' }).click()
   await page.getByText('Tap the card to turn it').click()
-  await page.getByRole('button', { name: 'Good' }).click()
-  await expect(page.getByText('Comes back in a few days.')).toBeVisible()
+  await page.getByRole('button', { name: 'I knew it' }).click()
+  await expect(page.getByText('Comes back in a few days, then waits longer each time.')).toBeVisible()
   await page.getByRole('link', { name: 'Next: Mistakes' }).click()
   for (const day of ['Monday', 'Wednesday', 'Saturday']) await page.getByRole('button', { name: day }).click()
   await expect(page.getByText('Cleared!')).toBeVisible()
@@ -30,6 +30,6 @@ test('the guide teaches each step by letting you try it, and saves nothing', asy
 
 test('the guide opens from Settings', async ({ page }) => {
   await page.goto('./#/settings')
-  await page.getByRole('link', { name: 'How to use Claynotes' }).click()
+  await page.getByRole('link', { name: 'Read the guide' }).click()
   await expect(page.getByRole('heading', { name: 'Add your files' })).toBeVisible()
 })
