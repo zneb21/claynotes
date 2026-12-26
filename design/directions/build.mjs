@@ -13,7 +13,7 @@ const fonts = [
 ].join('\n')
 const page = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Claynotes design directions</title>
-<meta name="claude:search" content="The two themes of Claynotes, an offline iPad study app. Switch between Handmade and Paper and clay and see the Today, Document, Quiz and Results screens of each. Clay mockups with working quiz answers and sample biology content.">
+<meta name="description" content="The two themes of Claynotes, an offline iPad study app. Switch between Handmade and Paper and clay and see the Today, Document, Quiz and Results screens of each. Clay mockups with working quiz answers and sample biology content.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>${fonts}
 ${['base.css', 'layout.css', 'a.css', 'd.css'].map(p).join('\n')}</style></head><body>
