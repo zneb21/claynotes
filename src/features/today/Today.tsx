@@ -103,7 +103,7 @@ export function Today() {
               </>
             )}
           </div>
-          <HeroArt />
+          <HeroArt busy={due > 0} />
         </div>
         <div className="ink">
           <div className="ink-top">

@@ -1,7 +1,7 @@
 import type { Category } from '../data/db'
 import { poseUrl } from './Mascot'
 import { pieceUrl } from './pictures'
-import { useTheme, type Theme } from '../app/theme'
+import { useTheme } from '../app/theme'
 import clayCoins from './art/coins.webp'
 import clayComputer from './art/computer.webp'
 import clayPapers from './art/papers.webp'
@@ -37,10 +37,11 @@ export function SubjectArt({ subject: { picture, photo } }: { subject: Pick<Cate
   )
 }
 
-/** The same otter in a scene for each theme: at its desk, with a friend, or in the pond. */
-const heroes: Record<Theme, [string, number, number]> = { clay: ['otter-desk', 876, 860], handmade: ['otter-pair', 1176, 584], otter: ['otter-hero', 844, 756] }
+const scenes = { 'otter-hero': [876, 860], 'otter-pair': [1176, 584], 'otter-desk': [844, 756] } as const
 
-export function HeroArt() {
-  const [name, width, height] = heroes[useTheme()]
-  return <img className="art" src={poseUrl(name)} alt="" width={width} height={height} />
+/** The otter in its pond, or in Handmade: at its desk while there are cards to review, and with a friend otherwise. */
+export function HeroArt({ busy = false }: { busy?: boolean }) {
+  const name = useTheme() === 'otter' ? 'otter-hero' : busy ? 'otter-desk' : 'otter-pair'
+  const [width, height] = scenes[name]
+  return <img className={`art ${name}`} src={poseUrl(name)} alt="" width={width} height={height} />
 }

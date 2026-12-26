@@ -9,7 +9,7 @@
 [data-theme=handmade] nav .plus i{color:#fff}[data-theme=handmade] nav .plus i::before{background:var(--rose)}
 [data-theme=handmade] .hero{border-radius:44px 38px 48px 36px}
 [data-theme=handmade] :is(.hero,.stage,.banner,.subjects li>a,.scope,.ask){background:var(--c,#cfe8c6);box-shadow:var(--dome)}[data-theme=handmade] :is(.hero,.ask){--c:#fcb7c7}[data-theme=handmade] .hero{--c:#9ed3dc}
-[data-theme=handmade] .hero .art{width:55%;right:8px;bottom:14px}[data-theme=handmade] .go:not(.alt){--c:var(--rose)}
+[data-theme=handmade] .hero .art{width:55%;right:8px;bottom:14px}[data-theme=handmade] .hero .otter-desk{width:46%;right:18px}[data-theme=handmade] .hero:has(.otter-desk) .say{width:46%}[data-theme=handmade] .go:not(.alt){--c:var(--rose)}
 [data-theme=handmade] .ink{border-radius:38px 32px 40px 34px;box-shadow:inset -6px -10px 16px #0000004d,inset 5px 7px 11px #ffffff33,0 18px 26px -14px #2e2a3b80}
 [data-theme=handmade] :is(.subjects li>a,.scope){border-radius:28px 32px 26px 34px}[data-theme=handmade] :is(.stage,.banner){border-radius:42px 36px 46px 34px}[data-theme=handmade] .pic img{filter:drop-shadow(0 5px 4px #2e2a3b38)}[data-theme=handmade] .pic:is(.coins,.computer,.plant) img{scale:1.42}
 [data-theme=handmade] .pink{--c:#fcb7c7}[data-theme=handmade] .sky{--c:#9ed3dc}[data-theme=handmade] :is(.sand,.hero.sand){--c:#f7dc8d}[data-theme=handmade] .sage{--c:#c4e6b8}
@@ -25,3 +25,5 @@
 [data-theme=handmade] .beads i.on::before{inset:3px;background:#fffef2;box-shadow:inset -2px -4px 5px #9c3d5c59,inset 2px 2px 3px #fff,0 2px 4px #9c3d5c59}
 /* big soft shapes behind everything, so the page is never an empty sheet */
 [data-theme=handmade] body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(34vw 30vw at 102% -4%,#ffdce4 99%,#0000),radial-gradient(50vw 24vw at 74% 109%,#d2eef0 99.2%,#0000),radial-gradient(28vw 22vw at 6% 104%,#fff0b8 99%,#0000),radial-gradient(9vw 9vw at 46% 40%,#ecf8cf 98%,#0000)}
+@media(max-width:600px){[data-theme=handmade] .hero .otter-desk{width:min(76%,250px)}[data-theme=handmade] .hero:has(.otter-desk) .say{width:auto}}
+@media(max-width:900px) and (min-width:601px){[data-theme=handmade] .board .hero .say{width:41%}[data-theme=handmade] .board .hero .pair{flex-wrap:wrap}}
