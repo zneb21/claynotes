@@ -1,0 +1,128 @@
+import type { Draft } from '../core/generate/types'
+import { progressByTopic } from '../core/grade/progress'
+import { isCorrect } from '../core/grade/grade'
+import { dueCards, nextReview, type RatingValue } from '../core/schedule/schedule'
+import { db, fresh, type Answer, type Attempt, type Card, type Note, type Question, type Source } from './db'
+import { listDocuments } from './documents'
+
+const alive = <T extends { deletedAt: number }>(rows: T[]) => rows.filter((r) => !r.deletedAt)
+
+export const listNotes = async (documentId: string) => alive(await db.notes.where('documentId').equals(documentId).toArray()).sort((a, b) => a.order - b.order)
+export const listQuestions = async (documentIds: string[]) => alive(await db.questions.where('documentId').anyOf(documentIds).toArray())
+
+/**
+ * Saves what an engine wrote. Anything you edited stays, and so does the history of
+ * questions you answered and cards you reviewed. With `topics`, only those are replaced.
+ */
+export const saveDraft = (documentId: string, draft: Draft, source: Source, topics?: string[]) =>
+  db.transaction('rw', [db.documents, db.parts, db.notes, db.questions, db.cards, db.answers], async () => {
+    const doc = await db.documents.get(documentId)
+    if (!doc) return
+    const replace = (r: { source: Source; topic: string }) => r.source !== 'you' && (!topics || topics.includes(r.topic))
+    const answered = new Set((await db.answers.where('documentId').equals(documentId).toArray()).map((a) => a.questionId))
+    await db.notes.where('documentId').equals(documentId).filter(replace).delete()
+    const old = await db.questions.where('documentId').equals(documentId).filter(replace).toArray()
+    await db.questions.bulkDelete(old.filter((q) => !answered.has(q.id)).map((q) => q.id))
+    await db.questions.bulkUpdate(old.filter((q) => answered.has(q.id)).map((q) => ({ key: q.id, changes: { deletedAt: Date.now(), updatedAt: Date.now() } })))
+    await db.cards.where('documentId').equals(documentId).filter((c) => replace(c) && !c.memory.dueAt).delete()
+
+    const offset = topics ? Math.max(0, ...(await listNotes(documentId)).map((n) => n.order + 1)) : 0
+    await db.notes.bulkAdd(draft.notes.map((n) => ({ ...fresh(), documentId, source, ...n, order: n.order + offset })))
+    await db.questions.bulkAdd(draft.questions.map((q) => ({ ...fresh(), documentId, source, reported: 0, ...q })))
+    const kept = new Set((await db.cards.where('documentId').equals(documentId).toArray()).map((c) => c.front))
+    await db.cards.bulkAdd(
+      draft.notes
+        .filter((n) => n.level < 3 && !kept.has(n.question))
+        .map((n) => ({ ...fresh(), documentId, categoryId: doc.categoryId, topic: n.topic, front: n.question, back: n.answer, part: n.part, source, due: 0, memory: {} })),
+    )
+    if (!topics) {
+      await db.parts.where('documentId').equals(documentId).modify((p) => void (p.topic = draft.topics[p.n] ?? ''))
+      await db.documents.update(documentId, { overview: draft.overview, engine: source, updatedAt: Date.now() })
+    }
+  })
+
+type Editable = 'notes' | 'questions' | 'cards'
+
+/** An edited item becomes yours, so a new draft never replaces it. */
+export const editItem = <T extends Editable>(table: T, id: string, changes: Partial<T extends 'notes' ? Note : T extends 'questions' ? Question : Card>) =>
+  db.table(table).update(id, { ...changes, source: 'you', updatedAt: Date.now() })
+
+export async function deleteItem(table: Editable, id: string) {
+  const set = (deletedAt: number) => db.table(table).update(id, { deletedAt, updatedAt: Date.now() })
+  await set(Date.now())
+  return () => set(0)
+}
+
+export const reportQuestion = (id: string, reported: 0 | 1) => db.questions.update(id, { reported, updatedAt: Date.now() })
+
+export const addCard = (card: Pick<Card, 'front' | 'back' | 'documentId' | 'categoryId' | 'topic'>) =>
+  db.cards.add({ ...fresh(), ...card, part: 0, source: 'you', due: 0, memory: {} })
+
+/** Cards from files that still exist. A subject's own cards need no file. */
+export async function listCards(scope: { documentId?: string; categoryId?: string } = {}): Promise<Card[]> {
+  const cards = scope.documentId
+    ? await db.cards.where('documentId').equals(scope.documentId).toArray()
+    : scope.categoryId
+      ? await db.cards.where('categoryId').equals(scope.categoryId).toArray()
+      : await db.cards.toArray()
+  const files = new Set((await listDocuments()).map((d) => d.id))
+  const subjects = new Set(alive(await db.categories.toArray()).map((c) => c.id))
+  return alive(cards).filter((c) => (c.documentId ? files.has(c.documentId) : subjects.has(c.categoryId))).sort((a, b) => a.createdAt - b.createdAt || a.part - b.part)
+}
+
+export const listDue = async (scope?: { documentId?: string; categoryId?: string }) => dueCards(await listCards(scope), await db.reviews.toArray())
+
+export async function reviewCard(card: Card, rating: RatingValue) {
+  const next = await nextReview(card, rating)
+  await db.transaction('rw', db.cards, db.reviews, async () => {
+    await db.cards.update(card.id, { ...next, updatedAt: Date.now() })
+    await db.reviews.add({ ...fresh(), cardId: card.id, rating })
+  })
+  return { ...card, ...next }
+}
+
+export type Given = { question: Question; given: string; sure: boolean }
+
+/** Skipped questions count as wrong, and are marked so results can show them apart. */
+export async function saveAttempt(about: Pick<Attempt, 'title' | 'mode' | 'seconds'>, list: Given[]) {
+  const answers: Answer[] = []
+  const attempt: Attempt = { ...fresh(), ...about, documentIds: [...new Set(list.map((g) => g.question.documentId))], total: list.length, correct: 0 }
+  for (const { question: q, given, sure } of list) {
+    const correct = isCorrect(q, given) ? 1 : 0
+    attempt.correct += correct
+    answers.push({ ...fresh(), attemptId: attempt.id, questionId: q.id, documentId: q.documentId, topic: q.topic, given, correct, skipped: given.trim() ? 0 : 1, sure: sure ? 1 : 0 })
+  }
+  await db.transaction('rw', db.attempts, db.answers, async () => {
+    await db.attempts.add(attempt)
+    await db.answers.bulkAdd(answers)
+  })
+  return attempt.id
+}
+
+/** You know what you meant, so a typed answer can be counted as right afterwards. */
+export const countAsRight = (answerId: string) =>
+  db.transaction('rw', db.attempts, db.answers, async () => {
+    const answer = await db.answers.get(answerId)
+    const attempt = answer && (await db.attempts.get(answer.attemptId))
+    if (!answer || !attempt || answer.correct) return
+    const updatedAt = Date.now()
+    await db.answers.update(answerId, { correct: 1, updatedAt })
+    await db.attempts.update(attempt.id, { correct: attempt.correct + 1, updatedAt })
+  })
+
+export async function getAttempt(id: string) {
+  const attempt = await db.attempts.get(id)
+  if (!attempt) return null
+  const answers = await db.answers.where('attemptId').equals(id).toArray()
+  const questions = new Map((await db.questions.bulkGet(answers.map((a) => a.questionId))).flatMap((q) => (q ? [[q.id, q] as const] : [])))
+  return { attempt, answers, questions }
+}
+
+export const listAttempts = async () => alive(await db.attempts.toArray()).sort((a, b) => b.createdAt - a.createdAt)
+
+/** Progress on every topic that still exists. */
+export async function getProgress() {
+  const files = new Map((await listDocuments()).map((d) => [d.id, d]))
+  const answers = (await db.answers.toArray()).filter((a) => files.has(a.documentId))
+  return { files, answers, topics: progressByTopic(answers) }
+}

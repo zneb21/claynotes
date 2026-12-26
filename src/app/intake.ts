@@ -3,6 +3,7 @@ import { kindOf, ReadError } from '../core/ingest/types'
 import { listCategories } from '../data/categories'
 import { db, type Doc } from '../data/db'
 import { addDocument, clearOldDeleted, listDocuments, listParts, placeAutomatically, saveReading, updateDocument } from '../data/documents'
+import { saveDraft } from '../data/study'
 import { autoSort } from './prefs'
 import { store } from './store'
 
@@ -60,6 +61,12 @@ async function sort(doc: Doc) {
   await placeAutomatically(doc.id, match.id, match.suggestion)
 }
 
+/** Writes notes, questions and cards straight away, with no AI model. */
+async function prepare(id: string) {
+  const { writeWithRules } = await import('../core/generate/rules')
+  await saveDraft(id, writeWithRules(await listParts(id)), 'rules')
+}
+
 async function readOne(doc: Doc) {
   // Safari can close a page that runs out of memory. A file that did that twice is not tried a third time.
   const [lastId, tries] = (localStorage.getItem(READING) ?? '').split(' ')
@@ -78,6 +85,7 @@ async function readOne(doc: Doc) {
     if (!result.parts.some((p) => p.text.trim() || p.title.trim()))
       throw new ReadError(doc.kind === 'pdf' ? 'This PDF is made of pictures, so there is no text to read yet.' : 'There is no text in this file.')
     await saveReading(doc.id, result)
+    await prepare(doc.id)
     await sort(doc)
   } catch (e) {
     if (!(e instanceof ReadError)) console.error(e)
@@ -99,6 +107,7 @@ export async function runQueue() {
       if (!next) break
       await readOne(next)
     }
+    for (const d of await listDocuments()) if (d.status === 'ready' && !d.engine) await prepare(d.id)
   } finally {
     running = false
   }
