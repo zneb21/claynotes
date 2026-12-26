@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { applyUpdate, useOffline, useUpdateReady } from '../../app/offline'
 import { autoSort } from '../../app/prefs'
 import { setTheme, themes, useTheme, type Theme } from '../../app/theme'
+import { Head, Stage } from '../../ui/Stage'
 import { Ai } from './Ai'
 import { Backup } from './Backup'
 import { Listening } from './Listening'
@@ -34,11 +35,9 @@ export function Settings() {
 
   return (
     <section className="page">
-      <header className="top">
-        <h1>Settings</h1>
-      </header>
+      <Stage pose="peek" tone="sky" title="Settings" text="Make Claynotes yours, and keep your work safe." />
       <div className="panel">
-        <h2 id="theme">Theme</h2>
+        <Head icon="palette" title="Theme" id="theme" />
         <div className="themes" role="radiogroup" aria-labelledby="theme">
           {(Object.keys(themes) as Theme[]).map((t) => (
             <label key={t}>
@@ -49,11 +48,12 @@ export function Settings() {
           ))}
         </div>
       </div>
+      <div className="cols">
       <Ai />
       <Listening />
       <Backup />
       <div className="panel">
-        <h2>Sorting</h2>
+        <Head icon="backpack" title="Sorting" />
         <label className="switch">
           <input type="checkbox" role="switch" checked={sorting} onChange={(e) => autoSort.set(e.target.checked)} />
           Sort new files into subjects for me
@@ -61,7 +61,7 @@ export function Settings() {
         <p className="hint">A new subject is made when none fits. Files you place yourself always stay where you put them.</p>
       </div>
       <div className="panel">
-        <h2>Offline and storage</h2>
+        <Head icon="cloud" title="Offline and storage" />
         <dl className="facts">
           <dt>Without internet</dt>
           <dd>{offline === 'ready' ? 'Ready' : offline === 'saving' ? 'Saving the app…' : 'This browser could not save the app'}</dd>
@@ -86,11 +86,12 @@ export function Settings() {
         )}
       </div>
       <div className="panel">
-        <h2>Device test</h2>
+        <Head icon="heartbeat" title="Device test" />
         <p className="lead">Checks which offline AI this device can run.</p>
         <a className="txt" href="device-test.html">
           Open the device test
         </a>
+      </div>
       </div>
     </section>
   )

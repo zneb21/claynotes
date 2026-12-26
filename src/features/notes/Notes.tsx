@@ -7,7 +7,8 @@ import type { Doc, Note } from '../../data/db'
 import { listCards, listNotes } from '../../data/study'
 import { Marked } from '../../ui/Marked'
 import { CardList } from '../cards/CardList'
-import { plural, unitName } from '../library/labels'
+import { Piece } from '../../ui/Mascot'
+import { kindPieces, plural, unitName } from '../library/labels'
 import { ImproveDialog, WritingStatus } from './Improve'
 import { NoteDialog } from './NoteDialog'
 
@@ -59,6 +60,9 @@ export function Notes({ file, show }: { file: Doc; show: (n: number) => void }) 
   return (
     <article className="notes panel">
       <div className="note-head">
+        <span className={`kind ${file.kind}`} aria-hidden="true">
+          <Piece name={kindPieces[file.kind]} />
+        </span>
         <h1>{file.name}</h1>
         {!!notes?.length && (
           <button

@@ -1,10 +1,10 @@
-[data-theme=otter]{--page:#dcebea;--card:#fffaf0;--line:#e5dac4;--round:32px;--cover:#d3e8ea;--mark:#f7cdbf;--body:600 17px/1.45 'Nunito Variable',system-ui,sans-serif;--head:800 27px/1.05 'Grandstander Variable','Nunito Variable',sans-serif;--track:-.012em;--btn:750 20px/1 'Grandstander Variable','Nunito Variable',sans-serif;--big:clamp(46px,4.8vw,62px);
+[data-theme=otter]{--pill:#fbdfcd;--row:#fffdf7;--well:#e9dfca;--off:#c4b595;--under:#f3e6cb;--dash:#93b8ba;--glass:#fffaf066;--t1:#cfe6ea;--t2:#f9d5c7;--t3:#f5dfae;--t4:#d3e3c2;--t5:#dcd8ec;--soft-clay:inset -2px -4px 7px #7a5a3a2e,inset 2px 3px 5px #ffffffd9,0 6px 10px -5px #2f4d5273;--puff:inset -4px -9px 15px #8a683f29,inset 4px 7px 11px #fff,0 18px 26px -14px #2f4d527a,0 3px 7px -2px #2f4d5229;--dent:inset 2px 4px 8px #7a5a3a45,inset -2px -2px 4px #ffffffd9;--page:#dcebea;--card:#fffaf0;--line:#e5dac4;--round:32px;--cover:#d3e8ea;--mark:#f7cdbf;--body:600 17px/1.45 'Nunito Variable',system-ui,sans-serif;--head:800 27px/1.05 'Grandstander Variable','Nunito Variable',sans-serif;--track:-.012em;--btn:750 20px/1 'Grandstander Variable','Nunito Variable',sans-serif;--big:clamp(46px,4.8vw,62px);
 /* slow water: two rows of ripples */
 background:var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' fill='none' stroke='%23c3dfe0' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 34q14-11 28 0t28 0M132 92q14-11 28 0t28 0'/%3E%3C/svg%3E") 0 0/220px 120px}
 [data-theme=otter] .app{--ink:#35282b;--soft:#5f4f49;--rose:#963f2b}
 [data-theme=otter] b{font-weight:800}
 /* river stones, stretched like a nine-patch */
-:where([data-theme=otter]) :is(.go,.alt,.choice,.ask,.hero,.subjects li>a,.ink,.banner,nav){border:0 solid;border-image:url(./otter/slab.webp) 104 fill/42px/6px;border-radius:32px;box-shadow:0 3px 5px -1px #3a2a2626,0 14px 20px -10px #2f4d5259}
+:where([data-theme=otter]) :is(.go,.alt,.choice,.ask,.hero,.subjects li>a,.ink,.banner,.stage,.scope,nav){border:0 solid;border-image:url(./otter/slab.webp) 104 fill/42px/6px;border-radius:32px;box-shadow:0 3px 5px -1px #3a2a2626,0 14px 20px -10px #2f4d5259}
 [data-theme=otter] :is(.hero,.sky){border-image-source:url(./otter/slab-water.webp)}
 [data-theme=otter] :is(.ask,.pinkish,.pink){border-image-source:url(./otter/slab-shell.webp)}
 [data-theme=otter] .sage{border-image-source:url(./otter/slab-kelp.webp)}[data-theme=otter] .sand{border-image-source:url(./otter/slab-sand.webp)}
@@ -20,12 +20,14 @@ background:var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 [data-theme=otter] .plant img{scale:1.12}[data-theme=otter] .papers img{scale:1.08}
 /* the pond is wide, so it sits low and lets the water lead up to the words */
 [data-theme=otter] .hero .art{width:55%;right:6px;bottom:2px}[data-theme=otter] .hero .say{width:47%}[data-theme=otter] .empty .hero .art{width:50%;right:18px;bottom:26px}
+[data-theme=otter] .rate-1{border-image-source:url(./otter/slab-no.webp)}[data-theme=otter] .rate-2{border-image-source:url(./otter/slab-sand.webp)}[data-theme=otter] .rate-3{border-image-source:url(./otter/slab-yes.webp)}[data-theme=otter] .rate-4{border-image-source:url(./otter/slab-water.webp)}
 [data-theme=otter] .choice.yes{border-image-source:url(./otter/slab-yes.webp)}[data-theme=otter] .choice.no{border-image-source:url(./otter/slab-no.webp)}
 [data-theme=otter] .choice[aria-pressed=true]{outline:3.5px solid #963f2b;outline-offset:3px}
 [data-theme=otter] .days i.on{border:0;background:url(./otter/bead.webp) center/104%;filter:drop-shadow(0 2px 2px #3a2a263d)}
 [data-theme=otter] .beads i.on::before{inset:2px;border-radius:0;background:url(./otter/stone.webp) center/100% 100%;filter:drop-shadow(0 2px 2px #3a2a2640)}
-[data-theme=otter] .kind{border-radius:20px}
-[data-theme=otter] .results .hero .art{width:46%}
 @media(max-width:900px){[data-theme=otter] .hero .art{height:auto;width:55%}[data-theme=otter] .hero .say{width:43%}[data-theme=otter] :is(.empty,.results) .hero .art{height:auto;width:44%;right:12px}[data-theme=otter] :is(.empty,.results) .hero .say{width:50%}}
 @media(max-width:600px){[data-theme=otter] .app nav{border-image-source:none;border-radius:0;background:#f3e2c0;border-top:1.5px solid #dcc79c;box-shadow:none}
 [data-theme=otter] .hero .say,[data-theme=otter] :is(.empty,.results) .hero .say{width:auto}[data-theme=otter] .hero .art,[data-theme=otter] :is(.empty,.results) .hero .art{width:min(100%,300px);height:auto;margin:-34px auto 12px}}
+/* a deeper pool at the bottom and a sandy bank in the corner */
+[data-theme=otter] body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 20vw at 70% 108%,#b7d9dd 99.2%,#0000),radial-gradient(26vw 22vw at 103% -5%,#f0e1bf 99%,#0000),radial-gradient(24vw 17vw at 6% 104%,#cfe0bd 99%,#0000)}
+[data-theme=otter] .ask.sky{border-image-source:url(./otter/slab-water.webp)}[data-theme=otter] .beads i:is(.yes,.no)::before{inset:3px;border-radius:50%;background-image:none;box-shadow:inset -2px -3px 4px #3a2a2647,inset 2px 2px 3px #ffffffb3}

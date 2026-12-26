@@ -4,6 +4,7 @@ import { FIX_DAYS } from '../../core/grade/mistakes'
 import { listMistakes } from '../../data/study'
 import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
+import { Stage } from '../../ui/Stage'
 import { plural } from '../library/labels'
 
 export function Mistakes() {
@@ -11,7 +12,7 @@ export function Mistakes() {
   if (!list) return <section className="page" role="status" aria-label="Loading mistakes" />
   if (!list.length)
     return (
-      <Empty title="No mistakes to fix" text="Questions you miss are kept here until you get them right on three different days.">
+      <Empty pose="cheer" title="No mistakes to fix" text="Questions you miss are kept here until you get them right on three different days.">
         <a className="go" href="#/quiz">
           Take a quiz
         </a>
@@ -24,18 +25,19 @@ export function Mistakes() {
         <Icon name="back" />
         Today
       </a>
-      <header className="top">
-        <h1>Mistakes</h1>
+      <Stage
+        pose="oops"
+        tone="sand"
+        title="Mistakes"
+        text={ready.length ? `A question leaves this list after right answers on ${FIX_DAYS} different days.` : `You did all of today's. Come back tomorrow to keep working on ${plural(list.length, 'question')}.`}
+      >
         {ready.length > 0 && (
           <button className="go" onClick={() => startQuiz('Mistakes', ready.slice(0, 20).map((m) => m.question))}>
             Practise {Math.min(20, ready.length)}
           </button>
         )}
-      </header>
+      </Stage>
       <div className="panel">
-        <p className="hint">
-          {ready.length ? `A question leaves this list after right answers on ${FIX_DAYS} different days.` : `You did all of today's. Come back tomorrow to keep working on ${plural(list.length, 'question')}.`}
-        </p>
         <ul className="missed">
           {list.map((m) => (
             <li key={m.questionId}>

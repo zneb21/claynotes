@@ -12,9 +12,8 @@
 .app .actions .txt+.txt{margin-left:0}.app .actions .txt:has(+.txt){margin-right:0}
 .app .options{display:grid;justify-items:start;gap:4px;margin-top:16px}
 .app .round{width:48px;height:48px;flex:none;display:grid;place-content:center;border-radius:16px;color:var(--ink)}
-.app .round:disabled{opacity:.3;cursor:default}.app .round:not(:disabled):hover{background:var(--cover)}
+.app .round:disabled{opacity:.35;cursor:default}
 .app .later svg{rotate:180deg}
-.app .txt{min-width:44px}
 /* file lists */
 .app .tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 18px}.app .tools b{margin-right:auto}
 .app .files li{display:flex;align-items:center;gap:10px;min-height:76px;border-top:1.5px solid var(--line)}
@@ -30,7 +29,7 @@
 .app progress:indeterminate{background:linear-gradient(90deg,var(--line) 30%,var(--rose) 50%,var(--line) 70%) 0/300% 100%;animation:slide 1.6s linear infinite}
 .app progress:indeterminate::-webkit-progress-bar{background:none}
 @keyframes slide{from{background-position:100%}to{background-position:-50%}}
-.app .chip{min-height:44px;padding:0 18px;border-radius:22px;background:var(--cover);font-weight:700;flex:none}
+.app .chip{min-height:46px;padding:0 18px;border-radius:23px;box-shadow:var(--soft-clay);background:var(--cover);font-weight:700;flex:none}
 .app .pick{width:48px;height:48px;display:grid;place-content:center;cursor:pointer}
 .app .pick input,.app .switch input{accent-color:var(--rose);width:26px;height:26px;margin:0}
 .app .subjects a[data-over]{outline:4px solid var(--rose);outline-offset:3px}

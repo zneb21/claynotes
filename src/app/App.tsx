@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
 import sprite from '../ui/sprite.svg?raw'
-import { Icon, type IconName } from '../ui/Icon'
+import { Icon } from '../ui/Icon'
+import { Piece } from '../ui/Mascot'
 import { FilePage } from '../features/library/FilePage'
 import { AddDialog } from '../features/library/AddDialog'
 import { Library } from '../features/library/Library'
 import { SubjectPage } from '../features/library/SubjectPage'
 import { Mistakes } from '../features/mistakes/Mistakes'
 import { Progress } from '../features/progress/Progress'
+import { PickReview } from '../features/cards/PickReview'
 import { Review } from '../features/cards/Review'
 import { Quiz } from '../features/quiz/Quiz'
 import { QuizRun } from '../features/quiz/QuizRun'
@@ -15,6 +17,7 @@ import { Search } from '../features/search/Search'
 import { Settings } from '../features/settings/Settings'
 import { Today } from '../features/today/Today'
 import { adding } from './adding'
+import { applyUpdate, useUpdateReady } from './offline'
 import { screens, useRoute, type Screen } from './route'
 import { TimerPill } from './timer'
 import { Toast } from './toast'
@@ -32,12 +35,15 @@ const names: Record<Screen, string> = {
   mistakes: 'Mistakes',
 }
 
+const pieces: Record<(typeof screens)[number], string> = { today: 'house', library: 'books', quiz: 'puzzle-piece', progress: 'chart-bar', settings: 'gear' }
+
 /** Which sidebar item stays lit on a screen that is not in the sidebar. */
-const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'today', results: 'quiz', search: 'library', mistakes: 'today' }
+const parent: Partial<Record<Screen, Screen>> = { file: 'library', cards: 'library', results: 'quiz', search: 'library', mistakes: 'today' }
 
 export function App() {
   const { screen, id, part } = useRoute()
   const add = adding.use()
+  const newer = useUpdateReady()
   const main = useRef<HTMLElement>(null)
   const opened = useRef(false)
 
@@ -51,13 +57,13 @@ export function App() {
   }, [screen, id])
 
   return (
-    <div className="app" data-screen={id === 'run' || screen === 'cards' ? 'focus' : undefined}>
+    <div className="app" data-screen={id === 'run' || (screen === 'cards' && id) ? 'focus' : undefined}>
       <div className="sprite" dangerouslySetInnerHTML={{ __html: sprite }} />
       <nav aria-label="Main">
         {screens.map((s) => (
           <a key={s} href={`#/${s}`} aria-current={s === screen || s === parent[screen] ? 'page' : undefined}>
             <i>
-              <Icon name={s as IconName} />
+              <Piece name={pieces[s]} />
             </i>
             {names[s]}
           </a>
@@ -69,12 +75,20 @@ export function App() {
           Add
         </button>
       </nav>
+      {newer && (
+        <div className="newer" role="status">
+          <span>A new version of Claynotes is ready.</span>
+          <button className="txt" onClick={applyUpdate}>
+            Update now
+          </button>
+        </div>
+      )}
       <main ref={main} tabIndex={-1}>
         {screen === 'today' && <Today />}
         {screen === 'library' && (id ? <SubjectPage key={id} id={id} /> : <Library />)}
         {screen === 'file' && <FilePage key={`${id}/${part}`} id={id ?? ''} part={Number(part) || 1} asked={!!part} />}
         {screen === 'quiz' && (id === 'run' ? <QuizRun /> : <Quiz />)}
-        {screen === 'cards' && <Review key={id} id={id ?? 'due'} />}
+        {screen === 'cards' && (id ? <Review key={id} id={id} /> : <PickReview />)}
         {screen === 'results' && <Results id={id ?? ''} />}
         {screen === 'search' && <Search />}
         {screen === 'mistakes' && <Mistakes />}

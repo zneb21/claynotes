@@ -6,8 +6,7 @@
 .app .kick{font-weight:700;font-size:17px}
 .app .hint{color:var(--soft);font-size:15.5px;margin:5px 0 6px}
 .app .go{height:62px;padding:0 32px;color:#fff;font:var(--btn);display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap}
-.app .txt{font-weight:700;color:var(--rose);min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap}
-.app .panel{background:var(--card);border:1.5px solid var(--line);border-radius:var(--round);padding:22px 24px}
+.app .panel{background:var(--card);border-radius:var(--round);padding:24px 26px;box-shadow:var(--puff)}
 /* sidebar */
 .app nav{position:fixed;left:14px;top:max(14px,env(safe-area-inset-top));bottom:max(18px,env(safe-area-inset-bottom));width:92px;z-index:9;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;isolation:isolate}
 .app nav :is(a,button){width:84px;height:82px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:14px;font-weight:600}
@@ -36,7 +35,6 @@
 .app .pic{position:absolute;left:0;right:0;width:min(100% - 16px,132px);margin-inline:auto;top:-28px;height:132px;display:grid;place-items:center}
 .app .pic>*{width:100%;height:100%;object-fit:contain}
 .app main:focus-visible{outline:0;box-shadow:none}
-.app .hero>.drawn{display:contents}
 .app .lead{color:var(--soft);margin-top:8px;max-width:34em;text-wrap:pretty}
 .app .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .app .move{display:flex;justify-content:center;gap:6px;margin-top:8px}
@@ -46,10 +44,9 @@
 .app .ghost{height:186px;border-radius:var(--round);background:var(--line);opacity:.6;animation:ghost 1.4s ease-in-out infinite alternate}
 @keyframes ghost{to{opacity:.3}}
 /* simple pages */
-.app .page{padding-top:10px;display:grid;gap:var(--gap);align-content:start;max-width:1100px}
+.app .page{padding-top:10px;display:grid;gap:var(--gap);align-content:start;max-width:1480px}
 .app .top{display:flex;align-items:center;gap:14px;min-height:64px}
 .app .top h1{font-size:46px;margin-right:auto}
-.app .back{justify-self:start;min-height:48px;display:flex;align-items:center;gap:4px;font-weight:700;color:var(--rose);font-size:18px}
 .app .banner{position:relative;display:flex;align-items:center;gap:20px;min-height:170px;padding:22px 30px;margin-top:14px}
 .app .banner h1{font-size:44px;flex:1;overflow-wrap:anywhere}
 .app .page .subjects li>a,.app .page .subjects li:first-child>a{height:212px;padding:0 18px 18px}.app .page .subjects .pic{width:min(100% - 16px,170px);height:148px}
@@ -65,11 +62,10 @@
 .app .facts>*{min-height:48px;display:flex;align-items:center;gap:14px}
 .app .facts dt{color:var(--soft)}.app .facts dd{font-weight:700}
 .app .panel>.go{margin-top:14px}
-.app a.txt{display:inline-flex;align-items:center;margin-left:-4px}
 .app .themes input{position:absolute;opacity:0;pointer-events:none}
 .app .themes :focus-visible+img{outline:3px solid var(--ink);outline-offset:5px}
 /* dialogs and messages */
-.app dialog{border:0;padding:0;margin:auto;width:min(600px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:var(--card);color:var(--ink);border-radius:var(--round);box-shadow:0 24px 60px -12px #2e2a3b80;overflow:auto}
+.app dialog{border:0;padding:0;margin:auto;width:min(600px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:var(--card);color:var(--ink);border-radius:var(--round);box-shadow:var(--puff),0 24px 60px -12px #2e2a3b80;overflow:auto}
 .app dialog::backdrop{background:#2e2a3b8c}
 .app .sheet{padding:26px 28px 28px}
 .app .field{display:grid;gap:6px;font-weight:700;margin-top:18px}

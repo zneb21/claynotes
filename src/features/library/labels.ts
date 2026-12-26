@@ -1,6 +1,8 @@
 import type { Doc, Kind, Unit } from '../../data/db'
 
 export const kindNames: Record<Kind, string> = { pdf: 'PDF', docx: 'Word', pptx: 'Slides', text: 'Text', image: 'Image', audio: 'Audio', video: 'Video' }
+/** The clay piece that stands for each kind of file. */
+export const kindPieces: Record<Kind, string> = { pdf: 'newspaper', docx: 'notebook', pptx: 'chart-pie-slice', text: 'pencil', image: 'camera', audio: 'headphones', video: 'film-slate' }
 const units: Record<Unit, string> = { page: 'page', slide: 'slide', section: 'section', time: 'part' }
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`

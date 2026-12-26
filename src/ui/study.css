@@ -11,7 +11,6 @@
 .app .missed li{padding:14px 0;border-bottom:1.5px solid var(--line);display:grid;gap:4px;font-size:18px;line-height:1.35}
 .app .missed li:last-child{border:0}.app .missed s{color:var(--rose);margin-right:10px}.app .missed .none{text-decoration:none;font-weight:700}
 .app .missed-actions{display:flex;gap:18px}
-.app .ink .txt{color:#f3d58c}
 .app .scores{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,92px);gap:10px;margin-top:16px}
 .app .scores a{height:220px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:14px}
 .app .scores i{display:block;width:100%;max-width:54px;min-height:4px;flex:0 1 auto;background:#ca6180;border-radius:12px 12px 12px 5px}
@@ -21,7 +20,7 @@
 .app .file-top{display:flex;align-items:center;gap:14px}.app .file-top .back{margin-right:auto}
 .app .doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:var(--gap);align-items:start}
 .app .doc .source{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto}
-.app .narrow{display:none}
+.app .txt.narrow{display:none}
 .app .notes{padding:24px 32px 26px 42px}
 .app .note-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .app .notes h1{font-size:40px;overflow-wrap:anywhere}
@@ -71,10 +70,7 @@
 .app .feedback>div:not(.rates){flex:1}
 .app .feedback strong{display:block;font:var(--head);font-size:24px;line-height:1.15;letter-spacing:var(--track);margin-bottom:4px}
 .app .feedback p{font-size:17px;line-height:1.45;text-wrap:pretty}
-.app .feedback p .txt{min-height:0;height:44px;margin:-12px 0 -12px 2px;vertical-align:middle;display:inline-flex;align-items:center}
 .app .feedback .sure{font-weight:700;margin-right:6px}.app .feedback .wait{color:var(--soft);margin-right:auto}
-.app .face{width:88px;height:88px;flex:none;border-radius:var(--round);overflow:hidden;align-self:flex-start;margin-top:4px}
-.app .face img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;scale:1.25;translate:0 6%}
 .app .typed input{height:76px;font-size:24px;padding:0 24px}
 .app .typed [data-mark=yes]{background:#dff0d9;border-color:#4d7d4f}.app .typed [data-mark=no]{background:#fbe0e5;border-color:var(--rose)}
 .app .flash{min-height:300px;display:flex;flex-direction:column;justify-content:center}
@@ -82,11 +78,11 @@
 @keyframes rise{from{opacity:0;translate:0 10px}}
 .app .rates{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%}
 .app .rate{flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:88px;padding:8px}.app .rate span{font-size:15px;font-weight:600;color:var(--soft)}
-@media(max-width:1000px){.app .doc{grid-template-columns:1fr}.app .doc .source{position:static;max-height:none;display:none}.app .doc[data-showing] .source{display:block}.app .narrow{display:inline-flex;align-items:center}}
+@media(max-width:1000px){.app .doc{grid-template-columns:1fr}.app .doc .source{position:static;max-height:none;display:none}.app .doc[data-showing] .source{display:block}.app .txt.narrow{display:inline-flex}}
 @media(max-width:900px){.app .results{grid-template:"hero hero" auto "first subs" 1fr/minmax(0,1fr) minmax(0,1.2fr)}.app .results .art{width:auto}.app .quiz{justify-content:flex-start}}
 @media(max-width:600px){.app .results{display:flex}.app .notes{padding:18px 18px 20px}.app .notes h1{font-size:32px}.app .q{flex-direction:column;align-items:flex-start;gap:8px}
 .app .quiz{min-height:0}.app .ask{padding:20px 20px 24px}.app .quiz h1{font-size:26px}.app .quiz h1.longer{font-size:21px}.app .beads{gap:0}.app .beads i{width:24px;height:24px}.app .beads i::before{inset:7px}
-.app .feedback{flex-wrap:wrap}.app .feedback>div:not(.rates){flex:1 1 200px}.app .feedback .sure{flex:1 1 100%}.app .face{width:64px;height:64px}.app .rates{grid-template-columns:1fr 1fr}
+.app .feedback{flex-wrap:wrap}.app .feedback>div:not(.rates){flex:1 1 200px}.app .feedback .sure{flex:1 1 100%}.app .rates{grid-template-columns:1fr 1fr}
 .app .flash{min-height:220px}.app .scores{gap:6px}.app .scores a{height:170px;font-size:12px}}
 .app .remind{margin-top:22px}.app .remind .row{margin:0}
 /* offline AI and paste-in */

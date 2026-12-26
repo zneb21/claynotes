@@ -1,6 +1,6 @@
 import { useState, type DragEvent } from 'react'
 import { moveCategory } from '../../data/categories'
-import type { Category, Doc } from '../../data/db'
+import type { Card, Category, Doc } from '../../data/db'
 import { Icon } from '../../ui/Icon'
 import { SubjectArt } from '../../ui/Art'
 import { useSurface } from '../../ui/color'
@@ -9,7 +9,7 @@ import { DRAG_TYPE } from './FileList'
 import { plural } from './labels'
 import { moveTo } from './MoveDialog'
 
-function Tile({ subject, files }: { subject: Category; files: Doc[] }) {
+function Tile({ subject, files, due }: { subject: Category; files: Doc[]; due: number }) {
   const [over, setOver] = useState(false)
   const surface = useSurface(subject.color)
   const count = files.filter((f) => f.categoryId === subject.id).length
@@ -41,16 +41,17 @@ function Tile({ subject, files }: { subject: Category; files: Doc[] }) {
       <SubjectArt subject={subject} />
       <b>{subject.name}</b>
       <span>{count ? plural(count, 'file') : 'No files yet'}</span>
+      {due > 0 && <em>{due} due</em>}
     </a>
   )
 }
 
-export function SubjectGrid({ subjects, files, moving = false }: { subjects: Category[]; files: Doc[]; moving?: boolean }) {
+export function SubjectGrid({ subjects, files, due = [], moving = false, add }: { subjects: Category[]; files: Doc[]; due?: Card[]; moving?: boolean; add?: () => void }) {
   return (
     <ul className="subjects">
       {subjects.map((s, i) => (
         <li key={s.id}>
-          <Tile subject={s} files={files} />
+          <Tile subject={s} files={files} due={due.filter((c) => c.categoryId === s.id).length} />
           {moving && (
             <div className="move">
               <button disabled={i === 0} aria-label={`Move ${s.name} earlier`} onClick={() => void moveCategory(s.id, -1)}>
@@ -68,6 +69,14 @@ export function SubjectGrid({ subjects, files, moving = false }: { subjects: Cat
           )}
         </li>
       ))}
+      {add && !moving && (
+        <li>
+          <button className="add-tile" onClick={add}>
+            <Icon name="add" />
+            <b>New subject</b>
+          </button>
+        </li>
+      )}
     </ul>
   )
 }

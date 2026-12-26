@@ -2,6 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { search, type Entry, type Hit } from '../../core/search/search'
 import { readEntries } from '../../data/search'
 import { store } from '../../app/store'
+import { Stage } from '../../ui/Stage'
 import { Icon } from '../../ui/Icon'
 import { Marked } from '../../ui/Marked'
 
@@ -23,6 +24,7 @@ export function Search() {
         <Icon name="back" />
         Library
       </a>
+      <Stage pose="peek" tone="sky" title="Search" text="Notes, flashcards and the original text of every file." />
       <label className="search">
         <Icon name="search" />
         <input type="search" autoFocus aria-label="Search everything" placeholder="Search notes, cards and files" value={query} onChange={(e) => last.set(e.target.value)} />

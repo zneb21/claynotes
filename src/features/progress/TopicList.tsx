@@ -16,6 +16,9 @@ export const TopicList = ({ topics }: { topics: TopicProgress[] }) => (
           <span>
             <b>{t.topic}</b>
             {t.recentCorrect} of your last {t.recentTotal} right
+            <span className={`meter ${t.state}`} aria-hidden="true">
+              <i style={{ width: `${Math.max(4, t.mastery * 100)}%` }} />
+            </span>
           </span>
           <Days n={t.days} />
         </a>

@@ -1,7 +1,7 @@
-[data-theme=clay]{--page:#f5f3eb;--card:#fcfaf4;--line:#dfdccf;--round:26px 26px 26px 12px;--cover:#d9e8e8;--mark:#f0c5cc;--body:500 17px/1.45 'DM Sans Variable',system-ui,sans-serif;--head:800 27px/1.05 'Gabarito Variable','DM Sans Variable',sans-serif;--track:-.018em;--btn:700 20px/1 'Gabarito Variable','DM Sans Variable',sans-serif;--big:clamp(48px,5vw,64px);background:var(--page) radial-gradient(#d9d5c6 1.1px,#0000 1.5px) 0 0/25px 25px}
+[data-theme=clay]{--pill:#f6dde2;--row:#fffdf8;--well:#ece7da;--off:#cfc9ba;--under:#f0ebdd;--dash:#c9c1ab;--glass:#fffdf880;--t1:#d6e9ec;--t2:#f6d6dc;--t3:#f3e3b8;--t4:#dde6cd;--t5:#e2daf0;--soft-clay:inset -2px -4px 7px #6b5b3a2b,inset 2px 3px 5px #ffffffd9,0 5px 9px -4px #4b43314d;--puff:inset -4px -8px 14px #6b5b3a26,inset 4px 6px 11px #fff,0 16px 26px -14px #4b433166,0 3px 7px -2px #4b433126;--dent:inset 2px 4px 8px #6b5b3a40,inset -2px -2px 4px #ffffffd9;--page:#f5f3eb;--card:#fcfaf4;--line:#dfdccf;--round:26px 26px 26px 12px;--cover:#d9e8e8;--mark:#f0c5cc;--body:500 17px/1.45 'DM Sans Variable',system-ui,sans-serif;--head:800 27px/1.05 'Gabarito Variable','DM Sans Variable',sans-serif;--track:-.018em;--btn:700 20px/1 'Gabarito Variable','DM Sans Variable',sans-serif;--big:clamp(48px,5vw,64px);background:var(--page) radial-gradient(#d9d5c6 1.1px,#0000 1.5px) 0 0/25px 25px}
 [data-theme=clay] .dyed{background:var(--c);border-image-source:var(--slab,none)}
 /* rendered clay, stretched like a nine-patch */
-:where([data-theme=clay]) :is(.go,.alt,.choice,.ask,.hero,.subjects li>a,.ink,.banner,nav){border:0 solid;border-image:url(./art/slab.webp) 112 fill/46px/6.6px;border-radius:26px 26px 26px 12px;box-shadow:0 3px 5px -1px #4b43312b,0 12px 18px -9px #4b433145}
+:where([data-theme=clay]) :is(.go,.alt,.choice,.ask,.hero,.subjects li>a,.ink,.banner,.stage,.scope,nav){border:0 solid;border-image:url(./art/slab.webp) 112 fill/46px/6.6px;border-radius:26px 26px 26px 12px;box-shadow:0 3px 5px -1px #4b43312b,0 12px 18px -9px #4b433145}
 [data-theme=clay] .hero,[data-theme=clay] .sky{border-image-source:url(./art/slab-sky.webp)}
 [data-theme=clay] .ask,[data-theme=clay] .pinkish,[data-theme=clay] .pink{border-image-source:url(./art/slab-pink.webp)}
 [data-theme=clay] .sage{border-image-source:url(./art/slab-sage.webp)}[data-theme=clay] .sand{border-image-source:url(./art/slab-sand.webp)}
@@ -11,6 +11,7 @@
 [data-theme=clay] .alt{background:#fbf7ea;border-image-source:url(./art/slab.webp);color:var(--ink)}
 [data-theme=clay] :is(.go,.subjects li>a){transition:translate .14s,scale .14s,box-shadow .14s}
 [data-theme=clay] :is(.go,.subjects li>a):active{translate:0 3px;scale:.985 .97;box-shadow:0 1px 2px #4b433159}
+[data-theme=clay] .scope{border-width:0}[data-theme=clay] .rate-1{border-image-source:url(./art/slab-no.webp)}[data-theme=clay] .rate-2{border-image-source:url(./art/slab-sand.webp)}[data-theme=clay] .rate-3{border-image-source:url(./art/slab-yes.webp)}[data-theme=clay] .rate-4{border-image-source:url(./art/slab-sky.webp)}
 [data-theme=clay] .art{filter:drop-shadow(0 10px 8px #33313f33)}[data-theme=clay] .pic img{scale:1.45;filter:drop-shadow(0 5px 4px #33313f38)}
 [data-theme=clay] nav i::before{background:url(./art/knob.webp) center/100% 100%;filter:drop-shadow(0 3px 3px #4b43313d)}
 @media(max-width:600px){[data-theme=clay] .app nav{border-image-source:none;border-radius:0;background:var(--card);border-top:1.5px solid var(--line);box-shadow:none}}
@@ -20,5 +21,6 @@
 [data-theme=clay] .choice[aria-pressed=true]{outline:3.5px solid var(--rose);outline-offset:3px}
 [data-theme=clay] .days i.on{border:0;background:url(./art/bead.webp) center/110%;filter:drop-shadow(0 2px 2px #4b43313d)}
 [data-theme=clay] .beads i.on::before{inset:2px;border-radius:0;background:url(./art/knob-w.webp) center/100% 100%;filter:drop-shadow(0 2px 2px #7a2c4540)}
-[data-theme=clay] .notes{background:linear-gradient(90deg,#0000 21px,#e6c3c8 21px 22.5px,#0000 22.5px) var(--card)}
-@media(max-width:600px){[data-theme=clay] .notes{background:var(--card)}}
+/* cut paper shapes lie under everything */
+[data-theme=clay] body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(38vw 30vw at 103% -6%,#f3dfe1 99%,#0000),radial-gradient(44vw 26vw at 78% 108%,#dcebea 99.2%,#0000),radial-gradient(26vw 24vw at 4% 103%,#efe5c4 99%,#0000),radial-gradient(#d9d5c6 1.1px,#0000 1.5px) 0 0/25px 25px}
+[data-theme=clay] .ask.sky{border-image-source:url(./art/slab-sky.webp)}[data-theme=clay] .beads i:is(.yes,.no)::before{inset:3px;border-radius:50%;background-image:none;box-shadow:inset -2px -3px 4px #2e2a3b47,inset 2px 2px 3px #ffffffb3}

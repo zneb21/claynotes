@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { startIntake } from '../../app/intake'
 import { lastBackup } from '../../app/prefs'
 import { saveFile } from '../../app/saveFile'
+import { Head } from '../../ui/Stage'
 import { Icon } from '../../ui/Icon'
 import { plural } from '../library/labels'
 
@@ -40,7 +41,7 @@ export function Backup() {
 
   return (
     <div className="panel">
-      <h2>Backup</h2>
+      <Head icon="key" title="Backup" />
       <p className="lead">
         A backup is one file with your subjects, files and scores. Save it somewhere else, or open it on another device to bring everything over.
       </p>

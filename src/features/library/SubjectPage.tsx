@@ -9,6 +9,7 @@ import { useSurface } from '../../ui/color'
 import { SubjectArt } from '../../ui/Art'
 import { Empty } from '../../ui/Empty'
 import { Icon } from '../../ui/Icon'
+import { Head } from '../../ui/Stage'
 import { CardList } from '../cards/CardList'
 import { quizScope } from '../../app/quizStart'
 import { addTo } from './addTo'
@@ -41,11 +42,31 @@ export function SubjectPage({ id }: { id: string }) {
         Library
       </a>
       <header className={`banner ${surface.className}`} style={surface.style}>
-        <h1>{subject.name}</h1>
+        <div>
+          <h1>{subject.name}</h1>
+          <div className="row">
+            {!!files?.length && (
+              <button
+                className="go"
+                onClick={() => {
+                  quizScope.set(`subject:${id}`)
+                  go('quiz')
+                }}
+              >
+                Quiz me on {subject.name}
+              </button>
+            )}
+            {!!cards?.length && (
+              <a className="go alt" href={`#/cards/subject:${id}`}>
+                Review cards
+              </a>
+            )}
+            <button className="txt" onClick={() => setEditing(true)}>
+              Edit
+            </button>
+          </div>
+        </div>
         <SubjectArt subject={subject} />
-        <button className="go alt" onClick={() => setEditing(true)}>
-          Edit
-        </button>
       </header>
       <SubjectFacts subject={subject} />
       <div
@@ -64,7 +85,7 @@ export function SubjectPage({ id }: { id: string }) {
         }}
       >
         <div className="panel-top">
-          <h2>Files</h2>
+          <Head icon="books" title="Files" />
           <button className="go" onClick={() => input.current?.click()}>
             Add files
           </button>
@@ -84,22 +105,9 @@ export function SubjectPage({ id }: { id: string }) {
         {files?.length === 0 && <p className="lead">No files yet. Anything you add here stays in {subject.name}.</p>}
         {!!files?.length && <FileList files={files} />}
       </div>
-      {!!files?.length && (
-        <div className="row">
-          <button
-            className="go"
-            onClick={() => {
-              quizScope.set(`subject:${id}`)
-              go('quiz')
-            }}
-          >
-            Quiz me on {subject.name}
-          </button>
-        </div>
-      )}
       <Exams subjectId={id} />
       <div className="panel">
-        <h2>Flashcards</h2>
+        <Head icon="star" title="Flashcards" />
         <CardList cards={cards} categoryId={id} study={`cards/subject:${id}`} />
       </div>
       {editing && <SubjectDialog subject={subject} close={() => setEditing(false)} deleted={() => go('library')} />}

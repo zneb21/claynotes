@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { canRunModels, models, recommended, type Model } from '../../ai/models'
 import { aiAuto, aiModel } from '../../app/prefs'
 import { aiProblem, writing } from '../../app/writer'
+import { Head } from '../../ui/Stage'
 import { Icon } from '../../ui/Icon'
 
 const size = (bytes: number) => `${(bytes / 1e9).toFixed(1)} GB`
@@ -74,7 +75,7 @@ export function Ai() {
 
   return (
     <div className="panel" id="ai">
-      <h2>Offline AI</h2>
+      <Head icon="robot" title="Offline AI" />
       <p className="lead">
         Claynotes already writes notes and quizzes without AI. A model writes clearer ones. Download it once and it works with no internet, and your files never leave this device.
       </p>

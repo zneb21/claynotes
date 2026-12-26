@@ -6,7 +6,8 @@ import type { Doc } from '../../data/db'
 import { moveDocuments } from '../../data/documents'
 import { Icon } from '../../ui/Icon'
 import { FileDialog, removeFiles } from './FileDialog'
-import { kindNames, plural, summary } from './labels'
+import { Piece } from '../../ui/Mascot'
+import { kindPieces, plural, summary } from './labels'
 import { MoveDialog } from './MoveDialog'
 
 export const DRAG_TYPE = 'application/x-claynotes-files'
@@ -100,7 +101,7 @@ export function FileList({ files }: { files: Doc[] }) {
             )}
             <a href={`#/file/${f.id}`} draggable={false}>
               <i className={`kind ${f.kind}`} aria-hidden="true">
-                {kindNames[f.kind]}
+                <Piece name={kindPieces[f.kind]} />
               </i>
               <span className="what">
                 <b>{f.name}</b>

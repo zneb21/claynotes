@@ -10,6 +10,7 @@ import type { Exam } from '../../data/db'
 import { deleteExam, listExamPlans, saveExam, type ExamPlan } from '../../data/exams'
 import { getProgress, listQuestions } from '../../data/study'
 import { Dialog } from '../../ui/Dialog'
+import { Head } from '../../ui/Stage'
 import { plural } from './labels'
 
 const longDay = (date: string) => new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
@@ -73,7 +74,7 @@ export function Exams({ subjectId }: { subjectId: string }) {
   return (
     <div className="panel">
       <div className="panel-top">
-        <h2>Exams</h2>
+        <Head icon="graduation-cap" title="Exams" />
         <button className="txt" onClick={() => setEditing('new')}>
           Add an exam
         </button>

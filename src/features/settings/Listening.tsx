@@ -3,6 +3,7 @@ import { downloadListener, hasListener, removeListener } from '../../ai/listener
 import { canRunModels, WHISPER_BYTES } from '../../ai/models'
 import { retryRecordings } from '../../app/intake'
 import { speechLanguage } from '../../app/prefs'
+import { Head } from '../../ui/Stage'
 import { Icon } from '../../ui/Icon'
 
 const languages = { en: 'English', tl: 'Filipino', es: 'Spanish', zh: 'Chinese', ja: 'Japanese', ko: 'Korean' }
@@ -38,7 +39,7 @@ export function Listening() {
 
   return (
     <div className="panel">
-      <h2>Recordings</h2>
+      <Head icon="microphone" title="Recordings" />
       <p className="lead">Turns lectures on audio or video into text you can search and study. It works offline after one download.</p>
       {able === false ? (
         <p className="hint">This browser cannot run the listening model.</p>
