@@ -120,7 +120,13 @@ function ask(f: Fact, main: string): { question: string; answer: string } {
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const mentions = (text: string, term: string) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(term)}(?![\\p{L}\\p{N}])`, 'iu').test(text)
+/** Kept while one file is written, because every sentence is compared with every term. */
+const patterns = new Map<string, RegExp>()
+function mentions(text: string, term: string) {
+  let pattern = patterns.get(term)
+  if (!pattern) patterns.set(term, (pattern = new RegExp(`(?<![\\p{L}\\p{N}])${escape(term)}(?![\\p{L}\\p{N}])`, 'iu')))
+  return pattern.test(text)
+}
 const blankOut = (text: string, term: string) => text.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escape(term)}(?![\\p{L}\\p{N}])`, 'giu'), '_____')
 
 function readFacts(topics: Topic[]): Fact[] {
@@ -166,8 +172,14 @@ function findTerms(facts: Fact[]): { terms: string[]; named: number } {
   return { terms: [...first, ...nouns.filter(fresh)], named: first.length }
 }
 
+const folded = new Map<string, string>()
+function fold(term: string) {
+  let key = folded.get(term)
+  if (key === undefined) folded.set(term, (key = words(term).map(stem).join(' ')))
+  return key
+}
 const alike = (a: string, b: string) => {
-  const [x, y] = [a, b].map((s) => words(s).map(stem).join(' ')) as [string, string]
+  const [x, y] = [fold(a), fold(b)]
   return x.includes(y) || y.includes(x)
 }
 
@@ -176,13 +188,16 @@ function pickWrong(answer: string, context: string, terms: string[], named: numb
   const out: string[] = []
   const options = shuffle(terms, random).filter((t) => !alike(t, answer) && !mentions(context, t))
   const size = words(answer).length
-  const rank = (t: string) => (terms.indexOf(t) < named ? 0 : 1.5) + Math.abs(words(t).length - size) + (plural(t) === plural(answer) ? 0 : 1)
-  options.sort((a, b) => rank(a) - rank(b))
-  for (const t of options) if (out.length < 3 && !out.some((o) => alike(o, t))) out.push(lower(t))
+  const many = plural(answer)
+  const first = new Set(terms.slice(0, named))
+  const ranked = options.map((t) => ({ t, rank: (first.has(t) ? 0 : 1.5) + Math.abs(words(t).length - size) + (plural(t) === many ? 0 : 1) })).sort((a, b) => a.rank - b.rank)
+  for (const { t } of ranked) if (out.length < 3 && !out.some((o) => alike(o, t))) out.push(lower(t))
   return out
 }
 
 export function writeWithRules(parts: SourcePart[]): Draft {
+  patterns.clear()
+  folded.clear()
   const topics = findTopics(parts)
   const facts = readFacts(topics)
   const { terms, named } = findTerms(facts)

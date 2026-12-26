@@ -19,6 +19,13 @@ export function normalize(text: string): string {
     .trim()
 }
 
+/** The same file is checked again for every question, so its folded text is kept until another one comes. */
+let last = { source: '', folded: '' }
+function foldedSource(source: string) {
+  if (source !== last.source) last = { source, folded: ` ${normalize(source)} ` }
+  return last.folded
+}
+
 function isDraft(value: unknown): value is DraftQuestion {
   if (typeof value !== 'object' || value === null) return false
   const v = value as Record<string, unknown>
@@ -42,7 +49,7 @@ export function checkQuestion(value: unknown, source: string): CheckFailure | nu
   const quote = normalize(value.quote)
   if (!value.question.trim() || !quote || choices.some((c) => !c)) return 'empty-text'
   if (new Set(choices).size !== choices.length) return 'duplicate-choices'
-  if (quote.split(' ').length < 3 || !` ${normalize(source)} `.includes(` ${quote} `)) {
+  if (quote.split(' ').length < 3 || !foldedSource(source).includes(` ${quote} `)) {
     return 'quote-not-in-source'
   }
   return null
