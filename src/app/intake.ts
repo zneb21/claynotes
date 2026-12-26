@@ -95,6 +95,14 @@ async function savedParts(id: string): Promise<Saved> {
   }
 }
 
+/** Closing the app stops the reading half way. That is not a fault in the file, so it stays in the queue for next time. */
+let closing = false
+addEventListener('pagehide', () => (closing = true))
+addEventListener('pageshow', (e) => {
+  closing = false
+  if (e.persisted) void runQueue()
+})
+
 async function readOne(doc: Doc) {
   // Safari can close a page that runs out of memory. A file that did that twice is not tried a third time.
   const [lastId, tries] = (localStorage.getItem(READING) ?? '').split(' ')
@@ -117,6 +125,7 @@ async function readOne(doc: Doc) {
     await sort(doc)
     improveNew(doc.id)
   } catch (e) {
+    if (closing) return
     if (!(e instanceof ReadError)) console.error(e)
     await updateDocument(doc.id, { status: 'failed', error: friendly(e) })
   } finally {
@@ -131,7 +140,7 @@ export async function runQueue() {
   if (running) return
   running = true
   try {
-    for (;;) {
+    while (!closing) {
       const next = (await listDocuments()).filter((d) => d.status === 'waiting' || d.status === 'reading').at(-1)
       if (!next) break
       await readOne(next)
