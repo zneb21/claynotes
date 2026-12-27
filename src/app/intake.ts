@@ -1,13 +1,14 @@
 import { categorize } from '../core/categorize/categorize'
 import type { Saved } from '../core/ingest/read'
 import { kindOf, ReadError } from '../core/ingest/types'
+import { writeInBackground } from '../core/generate/write'
 import { NEEDS_LISTENER } from '../ai/models'
 import { listCategories } from '../data/categories'
-import type { Doc } from '../data/db'
+import { READER, type Doc } from '../data/db'
 import { addDocument, clearOldDeleted, getOriginal, listDocuments, listParts, moveDocuments, placeAutomatically, removeCategory, savePart, saveReading, updateDocument } from '../data/documents'
 import { saveDraft } from '../data/study'
 import { subjectNamed } from './autoSubject'
-import { autoSort, speechLanguage } from './prefs'
+import { aiModel, autoSort, speechLanguage } from './prefs'
 import { store } from './store'
 import { toast } from './toast'
 import { improveNew, startWriting } from './writer'
@@ -80,8 +81,7 @@ async function sort(doc: Doc) {
 
 /** Writes notes, questions and cards straight away, with no AI model. */
 async function prepare(id: string) {
-  const { writeWithRules } = await import('../core/generate/rules')
-  await saveDraft(id, writeWithRules(await listParts(id)), 'rules')
+  await saveDraft(id, await writeInBackground(await listParts(id)), 'rules')
 }
 
 /** Pages and stretches read so far. Each saved one shows the file is getting somewhere, so it is not a crash loop. */
@@ -148,6 +148,43 @@ async function readOne(doc: Doc) {
   }
 }
 
+const AGAIN = 'claynotes-reading-again'
+const bare = (parts: { title: string; text: string }[]) => parts.map((p) => `${p.title} ${p.text}`).join(' ').replace(/(^|\n| )(?:#|-) /g, '$1').replace(/\s+/g, '')
+
+/**
+ * Reads a file from an earlier version once more, because it may come out better now. What you edited, the cards you
+ * reviewed and your answers stay. If anything goes wrong, the file is left as it was.
+ */
+async function readAgain(doc: Doc) {
+  const [lastId, tries] = (localStorage.getItem(AGAIN) ?? '').split(' ')
+  const attempt = lastId === doc.id ? Number(tries) + 1 : 1
+  localStorage.setItem(AGAIN, `${doc.id} ${attempt}`)
+  // Notes made elsewhere cannot be made again here.
+  const mine = doc.engine === 'rules' || (doc.engine === 'ai' && !!aiModel.get())
+  try {
+    const original = attempt < 3 && mine ? await getOriginal(doc.id) : undefined
+    if (original) {
+      const old = await listParts(doc.id)
+      const { readFile } = await import('../core/ingest/read')
+      // Words that were read from pictures are kept, because reading those again takes minutes.
+      const saved: Saved = { get: (n) => (old[n - 1]?.text ? old[n - 1] : undefined), all: () => [], set: async () => undefined }
+      const result = await readFile(doc.kind, original.blob, () => undefined, saved)
+      if (closing || !(await listDocuments()).some((d) => d.id === doc.id)) return
+      if (result.parts.some((p) => p.text.trim()) && bare(result.parts) !== bare(old)) {
+        await saveReading(doc.id, result)
+        await prepare(doc.id)
+        improveNew(doc.id)
+        toast(`Tidied the notes of ${doc.name}`)
+      }
+    }
+  } catch (e) {
+    if (closing) return
+    console.warn(e)
+  }
+  await updateDocument(doc.id, { reader: READER })
+  localStorage.removeItem(AGAIN)
+}
+
 let running = false
 /** Reads every waiting file, including any left unfinished when the app last closed. */
 export async function runQueue() {
@@ -160,6 +197,7 @@ export async function runQueue() {
       await readOne(next)
     }
     for (const d of await listDocuments()) if (d.status === 'ready' && !d.engine) await prepare(d.id)
+    for (const d of await listDocuments()) if (!closing && d.status === 'ready' && (d.reader ?? 1) < READER && ['pdf', 'pptx', 'docx'].includes(d.kind)) await readAgain(d)
   } finally {
     running = false
   }

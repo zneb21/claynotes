@@ -34,7 +34,7 @@ const cues = /\b(important|main|must|always|never|best|causes?|leads? to|results
  */
 export function keyPoints(text: string, most = 4, fewest = 2): KeyPoint[] {
   const found: (KeyPoint & { order: number; score: number })[] = []
-  sentences(text).forEach((raw, order) => {
+  sentences(text.replace(/^(?:- |# .*)/gm, '')).forEach((raw, order) => {
     const s = raw.replace(/\s+/g, ' ').trim()
     if (!/[.!]["”’)]?$/.test(s) || words(s).length < 4) return
     const before = found.at(-1)
@@ -64,7 +64,7 @@ export function keyPoints(text: string, most = 4, fewest = 2): KeyPoint[] {
 
 /** The full text in small pieces, word for word. Lines that were a list stay a list. */
 export function readable(text: string): { list: boolean; pieces: string[] } {
-  const lines = text.split('\n').filter((l) => l.trim())
+  const lines = text.split('\n').filter((l) => l.trim()).map((l) => l.replace(/^- /, ''))
   if (lines.length > 2 && lines.every((l) => l.length < 160) && lines.filter((l) => !/[.!?]$/.test(l)).length > lines.length / 2) return { list: true, pieces: lines }
   return {
     list: false,

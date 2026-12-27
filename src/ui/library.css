@@ -46,7 +46,7 @@
 .app .source{padding:12px 16px 18px}
 .app .pager{display:flex;align-items:center;gap:6px;font-weight:700}.app .pager .txt{margin-left:auto}
 .app .sheet-page{background:#fff;border-radius:12px;overflow:hidden;min-height:50vh}.app .sheet-page canvas{display:block;width:100%;height:auto}
-.app .paper{max-width:42em;margin:0 auto;padding:12px 14px 20px;display:grid;gap:14px;font-size:18px;line-height:1.65}.app .paper h2{font-size:28px}
+.app .paper{max-width:42em;margin:0 auto;padding:12px 14px 20px;display:grid;gap:14px;font-size:18px;line-height:1.65}.app .paper h2{font-size:28px}.app .paper h3{font:var(--head);font-size:21px;margin-top:6px}
 .app .paper img{max-width:100%;height:auto;border-radius:12px;background:#fff}
 @media(max-width:600px){.app .files li{flex-wrap:wrap;row-gap:0;padding-bottom:4px}.app .files a{flex:1 1 60%}.app .chip{order:3;margin-left:68px}.app .files li>.txt{order:3;margin-left:68px}.app .file-top{flex-wrap:nowrap}.app .file-top h1{font-size:28px}.app .actions .go{flex:1 1 auto}}
 /* any colour */

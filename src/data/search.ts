@@ -14,6 +14,6 @@ export async function readEntries(): Promise<Entry[]> {
     ...notes.flatMap((n) => (n.deletedAt || !files.has(n.documentId) ? [] : [entry('note', n.question, n.answer, files.get(n.documentId)!.name, `file/${n.documentId}/${n.part || 1}`)])),
     // Cards made from a note would only repeat it.
     ...cards.flatMap((c) => (fronts.has(`${c.documentId}${c.front}`) ? [] : [entry('card', c.front, c.back, files.get(c.documentId)?.name ?? '', c.documentId ? `file/${c.documentId}` : `library/${c.categoryId}`)])),
-    ...parts.flatMap((p) => (files.has(p.documentId) ? [entry('text', p.title, p.text, files.get(p.documentId)!.name, `file/${p.documentId}/${p.n}`)] : [])),
+    ...parts.flatMap((p) => (files.has(p.documentId) ? [entry('text', p.title, p.text.replace(/^(?:# |- )/gm, ''), files.get(p.documentId)!.name, `file/${p.documentId}/${p.n}`)] : [])),
   ]
 }

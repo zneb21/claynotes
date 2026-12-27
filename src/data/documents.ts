@@ -1,5 +1,5 @@
 import type { Reading } from '../core/ingest/types'
-import { db, fresh, type Doc, type Kind, type Original, type StoredOriginal } from './db'
+import { READER, db, fresh, type Doc, type Kind, type Original, type StoredOriginal } from './db'
 
 /** Unsorted files have an empty category. */
 export const UNSORTED = ''
@@ -79,7 +79,7 @@ export const saveReading = (documentId: string, { unit, parts }: Reading) =>
   db.transaction('rw', db.documents, db.parts, async () => {
     await db.parts.where('documentId').equals(documentId).delete()
     await db.parts.bulkAdd(parts.map((p, i) => ({ ...fresh(), documentId, n: i + 1, title: p.title, text: p.text, topic: '', seconds: p.seconds ?? 0 })))
-    await updateDocument(documentId, { status: 'ready', error: '', unit, partCount: parts.length })
+    await updateDocument(documentId, { status: 'ready', error: '', unit, partCount: parts.length, reader: READER })
   })
 
 /** Your own choice is final: auto-detect only ever fills in files you have not placed. */

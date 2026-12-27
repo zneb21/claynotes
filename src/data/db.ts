@@ -43,7 +43,12 @@ export type Doc = Base & {
   overview: string
   /** Which engine wrote the current notes. Empty until they exist. */
   engine: Source | ''
+  /** Which version of the reader made the text. Files from before there were versions have none. */
+  reader?: number | undefined
 }
+
+/** Raise this when files that were read before would come out better now. */
+export const READER = 2
 
 /** One page, slide, section or stretch of a recording. */
 export type Part = Base & { documentId: string; n: number; title: string; text: string; topic: string; seconds: number }

@@ -34,6 +34,7 @@ const schemas: Record<RecordTable, z.ZodType<{ id: string; updatedAt: number }>>
     partCount: num,
     overview: text,
     engine: z.union([source, z.literal('')]),
+    reader: num.optional(),
   }),
   parts: z.object({ ...base, documentId: text, n: num, title: text, text, topic: text, seconds: num }),
   notes: z.object({ ...base, ...item, question: text, answer: text, terms: z.array(text), level, order: num }),

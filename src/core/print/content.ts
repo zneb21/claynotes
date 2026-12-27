@@ -163,5 +163,8 @@ export function fromFile(file: { name: string; parts: Text[]; notes: Note[]; car
   if (!blocks.some((b) => b.kind === 'bar')) blocks = blocks.map((b) => (b.kind === 'title' ? { ...b, kind: 'bar' } : b))
   const all = [...blocks, ...fromCards(file.cards)]
   if (!all.length || all[0]!.kind === 'title') return all
-  return [{ kind: 'title', text: fileTitle(file.name) }, ...all]
+  // A chapter prints its title right above the heading of its first section.
+  const [first] = file.parts
+  const chapter = !outline && first?.title && first.text.startsWith('# ') ? first.title : ''
+  return [{ kind: 'title', text: chapter || fileTitle(file.name) }, ...all]
 }

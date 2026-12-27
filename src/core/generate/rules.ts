@@ -1,5 +1,6 @@
 import { contentWords, isStop, seeded, sentences, shuffle, stem, words } from '../text'
 import { checkQuestion, normalize } from './checks'
+import { divide } from './divide'
 import { define, general, vague, type Definition } from './define'
 import type { Draft, DraftNote, DraftItem, SourcePart } from './types'
 
@@ -10,7 +11,9 @@ import type { Draft, DraftNote, DraftItem, SourcePart } from './types'
 
 type Fact = { sentence: string; part: number; order: number; topic: string; score: number; term: string; article: string; meaning: string }
 
-const skipTitles = /^(agenda|outline|contents|table of contents|references?|bibliography|sources|thank you.*|questions?\??|q ?& ?a|the end|objectives?|learning (objectives|outcomes)|acknowledge?ments?|index|sanggunian|salamat.*)$/i
+const skipTitles = /^(?:\d+(?:\.\d+)*\s+)?(agenda|outline|contents|table of contents|references?|bibliography|sources|thank you.*|questions?\??|q ?& ?a|the end|objectives?|learning (objectives|outcomes)|acknowledge?ments?|index|sanggunian|salamat.*|key (?:concepts?|terms) questions.*|(?:review|discussion|applied|practice|study|chapter|end.of.chapter|critical thinking) (?:questions|problems|exercises)(?: and .*)?|questions (?:and|for) .*|exercises|further reading|answers?(?: to .*)?|credits|glossary of .*|about the authors?|homework|announcements?)$/i
+/** What people say in class that is not part of the lesson, and sentences that only point at a picture or another page. */
+const aside = /\b(?:can (?:you|everyone|everybody) (?:see|hear)|any questions|next slide|good (?:morning|afternoon|evening)|see you|homework|write (?:this|that) down|raise your hand|open your books?|quiz (?:tomorrow|next)|will be on the (?:test|exam)|screen|microphone|thank you|subscribe|let(?:'|’)?s|pag-?usapan natin)\b|^(?:figures?|tables?|chapters?|sections?|appendix|box) \d|\b(?:shown|listed|described|seen|summari[sz]ed|illustrated|see) in (?:figure|table|chapter|section|box)\b|\b(?:figure|table) \d+(?:\.\d+)* (?:shows|lists|compares|illustrates|summari[sz]es|depicts)\b|\bin (?:this|the next|the last|the previous) (?:chapter|section|lesson|video|unit)\b/i
 const cues = /\b(because|therefore|which is why|so that|important|main|must|always|never|causes?|results? in|leads? to|unlike|whereas|however|called|known as|dahil|kaya|mahalaga|tinatawag)\b/i
 const filipino = /\b(ang|mga|ay|ng|sa)\b/gi
 const isFilipino = (text: string) => (text.match(filipino)?.length ?? 0) > words(text).length * 0.12
@@ -48,18 +51,38 @@ function findNouns(text: string): { word: string; n: number }[] {
 }
 
 /** Names a stretch of text that has no heading: what it defines first, or what it talks about most. */
-function nameFor(text: string): string {
-  const defined = sentences(text).slice(0, 3).flatMap(defineAll)[0]?.term
-  const best = defined ?? findNouns(text).sort((a, b) => b.n * b.word.split(' ').length - a.n * a.word.split(' ').length)[0]?.word
+function nameFor(text: string, used: Set<string>): string {
+  const free = (term?: string) => !!term && !used.has(term.toLowerCase())
+  const defined = sentences(text).slice(0, 3).flatMap(defineAll).map((d) => d.term).find(free)
+  const best = defined ?? findNouns(text).filter((f) => free(f.word)).sort((a, b) => b.n * b.word.split(' ').length - a.n * a.word.split(' ').length)[0]?.word
   return best ? upper(best) : 'Main ideas'
+}
+
+/** Cuts every page at its own headings, which are kept as "# ". Files without any are cut where their subject changes. */
+export function sectionsOf(parts: SourcePart[]): SourcePart[] {
+  const out: SourcePart[] = []
+  for (const { n, title, text } of parts) {
+    let now: SourcePart = { n, title, text: '' }
+    for (const line of text.split('\n')) {
+      if (line.startsWith('# ')) {
+        if (now.text) out.push(now)
+        // A chapter title right above its first section does not name what follows.
+        now = { n, title: line.slice(2), text: '' }
+      } else now.text += (now.text && '\n') + line.replace(/^- /, '')
+    }
+    if (now.text) out.push(now)
+  }
+  return out.some((p) => p.title) ? out : divide(out)
 }
 
 type Topic = { name: string; parts: SourcePart[]; size: number }
 
+const named = (topics: Topic[]) => topics.every((t) => t.name && !t.name.startsWith('\u0000'))
+
 /** Follows the file's own headings, joining short neighbours so that every topic has enough to test. */
 export function findTopics(parts: SourcePart[]): Topic[] {
   const topics: Topic[] = []
-  for (const part of parts) {
+  for (const part of sectionsOf(parts)) {
     const title = cleanTitle(part.title)
     if (skipTitles.test(title) || !part.text.trim()) continue
     const last = topics.at(-1)
@@ -69,7 +92,8 @@ export function findTopics(parts: SourcePart[]): Topic[] {
     } else topics.push({ name: title, parts: [part], size: part.text.length })
   }
   const total = topics.reduce((n, t) => n + t.size, 0)
-  const most = Math.max(3, Math.min(14, Math.round(total / 600)))
+  // Sections that the file names itself are kept, even short ones. Text without headings is only cut where it is long enough.
+  const most = Math.max(3, Math.min(named(topics) ? 24 : 14, Math.round(total / (named(topics) ? 300 : 600)))) + Math.min(26, Math.max(0, Math.floor((total - 30_000) / 5000)))
   while (topics.length > 1 && (topics.length > most || topics.some((t) => t.size < 160))) {
     const i = topics.reduce((min, t, at) => (t.size < topics[min]!.size ? at : min), 0)
     const j = i === 0 ? 1 : i === topics.length - 1 || topics[i - 1]!.size <= topics[i + 1]!.size ? i - 1 : i + 1
@@ -78,7 +102,7 @@ export function findTopics(parts: SourcePart[]): Topic[] {
   }
   const used = new Set<string>()
   return topics.map((t) => {
-    const base = (t.name || nameFor(t.parts.map((p) => p.text).join('\n'))).slice(0, 80)
+    const base = ((!t.name.startsWith('\u0000') && t.name) || nameFor(t.parts.map((p) => p.text).join('\n'), used)).slice(0, 80)
     let name = base
     for (let n = 2; used.has(name.toLowerCase()); n++) name = `${base} ${n}`
     used.add(name.toLowerCase())
@@ -93,6 +117,8 @@ function defineAll(sentence: string): Definition[] {
 }
 
 const lower = (s: string) => (/^(?:\p{Lu}\p{Ll}|A |I )/u.test(s) && !/^I\b/.test(s) ? s[0]!.toLowerCase() + s.slice(1) : s)
+/** Words that tie a sentence to the one before it, which a note does not show. */
+const ties = /^(?:however|therefore|thus|hence|moreover|furthermore|in addition|also|instead|for (?:example|instance)|as a result|in fact|similarly|indeed|nevertheless|of course|consequently|finally|meanwhile|in other words|on the other hand|in contrast|for this reason|gayunpaman|samakatuwid|kaya naman),\s+/i
 const upper = (s: string) => s[0]!.toUpperCase() + s.slice(1)
 const end = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`)
 const plural = (term: string) => /[^sui]s$|mga /i.test(term) || /^(stomata|bacteria|data|mitochondria|criteria|phenomena)$/i.test(term)
@@ -101,8 +127,9 @@ const whatIs = (f: Pick<Fact, 'term' | 'article'>) =>
   `What ${plural(f.term) && !f.article.startsWith('a') ? 'are' : 'is'} ${f.article && f.article !== 'ang' ? `${f.article} ` : ''}${lower(f.term)}?`
 
 /** Turns a sentence into a question a student could be asked, with its answer. */
-function ask(f: Fact, main: string): { question: string; answer: string } {
+function ask({ ...f }: Fact, main: string): { question: string; answer: string } {
   const tl = isFilipino(f.sentence)
+  f.sentence = upper(f.sentence.replace(ties, ''))
   if (f.term) return { question: tl ? `Ano ang ${f.term}?` : whatIs(f), answer: end(upper(f.meaning)) }
   const s = f.sentence
   const when = s.match(/^(When|If|As) (.{8,90}?), (?:then )?(.{8,})$/)
@@ -142,8 +169,12 @@ function readFacts(topics: Topic[]): Fact[] {
         const found = defineAll(sentence)
         const list = contentWords(sentence)
         const key = normalize(sentence)
-        if (seen.has(key) || sentence.length > 420 || sentence.endsWith('?')) return
-        if (!found.length && (words(sentence).length < 6 || list.length < 3 || !/[.!]$/.test(sentence))) return
+        if (seen.has(key) || sentence.length > 420 || sentence.endsWith('?') || aside.test(sentence)) return
+        // Half a sentence, cut off by the edge of a page or a picture.
+        if (/^\p{Ll}{2,}/u.test(sentence) && !found.length) return
+        if ((sentence.match(/[([]/g)?.length ?? 0) !== (sentence.match(/[)\]]/g)?.length ?? 0)) return
+        // Points on slides have no full stop, so they must say enough by themselves.
+        if (!found.length && (words(sentence).length < 6 || list.length < (/[.!]["”’)]?$/.test(sentence) ? 3 : 5))) return
         seen.add(key)
         const weight = list.reduce((n, w) => n + Math.log(1 + (frequency.get(stem(w)) ?? 0)), 0) / (4 + list.length)
         let score = weight + (found.length ? 1.2 : 0) + (cues.test(sentence) ? 0.45 : 0) + (i === 0 ? 0.35 : 0)
@@ -154,6 +185,18 @@ function readFacts(topics: Topic[]): Fact[] {
       })
   }
   return facts
+}
+
+/** The best facts first, leaving out any that mostly repeat one already chosen. */
+function different(ranked: Fact[], most: number): Fact[] {
+  const chosen: { fact: Fact; set: Set<string> }[] = []
+  for (const fact of ranked) {
+    if (chosen.length >= most) break
+    const set = new Set(contentWords(fact.sentence).map(stem))
+    const repeats = chosen.some((c) => c.fact.sentence !== fact.sentence && [...set].filter((w) => c.set.has(w)).length > Math.min(set.size, c.set.size) * 0.75)
+    if (!repeats) chosen.push({ fact, set })
+  }
+  return chosen.map((c) => c.fact)
 }
 
 /** Words worth testing: terms the file defines or names, then the nouns it keeps coming back to. */
@@ -207,7 +250,7 @@ export function writeWithRules(parts: SourcePart[]): Draft {
 
   for (const t of topics) {
     const ranked = facts.filter((f) => f.topic === t.name).sort((a, b) => b.score - a.score)
-    const keep = ranked.slice(0, Math.max(3, Math.min(10, Math.round(t.size / 220))))
+    const keep = different(ranked, Math.max(3, Math.min(t.size > 5000 ? 14 : 10, Math.round(t.size / 220))))
     const inText = (f: Fact) => terms.filter((term) => mentions(f.sentence, term))
     const cards = new Map<string, DraftNote>()
     keep.forEach((f, rank) => {

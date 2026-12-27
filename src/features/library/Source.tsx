@@ -159,13 +159,17 @@ function Words({ text, full, setFull }: { text: string; full: boolean; setFull: 
       {short ? (
         <Points points={points} />
       ) : list ? (
-        <Points points={pieces.map((p) => ({ term: '', text: p }))} />
+        <Points points={pieces.map((p) => ({ term: '', text: p.replace('# ', '') }))} />
       ) : (
-        pieces.map((piece, i) => (
-          <p key={i}>
-            <Marked text={piece} terms={terms} />
-          </p>
-        ))
+        pieces.map((piece, i) =>
+          piece.startsWith('# ') ? (
+            <h3 key={i}>{piece.slice(2)}</h3>
+          ) : (
+            <p key={i}>
+              <Marked text={piece} terms={terms} />
+            </p>
+          ),
+        )
       )}
     </>
   )
