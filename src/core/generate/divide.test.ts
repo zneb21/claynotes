@@ -23,3 +23,22 @@ test('a speaker who names the next topic names it for the notes', () => {
   expect(findTopics(parts).map((t) => t.name)).toEqual(['Leaves', 'Price of goods'])
   expect(JSON.stringify(writeWithRules(parts).notes)).not.toMatch(/let's/i)
 })
+
+test('short slides keep their own titles', () => {
+  const parts = [
+    { n: 1, title: 'Wind Power', text: '- A turbine is a machine that turns wind into electricity\n- It costs little to run' },
+    { n: 2, title: 'Solar Power', text: '- A solar panel is a device that turns light into electricity\n- It costs little to run' },
+  ]
+  expect(findTopics(parts).map((t) => t.name)).toEqual(['Wind Power', 'Solar Power'])
+})
+
+test('no question is asked twice in one file, also not by different topics', () => {
+  const parts = [
+    { n: 1, title: 'Spacing', text: 'A session is a period of planned study. Every session should end with a short test of the main ideas. Spaced practice spreads one long session over several days of the week.' },
+    { n: 2, title: 'Mixing', text: 'Mixed practice puts different kinds of problems into one session. The session feels harder, but the results on a later test improve. Blocked practice finishes one kind of problem first.' },
+    ...[biology, economics, computing].map((text, i) => ({ n: i + 3, title: `Lesson ${i + 1}`, text })),
+  ]
+  const asked = writeWithRules(parts).notes.map((n) => n.question)
+  expect(asked.length).toBeGreaterThan(10)
+  expect(asked.filter((q, i) => asked.indexOf(q) !== i)).toEqual([])
+})

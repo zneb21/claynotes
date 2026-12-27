@@ -94,7 +94,8 @@ export function findTopics(parts: SourcePart[]): Topic[] {
   const total = topics.reduce((n, t) => n + t.size, 0)
   // Sections that the file names itself are kept, even short ones. Text without headings is only cut where it is long enough.
   const most = Math.max(3, Math.min(named(topics) ? 24 : 14, Math.round(total / (named(topics) ? 300 : 600)))) + Math.min(26, Math.max(0, Math.floor((total - 30_000) / 5000)))
-  while (topics.length > 1 && (topics.length > most || topics.some((t) => t.size < 160))) {
+  const least = named(topics) ? 60 : 160
+  while (topics.length > 1 && (topics.length > most || topics.some((t) => t.size < least))) {
     const i = topics.reduce((min, t, at) => (t.size < topics[min]!.size ? at : min), 0)
     const j = i === 0 ? 1 : i === topics.length - 1 || topics[i - 1]!.size <= topics[i + 1]!.size ? i - 1 : i + 1
     const [a, b] = [topics[Math.min(i, j)]!, topics[Math.max(i, j)]!]
@@ -247,6 +248,8 @@ export function writeWithRules(parts: SourcePart[]): Draft {
   const random = seeded(parts.map((p) => p.text.length).join())
   const notes: DraftNote[] = []
   const items: DraftItem[] = []
+  // One question can only have one answer, also when two topics talk about the same thing.
+  const written = new Map<string, DraftNote>()
 
   for (const t of topics) {
     const ranked = facts.filter((f) => f.topic === t.name).sort((a, b) => b.score - a.score)
@@ -256,16 +259,18 @@ export function writeWithRules(parts: SourcePart[]): Draft {
     keep.forEach((f, rank) => {
       const found = inText(f)
       const at = (x: string) => f.sentence.toLowerCase().indexOf(x.toLowerCase())
-      const main = lower([...found].sort((a, b) => at(a) - at(b) || b.length - a.length)[0] ?? t.name)
-      const { question, answer } = ask(f, main)
+      const about = [...[...found].sort((a, b) => at(a) - at(b) || b.length - a.length), t.name].map((term) => ask(f, lower(term)))
+      const { question, answer } = cards.has(about[0]!.question) ? about[0]! : (about.find((a) => !written.has(a.question)) ?? about[0]!)
       const level = rank < Math.ceil(keep.length * 0.4) ? 1 : rank < Math.ceil(keep.length * 0.75) ? 2 : 3
-      const same = cards.get(question)
+      const same = written.get(question)
       if (same) {
         // Two facts about one thing read better as one note.
         if (same.answer.length + answer.length < 380 && !same.answer.includes(answer)) same.answer += ` ${answer}`
         return
       }
-      cards.set(question, { topic: t.name, question, answer, terms: found.filter((x) => mentions(answer, x)).slice(0, 4), part: f.part, level, order: f.order })
+      const note: DraftNote = { topic: t.name, question, answer, terms: found.filter((x) => mentions(answer, x)).slice(0, 4), part: f.part, level, order: f.order }
+      cards.set(question, note)
+      written.set(question, note)
     })
     notes.push(...[...cards.values()].sort((a, b) => a.order - b.order))
   }
