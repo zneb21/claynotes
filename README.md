@@ -125,6 +125,7 @@ Very long files, before and after:
 |---|---|---|
 | Writing the notes of 400 pages, laptop | 8.0 s | 0.4 s |
 | Longest freeze while printing four 120-page books, 4x slower | 1.95 s | 0.07 s |
+| Reading those four books, 4x slower | 8.3 s | 5.4 s |
 | Show Quiz with those four books, 4x slower | 0.85 s | 0.31 s |
 | Show Topic map with those four books, 4x slower | 0.85 s | 0.19 s |
 
