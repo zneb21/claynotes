@@ -1,12 +1,13 @@
 import { expect, test } from './test'
 import { makeBook } from '../tests/books'
 import { drawnPptx } from '../tests/fixtures'
-import { addFiles, file } from './helpers'
+import { addFiles, addSubject, file } from './helpers'
 
 test('a printed textbook becomes notes and a reviewer without the clutter around its text', async ({ page }) => {
   await page.goto('./')
-  await addFiles(page, [file('ch09_final.pdf', Buffer.from((await makeBook(0)).bytes))])
-  await page.goto('./#/library')
+  // Put straight into a subject, because a file that sorts itself moves away from where it was first listed.
+  await addSubject(page, 'Science')
+  await addFiles(page, [file('ch09_final.pdf', Buffer.from((await makeBook(0)).bytes))], 'Science')
   await page.getByRole('link', { name: /ch09_final/ }).first().click()
   await expect(page.getByRole('button', { name: 'What is an eruption?' })).toBeVisible()
   await expect(page.getByText('What Money Does').first()).toBeVisible()
@@ -20,9 +21,10 @@ test('a printed textbook becomes notes and a reviewer without the clutter around
 
 test('slides without any layout still give a title and points', async ({ page }) => {
   await page.goto('./')
+  // Put straight into a subject, because a file that sorts itself moves away from where it was first listed.
+  await addSubject(page, 'Science')
   const slide = (title: string, line: string) => ({ boxes: [{ x: 60, y: 220, w: 600, lines: [line, 'It costs little to run'] }, { x: 300, y: 400, size: 12, lines: ['Blade'] }, { x: 60, y: 20, w: 600, size: 34, lines: [title] }] })
-  await addFiles(page, [file('Energy.pptx', await drawnPptx([slide('Wind Power', 'A turbine is a machine that turns wind into electricity'), slide('Solar Power', 'A solar panel is a device that turns light into electricity')]))])
-  await page.goto('./#/library')
+  await addFiles(page, [file('Energy.pptx', await drawnPptx([slide('Wind Power', 'A turbine is a machine that turns wind into electricity'), slide('Solar Power', 'A solar panel is a device that turns light into electricity')]))], 'Science')
   await page.getByRole('link', { name: /Energy/ }).first().click()
   await expect(page.getByRole('button', { name: 'What is a turbine?' })).toBeVisible()
   await expect(page.getByText('Solar Power').first()).toBeVisible()
@@ -30,8 +32,9 @@ test('slides without any layout still give a title and points', async ({ page })
 
 test('files from an earlier version are read again, and what you changed stays', async ({ page }) => {
   await page.goto('./')
-  await addFiles(page, [file('ch09_final.pdf', Buffer.from((await makeBook(0)).bytes))])
-  await page.goto('./#/library')
+  // Put straight into a subject, because a file that sorts itself moves away from where it was first listed.
+  await addSubject(page, 'Science')
+  await addFiles(page, [file('ch09_final.pdf', Buffer.from((await makeBook(0)).bytes))], 'Science')
   await page.getByRole('link', { name: /ch09_final/ }).first().click()
   await expect(page.getByRole('button', { name: 'What is an eruption?' })).toBeVisible()
   // What an earlier version would have left behind: the marks of the printer in the text and in the notes.
