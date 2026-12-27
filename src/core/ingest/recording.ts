@@ -10,6 +10,19 @@ const PART_SECONDS = 120
 /** Whisper writes these over silence and music. */
 const noise = /^[\s([*♪]*(music|silence|applause|blank_audio|inaudible|laughter|thank you\.?|thanks for watching[.!]?|you)?[\s)\]*♪.]*$/i
 
+/** Takes out the sounds and stumbles of speech, which nobody wants to read. */
+export const written = (speech: string) =>
+  speech
+    .replace(/(?:^|(?<=\s))(?:u+h+m*|u+m+|e+r+m*|a+h+|h+m+)\b[,.]?\s*/gi, '')
+    .replace(/(^|[.!?] )(?:you know|i mean|like),? /gi, '$1')
+    .replace(/,? (?:you know|i mean),(?= )/gi, ',')
+    .replace(/\b(\p{L}+)(?: \1\b)+/giu, (all, word: string) => (/^(?:that|had|very|so)$/i.test(word) || /^\p{Lu}/u.test(word) ? all : word))
+    .replace(/(^|[.!?] )(?:(?:okay|ok|alright|all right|so|well|now|right|yeah),? )+(\p{L})/giu, (_, before: string, letter: string) => before + letter.toUpperCase())
+    .replace(/,? (?:right|okay|ok|diba|di ba)\?/gi, '.')
+    .replace(/([.!?] )(\p{Ll})/gu, (_, end: string, letter: string) => end + letter.toUpperCase())
+    .replace(/\s+/g, ' ')
+    .trim()
+
 /** Joins short stretches into parts of about two minutes that start on a new sentence. */
 export function joinSegments(segments: SavedPart[]): RawPart[] {
   const parts: RawPart[] = []
@@ -21,7 +34,7 @@ export function joinSegments(segments: SavedPart[]): RawPart[] {
     if (last && (!long || (!/[.?!]$/.test(last.text) && s.seconds - (last.seconds ?? 0) < PART_SECONDS * 1.5))) last.text += ` ${text}`
     else parts.push({ title: '', text, seconds: Math.floor(s.seconds) })
   }
-  return parts
+  return parts.map((p) => ({ ...p, text: written(p.text) }))
 }
 
 export async function readRecording(blob: Blob, language: string, onProgress: (done: number) => void, saved: Saved): Promise<Reading> {
