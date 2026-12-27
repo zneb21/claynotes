@@ -27,6 +27,35 @@ export async function pptx(slides: { title: string; lines: string[]; notes?: str
   return zip.generateAsync({ type: 'nodebuffer' })
 }
 
+type Drawn = { x: number; y: number; w?: number; size?: number; lines: (string | { text: string; level: number })[] }
+/** Slides made the way many people make them: boxes drawn anywhere, with no title set and no layout. Places are in points on a page of 720 by 540. */
+export async function drawnPptx(slides: { boxes: Drawn[]; smart?: string[][]; picture?: Uint8Array }[]) {
+  const zip = new JSZip()
+  const main = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="' + rel + '"'
+  const u = (n: number) => Math.round(n * 12700)
+  zip.file('ppt/presentation.xml', `<p:presentation ${main}><p:sldIdLst>${slides.map((_, i) => `<p:sldId id="${256 + i}" r:id="r${i}"/>`).join('')}</p:sldIdLst><p:sldSz cx="${u(720)}" cy="${u(540)}"/></p:presentation>`)
+  zip.file('ppt/_rels/presentation.xml.rels', rels(slides.map((_, i) => [`r${i}`, 'slide', `slides/slide${i + 1}.xml`])))
+  slides.forEach((s, i) => {
+    const shapes = s.boxes.map((b) => {
+      const lines = b.lines.map((l) => (typeof l === 'string' ? { text: l, level: 0 } : l))
+      return `<p:sp><p:nvSpPr><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${u(b.x)}" y="${u(b.y)}"/><a:ext cx="${u(b.w ?? 200)}" cy="${u(60)}"/></a:xfrm></p:spPr><p:txBody>${lines.map((l) => `<a:p>${l.level ? `<a:pPr lvl="${l.level}"/>` : ''}<a:r><a:rPr sz="${(b.size ?? 18) * 100}"/><a:t>${xml(l.text)}</a:t></a:r></a:p>`).join('')}</p:txBody></p:sp>`
+    })
+    zip.file(`ppt/slides/slide${i + 1}.xml`, `<p:sld ${main}><p:cSld><p:spTree>${shapes.join('')}</p:spTree></p:cSld></p:sld>`)
+    const links: [string, string, string][] = []
+    if (s.smart) {
+      links.push(['d', 'diagramData', '../diagrams/data1.xml'])
+      const points = s.smart.flatMap(([head, ...rest], n) => [{ id: `${n}`, text: head!, from: 'root' }, ...rest.map((text, m) => ({ id: `${n}.${m}`, text, from: `${n}` }))])
+      zip.file('ppt/diagrams/data1.xml', `<dgm:dataModel xmlns:dgm="d" xmlns:a="a"><dgm:ptLst><dgm:pt modelId="root" type="doc"/>${points.map((p) => `<dgm:pt modelId="${p.id}"><dgm:t><a:p><a:r><a:t>${xml(p.text)}</a:t></a:r></a:p></dgm:t></dgm:pt>`).join('')}</dgm:ptLst><dgm:cxnLst>${points.map((p, n) => `<dgm:cxn srcId="${p.from}" destId="${p.id}" srcOrd="${n}"/>`).join('')}</dgm:cxnLst></dgm:dataModel>`)
+    }
+    if (s.picture) {
+      links.push(['p', 'image', '../media/image1.png'])
+      zip.file('ppt/media/image1.png', s.picture)
+    }
+    if (links.length) zip.file(`ppt/slides/_rels/slide${i + 1}.xml.rels`, rels(links))
+  })
+  return zip.generateAsync({ type: 'nodebuffer' })
+}
+
 export async function docx(blocks: { style?: string; text: string }[]) {
   const zip = new JSZip()
   zip.file('[Content_Types].xml', '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')

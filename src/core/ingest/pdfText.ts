@@ -1,3 +1,5 @@
+import { readBook } from './book'
+import { boxesFrom, readSlides } from './slides'
 import type { RawPart } from './types'
 
 export type TextItem = { str: string; size: number; x: number; y: number; width: number; eol: boolean; font?: string }
@@ -74,8 +76,12 @@ function keepRows(lines: Line[]): Line[] {
 /**
  * Rebuilds readable paragraphs from positioned text, without headers and footers that repeat on most pages.
  * `marks` keeps every bullet as "- ", bigger lines as "# " and table cells apart, for telling a term from the points under it.
+ * `slides` is the height of the pages when they are wider than tall.
  */
-export function pagesToParts(pages: TextItem[][], marks = false): RawPart[] {
+export function pagesToParts(pages: TextItem[][], marks = false, slides = 0): RawPart[] {
+  const book = readBook(pages)
+  if (book) return book
+  if (slides) return readSlides(pages.map(boxesFrom), slides)
   const all = pages.map(toLines)
   const seen = new Map<string, number>()
   for (const lines of all) for (const s of new Set([...lines.slice(0, 3), ...lines.slice(-2)].map((l) => shape(l.text)))) seen.set(s, (seen.get(s) ?? 0) + 1)

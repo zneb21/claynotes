@@ -1,5 +1,6 @@
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
 import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.mjs?url'
+import { toItems } from './items'
 import { pageFrom } from './sections'
 import { pagesToParts, type TextItem } from './pdfText'
 import type { Saved } from './read'
@@ -21,20 +22,32 @@ export async function openPdf(blob: Blob) {
 
 type Pdf = Awaited<ReturnType<typeof openPdf>>
 
+/** The words of every page, and the height of the first one when it is shaped like a slide. */
+async function allItems(pdf: Pdf, onPage: (n: number) => void = () => undefined) {
+  const pages: TextItem[][] = []
+  // A few pages are asked for at once, so the reader never waits for the next question.
+  for (let n = 1; n <= pdf.numPages; n += 8) {
+    pages.push(...(await Promise.all(Array.from({ length: Math.min(8, pdf.numPages - n + 1) }, (_, i) => pageItems(pdf, n + i)))))
+    onPage(pages.length)
+  }
+  const { width, height } = (await pdf.getPage(1)).getViewport({ scale: 1 })
+  return { pages, slides: width > height * 1.15 ? height : 0 }
+}
+
 async function pageItems(pdf: Pdf, n: number): Promise<TextItem[]> {
   const page = await pdf.getPage(n)
   const { items } = await page.getTextContent()
+  const view = page.getViewport({ scale: 1 })
   page.cleanup()
-  return items.flatMap((i) => ('str' in i ? [{ str: i.str, size: Math.hypot(i.transform[2] as number, i.transform[3] as number), x: i.transform[4] as number, y: i.transform[5] as number, width: i.width, eol: i.hasEOL, font: i.fontName }] : []))
+  return toItems(items, view)
 }
 
 /** Only the text of a PDF, with its bullets kept. A scanned page comes back empty. */
 export async function readOutline(blob: Blob) {
   const pdf = await openPdf(blob)
   try {
-    const pages: TextItem[][] = []
-    for (let n = 1; n <= pdf.numPages; n++) pages.push(await pageItems(pdf, n))
-    return pagesToParts(pages, true)
+    const { pages, slides } = await allItems(pdf)
+    return pagesToParts(pages, true, slides)
   } finally {
     await pdf.loadingTask.destroy()
   }
@@ -43,14 +56,11 @@ export async function readOutline(blob: Blob) {
 export async function readPdf(blob: Blob, onProgress: (done: number) => void, saved: Saved): Promise<Reading> {
   const pdf = await openPdf(blob)
   try {
-    const pages: TextItem[][] = []
-    for (let n = 1; n <= pdf.numPages; n++) {
-      pages.push(await pageItems(pdf, n))
-      onProgress((n / pdf.numPages) * 0.1)
-    }
-    const parts = pagesToParts(pages)
-    // Pages with no text at all are scans, so their picture is read instead.
-    const scans = pages.flatMap((items, i) => (items.some((t) => t.str.trim()) ? [] : [i]))
+    const { pages, slides } = await allItems(pdf, (n) => onProgress((n / pdf.numPages) * 0.1))
+    const parts = pagesToParts(pages, false, slides)
+    // Pages with almost no text are scans or pictures, so what can be seen on them is read instead.
+    const letters = (text: string) => text.match(/\p{L}/gu)?.length ?? 0
+    const scans = pages.flatMap((items, i) => (letters(items.map((t) => t.str).join('')) > 20 ? [] : [i]))
     if (scans.length) {
       const { openReader } = await import('./ocr')
       const reader = await openReader()
@@ -65,7 +75,8 @@ export async function readPdf(blob: Blob, onProgress: (done: number) => void, sa
             canvas.width = canvas.height = 0
             await saved.set({ n: i + 1, text, seconds: 0 })
           }
-          parts[i] = pageFrom(text)
+          const seen = pageFrom(text)
+          if (letters(seen.title + seen.text) > letters(parts[i]!.title + parts[i]!.text)) parts[i] = seen
           onProgress(0.1 + ((done + 1) / scans.length) * 0.9)
         }
       } finally {

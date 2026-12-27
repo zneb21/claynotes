@@ -50,8 +50,9 @@ export function readText(text: string): RawPart[] {
 export function pageFrom(text: string): RawPart {
   const blocks = text
     .split(/\n\s*\n/)
-    .map((b) => b.replace(/(\p{L})-\n(\p{Ll})/gu, '$1$2').replace(/\s*\n\s*/g, ' ').trim())
+    .map((b) => b.replace(/(\p{L})-\n(\p{Ll})/gu, '$1$2').replace(/\s*\n\s*(?!- )/g, ' ').trim())
     .filter(Boolean)
   const [first = '', ...rest] = blocks
+  if (first.startsWith('# ')) return { title: first.slice(2), text: rest.join('\n') }
   return rest.length && looksLikeHeading(first) ? { title: first, text: rest.join('\n') } : { title: '', text: blocks.join('\n') }
 }
